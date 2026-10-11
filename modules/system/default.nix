@@ -6,6 +6,7 @@
     ./nix-ld.nix
     ./docker.nix
     ./check-hardware.nix
+    ./wifi-hotspot.nix
   ];
 
   hydenix.hardware.openrgb.GigbyteB850.enable = false;

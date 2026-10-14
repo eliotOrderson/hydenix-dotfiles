@@ -1,0 +1,4 @@
+# Regenerated on demand. The lock records the parent's transitive inputs as well, so committing it
+# would let dev/ drift from the root lock: bumping the root and rebuilding through ./dev would then
+# silently keep the old nixpkgs. Without it, resolving ./dev mirrors the root at that moment.
+flake.lock

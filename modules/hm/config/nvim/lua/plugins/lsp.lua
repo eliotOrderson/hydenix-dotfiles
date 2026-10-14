@@ -11,6 +11,22 @@ return {
   "neovim/nvim-lspconfig",
   opts = {
     servers = {
+      -- Watch for files created outside a buffer (a new module, a checkout, an
+      -- agent writing to disk). Nvim only watches for a server that dynamically
+      -- registers workspace/didChangeWatchedFiles, and it only honours that
+      -- registration when the client advertises dynamicRegistration - nvim's own
+      -- default is false. Without it a module created after the server started is
+      -- never added to its program, so the importing file keeps reporting
+      -- "cannot resolve imported module" until :LspRestart. The watcher also needs
+      -- inotifywait on PATH: without it nvim falls back to the polling watcher,
+      -- which reports a created file as "changed", and pyright/ty ignore that too.
+      ["*"] = {
+        capabilities = {
+          workspace = {
+            didChangeWatchedFiles = { dynamicRegistration = true, relativePatternSupport = true },
+          },
+        },
+      },
       vtsls = {
         root_dir = function(source, on_dir)
           local dir = vim.fs.root(source, { ".git" })

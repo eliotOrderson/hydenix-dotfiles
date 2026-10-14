@@ -22,7 +22,10 @@ end
 vim.opt.exrc = true
 vim.opt.secure = true  -- 安全模式，避免执行危险命令
 
-vim.opt.viewoptions = "folds" -- mkview/loadview keep fold state only, not cursor or cwd
+-- Views have to restore the cursor as well: the commands they replay to close
+-- folds (`zc`) leave the cursor on the first restored fold, so a folds-only view
+-- silently loses the position on every buffer switch. curdir stays out.
+vim.opt.viewoptions = "folds,cursor"
 
 vim.opt_local.swapfile = false
 vim.opt_local.redrawtime = 2000

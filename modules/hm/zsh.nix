@@ -75,6 +75,7 @@
        alias tar-zstd="tar -I 'zstd -T0' -cvf"
        alias untar-zstd="tar -I 'zstd -T0' -vxf"
        alias ssh="kitty +kitten ssh"
+       alias rm="trash"
     '';
 
   };

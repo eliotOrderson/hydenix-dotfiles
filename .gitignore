@@ -22,3 +22,8 @@ graphify-out/
 # a symlink into the repo, so leaving it tracked makes the tree permanently dirty.
 modules/hm/config/fcitx5/fcitx5/conf/cached_layouts
 
+.agent-memory
+.agent-memory/.maintaining*
+.agent-memory/.reads*
+.agent-memory/chunk/history/.gitkeep
+.qmd/index.sqlite

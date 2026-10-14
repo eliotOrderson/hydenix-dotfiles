@@ -6,11 +6,9 @@
     ./nvim.nix
     ./input-method.nix
     ./services.nix
-    ./hyprland.nix
     ./theme.nix
     ./zsh.nix
     ./services.nix
-    ./script.nix
     ./xdg.nix
     ./path.nix # manage config file hard link
     ./git.nix
@@ -25,7 +23,6 @@
     [
       pkgs.google-chrome
       pkgs.yazi
-      pkgs.trash-cli
       pkgs.zoxide
       pkgs.direnv
       pkgs.nix-init
@@ -34,6 +31,8 @@
       pkgs.gh # github cli
       pkgs.git-lfs
       pkgs.tokei
+      pkgs.inotify-tools
+      pkgs.ast-grep
       # pkgs.wireguard-tools
 
       # base cli
@@ -43,7 +42,8 @@
       pkgs.fd
       pkgs.tree
       pkgs.mdcat
-      pkgs.defuddle-cli
+      # Renamed upstream; defuddle-cli still resolves but warns on every evaluation.
+      pkgs.defuddle
       pkgs.nodejs
 
       # improves some bash-output compression paths
@@ -76,7 +76,6 @@
       # hydenix home-manager options go here
       enable = true;
       dolphin.enable = true;
-      hyprland.hypridle.enable = false;
       lockscreen = {
         enable = false; # enable lockscreen module
         hyprlock = false; # enable hyprlock lockscreen

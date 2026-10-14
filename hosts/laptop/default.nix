@@ -25,23 +25,36 @@
 
   hydenix.hostname = "hydenix-laptop";
 
-  # Voice input is only wanted on the desktop; the module defaults to enabled.
-  home-manager.users.hydenix.hydenix.hm.inputMethod.voiceInput.enable = false;
+  home-manager = {
+    users = {
+      hydenix = {
 
-  # Godot is only wanted on the desktop; the module defaults to enabled.
-  home-manager.users.hydenix.hydenix.hm.packages.godot.enable = false;
+        # Voice input is only wanted on the desktop; the module defaults to enabled.
+        hydenix.hm.inputMethod.voiceInput.enable = false;
 
-  home-manager.users.hydenix.home.packages = [
-    (pkgs.writeShellScriptBin "touchpad-toggle" (
-      builtins.readFile ../../modules/hm/scripts/touchpad-toggle.sh
-    ))
-  ];
+        # Godot is only wanted on the desktop; the module defaults to enabled.
+        hydenix.hm.packages.godot.enable = false;
 
-  # Super+M toggles the touchpad; Shift+Super+M resets the marker file when the
-  # toggle state has drifted from the compositor.
-  home-manager.users.hydenix.hydenix.hm.hyprland.extraConfig = ''
-    bind = $mainMod, M, exec, touchpad-toggle
-    bind = $mainMod SHIFT, M, exec, touchpad-toggle reset
-    exec-once = touchpad-toggle reset
-  '';
+        home.packages = [
+          (pkgs.writeShellScriptBin "touchpad-toggle" (
+            builtins.readFile ../../modules/hm/scripts/touchpad-toggle.sh
+          ))
+        ];
+
+        # The touchpad keybinds live in modules/hm/config/hypr/laptop.lua, beside the shared Hyprland
+        # config, which pulls them in with an optional require so the desktop never misses them.
+        #
+        # They are linked here rather than in modules/hm/path.nix because a home-manager module cannot
+        # see the NixOS hostname, and this directory is already where machine differences are expressed.
+        home.activation.restoreLaptopHyprland = ''
+          laptopLua=/home/hydenix/hydenix-dotfiles/modules/hm/config/hypr/laptop.lua
+          hyprDir=${config.home-manager.users.hydenix.home.homeDirectory}/.config/hypr
+          if [ -e "$laptopLua" ]; then
+            mkdir -p "$hyprDir"
+            ln -f "$laptopLua" "$hyprDir/laptop.lua"
+          fi
+        '';
+      };
+    };
+  };
 }

@@ -43,13 +43,32 @@ let
       ln -sfn '${src}' '${dst}'
     fi
   '';
+
+  # Symlink dst at src even when dst is already a symlink, so a link that points somewhere else is
+  # moved rather than left alone. linkDir deliberately skips the existing case, which is right for
+  # fcitx5: churning a correct link on every switch buys nothing. nvim needs the opposite. An
+  # earlier deployment left ~/.config/nvim pointing into its own home-manager generation, and that
+  # link has to end up on the checkout, or the configuration keeps resolving through a generation
+  # that will eventually be garbage collected.
+  retargetDir = src: dst: ''
+    if [ -d '${src}' ]; then
+      mkdir -p "$(dirname '${dst}')"
+      ln -sfn '${src}' '${dst}'
+    fi
+  '';
 in
 {
   home.activation.restoreConfigs = config.lib.dag.entryAfter [ "writeBoundary" ] ''
     ${restoreFile "${cfg}/shaders/self_vibrance.frag" "${home}/.config/hypr/shaders/self_vibrance.frag"}
+    ${restoreFile "${cfg}/hypr/hyprland.lua" "${home}/.config/hypr/hyprland.lua"}
+    # hyprland.lua is the entry point and requires the parts from conf/ beside it. The directory is
+    # ours alone, so it can be linked whole; laptop.lua is deliberately not in it, because that file
+    # is linked per host and the desktop must not receive it.
+    ${restoreDir "${cfg}/hypr/conf" "${home}/.config/hypr/conf"}
     ${restoreFile "${cfg}/npm/npmrc" "${home}/.npmrc"}
     ${restoreDir "${cfg}/zed" "${home}/.config/zed"}
     ${linkDir "${cfg}/fcitx5/fcitx5" "${home}/.config/fcitx5"}
+    ${retargetDir "${cfg}/nvim" "${home}/.config/nvim"}
     ${restoreDir "${cfg}/fcitx5/rime" "${home}/.local/share/fcitx5/rime"}
   '';
 }

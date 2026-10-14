@@ -114,6 +114,10 @@ in
   # fake-ip, correct per-domain routing); when TUN is off they work as plain
   # direct DNS.
   networking.networkmanager.dns = "none";
+  # This file is managed here, so resolvconf must not also try to write it. It used to be that way
+  # by default; the nixpkgs this configuration moved to defaults it to true and asserts against
+  # the combination, so the intent has to be stated. Without it the system fails to evaluate.
+  networking.resolvconf.enable = false;
   environment.etc."resolv.conf".text = ''
     nameserver 223.5.5.5
     nameserver 119.29.29.29

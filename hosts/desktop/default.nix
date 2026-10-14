@@ -1,5 +1,9 @@
 # This machine evaluates configuration.nix as the LAN cache and build server.
-{ inputs, ... }:
+{
+  inputs,
+  config,
+  ...
+}:
 {
   imports = [
     ../../configuration.nix
@@ -12,6 +16,15 @@
   ];
 
   hydenix.hostname = "hydenix";
+
+  # RTX 2080 Ti, so the open modules are not an option (hardware.nvidia.open stays false).
+  #
+  # hydenix picks linuxPackages_zen, which is on 7.2.x, and the stable driver there is 595.71.05.
+  # That one still calls strncpy, which 7.2 removed, so its kernel module fails to compile with
+  # "implicit declaration of function 'strncpy'". 580.178.04 does build against 7.2 and supports
+  # Turing, so pinning the driver keeps the kernel hydenix chose rather than the other way round.
+  # Drop this once a driver newer than 595 builds against the kernel of the day.
+  hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
 
   # Phones share the wired uplink through this access point. The passphrase is
   # in the clear so it is rotated by editing this file rather than by dropping

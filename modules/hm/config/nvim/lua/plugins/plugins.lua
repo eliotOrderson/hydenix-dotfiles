@@ -302,6 +302,14 @@ return {
       require("ufo").setup()
     end,
   },
+  -- LazyVim leaves snacks.image opt-in, so markdown and image buffers stay text;
+  -- kitty speaks the graphics protocol, so turn the module on
+  {
+    "folke/snacks.nvim",
+    opts = {
+      image = { enabled = true },
+    },
+  },
   -- LazyVim default explorer: install_version 7 keeps the neo-tree extra enabled
   {
     "nvim-neo-tree/neo-tree.nvim",

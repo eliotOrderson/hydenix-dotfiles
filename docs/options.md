@@ -13,7 +13,7 @@ going to let you in on a secret: the nix options system *is* the documentation.\
 let's walk through an example. say you want to find info about `hydenix.hm.theme`.\
 the easiest way is to search the github repo for the options:
 
-[search for `hydenix.hm.theme`](https://github.com/richen604/hydenix/search?q=hydenix.hm.theme)
+[search for `hydenix.hm.theme`](https://github.com/eliotOrderson/hydenix/search?q=hydenix.hm.theme)
 
 you'll see the options in the search results, something like this:
 
@@ -116,87 +116,35 @@ below are the default options for hydenix. they are in *object format* and any o
         neovim = true; # enable neovim module
         vscode = {
           enable = true; # enable vscode module
-          wallbash = true; # enable wallbash extension for vscode
+          wallbash = true; # deprecated: HyDE no longer ships the wallbash extension for vscode
         };
         vim.enable = true; # enable vim module
         default = "code"; # default text editor
       };
       fastfetch.enable = true; # fastfetch configuration
       firefox.enable = true; # enable firefox module
-      gaming.enable = true; # enable gaming module
       git = {
         enable = true; # enable git module
         name = null; # git user name eg "John Doe"
         email = null; # git user email eg "john.doe@example.com"
       };
+      gtk.enable = true; # enable gtk module
       hyde.enable = true; # enable hyde module
-      hyprland = {
-        enable = true; # enable hyprland module
-        extraConfig = ""; # extra config appended to userprefs.conf
-        overrideMain = null; # complete override of hyprland.conf
-        suppressWarnings = false; # suppress warnings
-        # Animation configurations
-        animations = {
-          enable = true; # enable animation configurations
-          preset = "standard"; # string from override or default: "standard" # or "LimeFrenzy", "classic", "diablo-1", "diablo-2", "disable", "dynamic", "end4", "fast", "high", "ja", "me-1", "me-2", "minimal-1", "minimal-2", "moving", "optimized", "standard", "vertical"
-          extraConfig = ""; # additional animation configuration
-          overrides = { }; # override specific animation files by name
-        };
-        # Shader configurations
-        shaders = {
-          enable = true; # enable shader configurations
-          active = "disable"; # string from override or default: "disable" # or "blue-light-filter", "color-vision", "custom", "grayscale", "invert-colors", "oled", "oled-saver", "paper", "vibrance", "wallbash"
-          overrides = { }; # override or add custom shaders
-        };
-        # Workflow configurations
-        workflows = {
-          enable = true; # enable workflow configurations
-          active = "default"; # string from override or default: "default" # or "editing", "gaming", "powersaver", "snappy"
-          overrides = { }; # override or add custom workflows
-        };
-        # Hypridle configurations
-        hypridle = {
-          enable = true; # enable hypridle configurations
-          extraConfig = ""; # additional hypridle configuration
-          overrideConfig = null; # complete hypridle configuration override (null or lib.types.lines)
-        };
-        # Keybindings configurations
-        keybindings = {
-          enable = true; # enable keybindings configurations
-          extraConfig = ""; # additional keybindings configuration
-          overrideConfig = null; # complete keybindings configuration override (null or lib.types.lines)
-        };
-        # Window rules configurations
-        windowrules = {
-          enable = true; # enable window rules configurations
-          extraConfig = ""; # additional window rules configuration
-          overrideConfig = null; # complete window rules configuration override (null or lib.types.lines)
-        };
-        # NVIDIA configurations
-        nvidia = {
-          enable = false; # enable NVIDIA configurations (defaults to config.hardware.nvidia.enabled)
-          extraConfig = ""; # additional NVIDIA configuration
-          overrideConfig = null; # complete NVIDIA configuration override (null or lib.types.lines)
-        };
-        # Pyprland configurations
-        pyprland = {
-          enable = true; # enable pyprland configurations
-          extraConfig = ""; # additional pyprland configuration
-          overrideConfig = null; # complete pyprland configuration override (null or lib.types.lines)
-        };
 
-        # Monitor configurations
-        monitors = {
-          enable = true; # enable monitor configurations
-          overrideConfig = null; # complete monitor configuration override (null or lib.types.lines)
-        };
-      };
+      # HyDE v26.08.21 writes its Hyprland configuration in Lua, and these options went with the
+      # hyprlang files they used to write: animations, shaders, workflows, hypridle, keybindings,
+      # windowrules, nvidia, pyprland and monitors no longer exist under hydenix.hm.
+      #
+      # HyDE's entry point is ~/.local/share/hypr/hyde.lua, and it loads ~/.config/hypr/hyprland.lua
+      # last. hydenix seeds that second file as a writable copy, so keybinds, window rules and
+      # monitors are set there, in Lua. See the FAQ, HyDE's MIGRATION-LUA.md and KEYBINDINGS.md.
       lockscreen = {
         enable = true; # enable lockscreen module
         hyprlock = true; # enable hyprlock lockscreen
         swaylock = false; # enable swaylock lockscreen
       };
       notifications.enable = true; # enable notifications module
+      portal.enable = true; # enable the xdg desktop portal backend configuration
       qt.enable = true; # enable qt module
       rofi.enable = true; # enable rofi module
       screenshots = {
@@ -206,7 +154,6 @@ below are the default options for hydenix. they are in *object format* and any o
         satty.enable = false; # enable satty screenshot annotation tool
         swappy.enable = true; # enable swappy screenshot editor
       };
-      wallpapers.enable = true; # enable wallpapers module
       shell = {
         enable = true; # enable shell module
         zsh = {
@@ -226,7 +173,6 @@ below are the default options for hydenix. they are in *object format* and any o
         vesktop.enable = true; # enable vesktop module
       };
       spotify.enable = true; # enable spotify module
-      swww.enable = true; # enable swww wallpaper daemon
       terminals = {
         enable = true; # enable terminals module
         kitty = {
@@ -237,8 +183,9 @@ below are the default options for hydenix. they are in *object format* and any o
       theme = {
         enable = true; # enable theme module
         active = "Catppuccin Mocha"; # active theme name
-        themes = [ "Catppuccin Mocha" "Catppuccin Latte" ]; # default enabled themes, full list in https://github.com/richen604/hydenix/tree/main/hydenix/sources/themes
+        themes = [ "Catppuccin Mocha" "Catppuccin Latte" ]; # default enabled themes, full list in https://github.com/eliotOrderson/hydenix/tree/main/hydenix/sources/themes
       };
+      uwsm.enable = true; # enable uwsm module
       waybar = {
         enable = true; # enable waybar module
         userStyle = ""; # custom waybar user-style.css

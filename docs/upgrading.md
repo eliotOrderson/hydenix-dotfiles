@@ -16,16 +16,39 @@ inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     hydenix = {
       # Available inputs:
-      # Main: github:richen604/hydenix
-      # Dev: github:richen604/hydenix/dev
-      # Commit: github:richen604/hydenix/<commit-hash>
-      # Version: github:richen604/hydenix/v1.0.0
-      url = "github:richen604/hydenix";
+      # Main: github:eliotOrderson/hydenix
+      # Dev: github:eliotOrderson/hydenix/dev
+      # Commit: github:eliotOrderson/hydenix/<commit-hash>
+      # Version: github:eliotOrderson/hydenix/v1.0.0
+      url = "github:eliotOrderson/hydenix";
     };
   };
 ```
 
 run `nix flake update hydenix` again to load the update, then rebuild your system to apply the changes.
+
+## breaking changes
+
+### HyDE v26.08.21: the hyprland configuration is Lua
+
+HyDE moved its Hyprland configuration from hyprlang to Lua and stopped reading the old `.conf`
+files, so anything that wrote them stopped working.
+
+- `hydenix.hm.hyprland.*` is gone -- animations, shaders, workflows, hypridle, keybindings,
+  windowrules, nvidia, pyprland and monitors. Those settings live in `~/.config/hypr/hyprland.lua`
+  now: [where do I configure hyprland now?](./faq.md#where-do-i-configure-hyprland-now)
+- HyDE's entry point is `~/.local/share/hypr/hyde.lua`, which loads `~/.config/hypr/hyprland.lua`
+  last, and hydenix seeds that file as a writable copy.
+- settings kept in `~/.config/hypr/userprefs.conf` or the other old `.conf` files are not migrated.
+  HyDE's [MIGRATION-LUA.md](https://github.com/HyDE-Project/HyDE/blob/master/MIGRATION-LUA.md) maps
+  the old files to their Lua replacements.
+- the `nixpkgs-hyde` input is gone: one nixpkgs provides the whole stack, and the `hyde` revision in
+  the lock decides which HyDE you get.
+- `mutable.nix` and its `mutable` option are gone. The trees HyDE only reads are symlinked, and
+  everything else is seeded as a writable file:
+  [how does hydenix deploy Hyde's configuration?](./faq.md#how-does-hydenix-deploy-hydes-configuration)
+- Hyprland has to be 0.55 or newer to read the Lua configuration; the nixpkgs hydenix pins provides
+  it.
 
 ## when to upgrade
 
@@ -51,6 +74,6 @@ graph TD
 
 > [!Important]
 >
-> - **always review [release notes](https://github.com/richen604/hydenix/releases) for major updates (API changes)**
+> - **always review [release notes](https://github.com/eliotOrderson/hydenix/releases) for major updates (API changes)**
 > - update to minor versions for new features
 > - keep up with patches for stability

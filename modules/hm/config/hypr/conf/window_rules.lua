@@ -48,7 +48,7 @@ end)
 hl.window_rule({
 	name = "chrome-opacity",
 	match = { initial_class = "^(google-chrome)$" },
-	opacity = "0.80 override 0.80 override",
+	opacity = "0.90 override 0.90 override",
 })
 hl.window_rule({
 	name = "neovide-fullscreen",

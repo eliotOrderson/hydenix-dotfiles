@@ -20,7 +20,8 @@
     - [how do I persist changes on reboot/rebuild/etc?](#how-do-i-persist-changes-on-rebootrebuildetc)
     - [how do I add a new theme?](#how-do-i-add-a-new-theme)
     - [how do I refresh the theme cache?](#how-do-i-refresh-the-theme-cache)
-    - [what is mutable.nix?](#what-is-mutablenix)
+    - [how does hydenix deploy Hyde's configuration?](#how-does-hydenix-deploy-hydes-configuration)
+    - [where do I configure hyprland now?](#where-do-i-configure-hyprland-now)
     - [why do themes still show after I remove them from `hydenix.hm.theme.themes`?](#why-do-themes-still-show-after-i-remove-them-from-hydenixhmthemethemes)
     - [requesting features](#requesting-features)
   - [other faq](#other-faq)
@@ -83,11 +84,11 @@ inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     hydenix = {
       # Available inputs:
-      # Main: github:richen604/hydenix
-      # Dev: github:richen604/hydenix/dev
-      # Commit: github:richen604/hydenix/<commit-hash>
-      # Version: github:richen604/hydenix/v1.0.0
-      url = "github:richen604/hydenix";
+      # Main: github:eliotOrderson/hydenix
+      # Dev: github:eliotOrderson/hydenix/dev
+      # Commit: github:eliotOrderson/hydenix/<commit-hash>
+      # Version: github:eliotOrderson/hydenix/v1.0.0
+      url = "github:eliotOrderson/hydenix";
     };
   };
 ```
@@ -114,14 +115,14 @@ graph TD
     style G fill:#f6f6f6,stroke:#c79bf0,stroke-width:2px,color:#000
 ```
 
-- **always review [release notes](https://github.com/richen604/hydenix/releases) for major updates (api changes)**
+- **always review [release notes](https://github.com/eliotOrderson/hydenix/releases) for major updates (api changes)**
 - keep up with patches for stability
 - update to minor versions for new features
 
 ### how do I fix (nix error / system error / bug / etc)?
 
 please see the [troubleshooting](./troubleshooting.md) guide for more information on how to diagnose and fix issues.
-or create an issue in the [hydenix GitHub repository](https://github.com/richen604/hydenix/issues).
+or create an issue in the [hydenix GitHub repository](https://github.com/eliotOrderson/hydenix/issues).
 
 ### common errors
 
@@ -198,11 +199,12 @@ see [community configs](./community.md) for examples.
 
 ### how do I persist changes on reboot/rebuild/etc?
 
-> [!IMPORTANT]
-> do not edit any mutable files at runtime as they may be overwritten on rebuild <br>
-> all edits must be done in your flake via nixos & home-manager options
+> [!NOTE]
+> a file HyDE seeded is yours once it exists: editing it by hand survives every rebuild <br>
+> only the symlinked trees in the next section are replaced on each switch <br>
+> anything hydenix exposes as an option is still changed in your flake
 
-some state files in hydenix are mutable by design. this allows certain theme changes during runtime.
+some state files in hydenix are writable by design. this allows theme changes during runtime.
 
 example:
 
@@ -280,30 +282,52 @@ rebuild only the previews.
   </a>
 </div>
 
-### what is mutable.nix?
+### how does hydenix deploy Hyde's configuration?
 
-> [!IMPORTANT]
-> do not edit any mutable files at runtime as they may be overwritten on rebuild <br>
-> all edits must be done in your flake via nixos & home-manager options
+HyDE's own files reach your home directory through one of two mechanisms, and which one a path gets decides whether you can edit it by hand.
 
-`mutable.nix` is a custom module that allows certain files to be copied instead of symlinked during system builds, making them writable at runtime. key points:
+- **symlinked** — the trees HyDE only ever reads: `~/.local/lib/hyde`, `~/.local/share/hyde`, `~/.local/share/hypr`, `~/.local/share/wallbash`, `~/.local/share/waybar`, `~/.config/hyde/wallbash`, `~/.config/hypr/shaders`, `~/.config/uwsm`, and the `hyde-shell` entry point. These are store paths, so they track `nixos-rebuild` and are read-only.
+- **seeded** — everything else HyDE ships, copied into `$HOME` as a real file the first time. HyDE's scripts and its theme system write these while the session runs (`~/.config/waybar/style.css`, `~/.config/dunst/dunstrc`, `~/.config/kitty/theme.conf`, `~/.config/hyde/config.toml`, and more), which a read-only link cannot allow.
 
-- extends `home.file`, `xdg.configFile`, and `xdg.dataFile` with a `mutable` option
-- files marked as `mutable = true` (and `force = true`) will be writable
-- changes persist across rebuilds
-- useful for programs that need runtime configuration changes
+A seeded file is never overwritten, so editing one by hand survives every rebuild. To get HyDE's current version back, delete it and switch again.
+
+Anything you declare yourself with `home.file` wins: those paths are excluded from the seed and home-manager links them instead.
 
 example usage in scripts:
 
 ```nix
 home.activation = {
-    example = lib.hm.dag.entryAfter [ "mutableGeneration" ] ''
+    example = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
         $DRY_RUN_CMD echo "example"
     '';
 }
 ```
 
-credit: [@piousdeer](https://gist.github.com/piousdeer/b29c272eaeba398b864da6abf6cb5daa)
+<div align="right">
+  <a href="#faq">
+    <img src="https://img.shields.io/badge/Back_to_Top-↑-blue" alt="Back to Top" />
+  </a>
+</div>
+
+### where do I configure hyprland now?
+
+HyDE v26.08.21 reads its Hyprland configuration from Lua, so `hydenix.hm.hyprland.*` and the
+hyprlang files behind those options are gone. HyDE's entry point is `~/.local/share/hypr/hyde.lua`:
+it loads HyDE's own modules and keybinds, then `~/.config/hypr/hyprland.lua`, and that last file
+wins. hydenix seeds it as a writable copy, so keybinds, window rules and monitors belong there,
+written in Lua:
+
+```lua
+hl.bind("SUPER + T", hl.dsp.exec_cmd("kitty"))
+hl.window_rule({ name = "kitty-float", match = { class = "^kitty$" }, float = true })
+```
+
+Two failures that come with no warning: a bind that replaces one of HyDE's has to copy its flags
+(HyDE passes a flags table as the third argument), and a `require` runs in its own scope, so a
+syntax error in one file leaves the rest of the configuration running. `hyprctl configerrors` stays
+empty for both. HyDE's own
+[MIGRATION-LUA.md](https://github.com/HyDE-Project/HyDE/blob/master/MIGRATION-LUA.md) and
+[KEYBINDINGS.md](https://github.com/HyDE-Project/HyDE/blob/master/KEYBINDINGS.md) cover the syntax.
 
 <div align="right">
   <a href="#faq">
@@ -324,7 +348,7 @@ to clear the saved themes, run `rm -rf ~/.config/hydenix/themes/THEME_NAME` for 
 
 ### requesting features
 
-please open a [feature request](https://github.com/richen604/hydenix/issues/new?template=feature_request.md) if you have any feature requests.
+please open a [feature request](https://github.com/eliotOrderson/hydenix/issues/new?template=feature_request.md) if you have any feature requests.
 
 <div align="right">
   <a href="#faq">

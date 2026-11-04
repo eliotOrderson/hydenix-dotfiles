@@ -69,7 +69,7 @@
       pkgs.sccache
     ];
 
-  # Visit https://github.com/richen604/hydenix/blob/main/docs/options.md for more options
+  # Visit https://github.com/eliotOrderson/hydenix/blob/main/docs/options.md for more options
   hydenix = {
     hm = {
 

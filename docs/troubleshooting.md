@@ -29,7 +29,9 @@ it's also possible to diagnose issues yourself with the information below.
    nix-shell -p nix-info --run "nix-info -m"
    ```
 
-## boot stops at `<<< NixOS Stage 1 >>>` with a missing device
+## boot stops at stage 1 with a missing device
+
+the machine stops at `<<< NixOS Stage 1 >>>` with one declared device missing.
 
 symptom — the machine never reaches the login screen and ends with something like:
 
@@ -62,7 +64,7 @@ sudo nixos-generate-config --show-hardware-config > hardware-configuration.nix
 nix run .#check-fs
 
 # 4. rebuild and reboot
-sudo nixos-rebuild boot --flake .#hydenix
+sudo nixos-rebuild boot --flake .#desktop
 ```
 
 **avoid it next time:** run `nix run .#check-fs` before rebooting into a new
@@ -85,8 +87,8 @@ symptom — pressing `mod + shift + T` opens the theme grid, but themes render a
 empty light/white tiles: no wallpaper preview and no hint of the theme colors.
 Picking one still applies the theme; only the tiles look blank.
 
-**cause:** the grid is drawn by `~/.local/lib/hyde/theme.select.sh` (keybinding:
-`$mainMod Shift, T` in `~/.config/hypr/keybindings.conf`). Each row passes the
+**cause:** the grid is drawn by `~/.local/lib/hyde/theme.select.sh` (the theme picker,
+`mod + shift + T`). Each row passes the
 theme's cached thumbnail as its rofi icon:
 
 ```text

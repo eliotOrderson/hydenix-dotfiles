@@ -10,7 +10,7 @@
 ```bash
 # create a new directory and initialize the template
 mkdir hydenix && cd hydenix
-nix flake init -t github:richen604/hydenix
+nix flake init -t github:eliotOrderson/hydenix
 ```
 
 ## 2. configure your system
@@ -39,7 +39,7 @@ we do this because flakes must be managed via git. and its good practice to vers
 # verify the declared disks actually exist on THIS machine before building
 nix run .#check-fs
 
-sudo nixos-rebuild switch --flake .#hydenix
+sudo nixos-rebuild switch --flake .#desktop
 ```
 
 > [!IMPORTANT]
@@ -64,7 +64,7 @@ sudo nixos-rebuild switch --flake .#hydenix
 > - read the error carefully, it may be self-explanatory
 > - troubleshooting steps in [troubleshooting & issues](./troubleshooting.md)
 > - read the [faq](./faq.md), it may have the answer you're looking for
-> - please don't hesitate to ask in [discord](https://discord.gg/AYbJ9MJez7) or [github discussions](https://github.com/richen604/hydenix/discussions)!
+> - please don't hesitate to ask in [discord](https://discord.gg/AYbJ9MJez7) or [github discussions](https://github.com/eliotOrderson/hydenix/discussions)!
 
 ## 6. launch hydenix
 
@@ -114,14 +114,14 @@ git add hardware-configuration.nix && git commit -m "hardware: $(hostname)"
 
 # `boot` rather than `switch`: this changes the initrd, and a bad initrd is
 # only detectable at the next boot.
-sudo nixos-rebuild boot --flake .#hydenix
+sudo nixos-rebuild boot --flake .#desktop
 ```
 
 > [!WARNING]
 > skipping step 1 is the classic failure. The build succeeds, then the machine
 > stops at `<<< NixOS Stage 1 >>>` with
 > `mount: /mnt-root: special device /dev/disk/by-uuid/<other-machine-uuid> does not exist`
-> and waits forever. See [troubleshooting](./troubleshooting.md#boot-stops-at-nixos-stage-1-with-a-missing-device).
+> and waits forever. See [troubleshooting](./troubleshooting.md#boot-stops-at-stage-1-with-a-missing-device).
 
 the same applies after **repartitioning or reformatting a disk** on the machine
 you already have: the UUIDs change, so step 1 must be re-run.

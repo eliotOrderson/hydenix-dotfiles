@@ -137,11 +137,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1791990294,
-        "narHash": "sha256-hnTNLg/II5X+sopGMec45aSinNRyR+QCc8UUZDhniRE=",
+        "lastModified": 1796896437,
+        "narHash": "sha256-tI7TTjAbNxgBXI0SXpwu3VEQhMVXYO4GaVFUjCr5Qr8=",
         "owner": "eliotOrderson",
         "repo": "hydenix",
-        "rev": "7a679d14243dfeb6feb42428210cd423ea96e5ec",
+        "rev": "40fae9a69381282cddfbe7031b053b79cbf2810e",
         "type": "github"
       },
       "original": {

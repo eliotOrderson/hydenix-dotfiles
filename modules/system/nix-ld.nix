@@ -5,7 +5,7 @@
 
   programs.nix-ld.libraries = with pkgs; [
     stdenv.cc.cc
-    stdenv.cc.cc.lib  # libstdc++ for numpy/chroma-mcp
+    stdenv.cc.cc.lib # libstdc++ for numpy/chroma-mcp
     zlib
     fuse3
     icu
@@ -15,5 +15,7 @@
     expat
     libglvnd
     glib
+    fontconfig
+    wayland
   ];
 }

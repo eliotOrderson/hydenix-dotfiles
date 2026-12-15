@@ -1,0 +1,195 @@
+# Global merge - applied to EVERY profile on top of that profile's own config.
+#
+# Merge semantics of Clash Verge Rev 2.4.7 (src-tauri/src/enhance/merge.rs):
+# mappings are deep-merged, but any list value (rules / proxy-groups /
+# rule-providers) is replaced as a whole. Anything that must stay identical
+# across profiles therefore has to live here.
+#
+# Rule targets must only use names this file itself guarantees: PROXY, DIRECT,
+# REJECT. Referencing a subscription's own group names breaks the other profile
+# (mihomo aborts with "proxy [x] not found" / "rule set [x] not found").
+
+profile:
+  store-selected: true
+
+proxy-groups:
+  # Single entry point shared by both profiles. include-all-proxies expands to
+  # every node of whichever profile is active, so this group never goes missing.
+  - name: PROXY
+    type: select
+    proxies:
+      - 自动选择
+    include-all-proxies: true
+
+  - name: 自动选择
+    type: url-test
+    include-all-proxies: true
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+
+rule-providers:
+  reject:
+    type: http
+    behavior: domain
+    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/reject.txt
+    path: ./ruleset/reject.yaml
+    interval: 86400
+
+  icloud:
+    type: http
+    behavior: domain
+    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/icloud.txt
+    path: ./ruleset/icloud.yaml
+    interval: 86400
+
+  apple:
+    type: http
+    behavior: domain
+    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/apple.txt
+    path: ./ruleset/apple.yaml
+    interval: 86400
+
+  google:
+    type: http
+    behavior: domain
+    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/google.txt
+    path: ./ruleset/google.yaml
+    interval: 86400
+
+  proxy:
+    type: http
+    behavior: domain
+    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/proxy.txt
+    path: ./ruleset/proxy.yaml
+    interval: 86400
+
+  direct:
+    type: http
+    behavior: domain
+    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/direct.txt
+    path: ./ruleset/direct.yaml
+    interval: 86400
+
+  private:
+    type: http
+    behavior: domain
+    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/private.txt
+    path: ./ruleset/private.yaml
+    interval: 86400
+
+  gfw:
+    type: http
+    behavior: domain
+    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/gfw.txt
+    path: ./ruleset/gfw.yaml
+    interval: 86400
+
+  tld-not-cn:
+    type: http
+    behavior: domain
+    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/tld-not-cn.txt
+    path: ./ruleset/tld-not-cn.yaml
+    interval: 86400
+
+  telegramcidr:
+    type: http
+    behavior: ipcidr
+    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/telegramcidr.txt
+    path: ./ruleset/telegramcidr.yaml
+    interval: 86400
+
+  lancidr:
+    type: http
+    behavior: ipcidr
+    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/lancidr.txt
+    path: ./ruleset/lancidr.yaml
+    interval: 86400
+
+  cncidr:
+    type: http
+    behavior: ipcidr
+    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/cncidr.txt
+    path: ./ruleset/cncidr.yaml
+    interval: 86400
+
+  applications:
+    type: http
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/applications.txt
+    path: ./ruleset/applications.yaml
+    interval: 86400
+
+rules:
+  # VPN server IP -> direct, avoids routing the tunnel into itself.
+  - IP-CIDR,64.83.32.248/32,DIRECT,no-resolve
+
+  - DOMAIN,amr-api.open-design.ai,DIRECT
+  - DOMAIN,amr-link.open-design.ai,DIRECT
+  - DOMAIN,cas-bridge.xethub.hf.co,DIRECT
+  - DOMAIN,hf-mirror.com,DIRECT
+
+  # Subscription update endpoints must stay reachable without the proxy.
+  - DOMAIN,subwaf.yeshafast.top,DIRECT
+
+  # Provider / account panel domains go through the proxy.
+  - DOMAIN-KEYWORD,xcvpn,PROXY
+  - DOMAIN-KEYWORD,xiyou,PROXY
+  - DOMAIN-KEYWORD,flybird,PROXY
+  - DOMAIN-KEYWORD,ipleak,PROXY
+  - DOMAIN-SUFFIX,1151119.xyz,PROXY
+  - DOMAIN-SUFFIX,qingqiu.host,PROXY
+
+  # Public DNS resolvers via proxy to dodge DNS poisoning.
+  - IP-CIDR,1.1.1.1/32,PROXY,no-resolve
+  - IP-CIDR,8.8.8.8/32,PROXY,no-resolve
+
+  - DOMAIN-SUFFIX,services.googleapis.cn,PROXY
+  - DOMAIN-SUFFIX,xn--ngstr-lra8j.com,PROXY
+
+  - DOMAIN,safebrowsing.urlsec.qq.com,DIRECT
+  - DOMAIN,safebrowsing.googleapis.com,DIRECT
+
+  # Apple developer / OCSP subset that has to go through the proxy.
+  - DOMAIN,developer.apple.com,PROXY
+  - DOMAIN-SUFFIX,digicert.com,PROXY
+  - DOMAIN,ocsp.apple.com,PROXY
+  - DOMAIN,ocsp.comodoca.com,PROXY
+  - DOMAIN,ocsp.usertrust.com,PROXY
+  - DOMAIN,ocsp.sectigo.com,PROXY
+  - DOMAIN,ocsp.verisign.net,PROXY
+  - DOMAIN-SUFFIX,apple-dns.net,PROXY
+  - DOMAIN,testflight.apple.com,PROXY
+  - DOMAIN,sandbox.itunes.apple.com,PROXY
+  - DOMAIN,itunes.apple.com,PROXY
+  - DOMAIN-SUFFIX,apps.apple.com,PROXY
+  - DOMAIN-SUFFIX,blobstore.apple.com,PROXY
+  - DOMAIN,cvws.icloud-content.com,PROXY
+
+  - DOMAIN,injections.adguard.org,DIRECT
+  - DOMAIN,local.adguard.org,DIRECT
+
+  - DOMAIN,clash.razord.top,DIRECT
+  - DOMAIN,yacd.haishan.me,DIRECT
+
+  # Rule sets, refreshed from Loyalsoldier/clash-rules.
+  - RULE-SET,applications,DIRECT
+  - RULE-SET,private,DIRECT
+  - RULE-SET,reject,REJECT
+  - RULE-SET,icloud,DIRECT
+  - RULE-SET,apple,DIRECT
+  - RULE-SET,google,PROXY
+  - RULE-SET,proxy,PROXY
+  - RULE-SET,direct,DIRECT
+  - RULE-SET,lancidr,DIRECT
+  - RULE-SET,cncidr,DIRECT
+  - RULE-SET,gfw,PROXY
+  - RULE-SET,tld-not-cn,PROXY
+  - RULE-SET,telegramcidr,PROXY
+
+  - GEOIP,LAN,DIRECT
+  - GEOIP,CN,DIRECT
+
+  # Whitelist mode: everything unmatched goes through the proxy.
+  - MATCH,PROXY

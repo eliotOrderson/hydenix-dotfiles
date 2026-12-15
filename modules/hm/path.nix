@@ -61,6 +61,7 @@ in
   home.activation.restoreConfigs = config.lib.dag.entryAfter [ "writeBoundary" ] ''
     ${restoreFile "${cfg}/shaders/self_vibrance.frag" "${home}/.config/hypr/shaders/self_vibrance.frag"}
     ${restoreFile "${cfg}/hypr/hyprland.lua" "${home}/.config/hypr/hyprland.lua"}
+
     # hyprland.lua is the entry point and requires the parts from conf/ beside it. The directory is
     # ours alone, so it can be linked whole; laptop.lua is deliberately not in it, because that file
     # is linked per host and the desktop must not receive it.
@@ -70,5 +71,6 @@ in
     ${linkDir "${cfg}/fcitx5/fcitx5" "${home}/.config/fcitx5"}
     ${retargetDir "${cfg}/nvim" "${home}/.config/nvim"}
     ${restoreDir "${cfg}/fcitx5/rime" "${home}/.local/share/fcitx5/rime"}
+    ${restoreFile "${cfg}/clash/rules.yml" "${home}/.local/share/io.github.clash-verge-rev.clash-verge-rev/profiles/Merge.yaml"}
   '';
 }

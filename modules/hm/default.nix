@@ -81,6 +81,11 @@
         hyprlock = false; # enable hyprlock lockscreen
         swaylock = false; # enable swaylock lockscreen
       };
+      python.extraPackages = ps: with ps; [
+        numpy
+        pandas
+        pillow
+      ];
     };
   };
 

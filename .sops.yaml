@@ -1,7 +1,9 @@
 keys:
   - &GigabyteB850 age1xl0yyrfazrsrv6kss0npghrqlt77dx9zma0wjnxjtvmvx6eugp5s2x3ty7
+  - &HydenixLaptop age150m32ep4w33z9nu667rv9h8hy2hf6hfls2yc8jzdqaehka5rxgyqmc0rax
 creation_rules:
   - path_regex: ^modules/.*/secrets.*\.(yaml|yml|text)$
     key_groups:
       - age:
         - *GigabyteB850
+        - *HydenixLaptop

@@ -215,14 +215,17 @@ in
   };
 
   sops = {
-    # The cache signing key is committed encrypted and decrypted with this host's
-    # SSH key, so the cache survives a reinstall without regenerating keys. Only
-    # the server declares it: the client has no business decrypting it.
+    # Both hosts' SSH keys are sops recipients (.sops.yaml), so a secret declared
+    # here decrypts on whichever machine declares it. The cache signing key stays
+    # server-only; the OpenRouter key is shared so vinput works on both machines.
     # sops-nix master already requires Go 1.26, which the pinned nixpkgs is too old
     # for, so its helper is built with the unstable toolchain.
     package = (pkgs.unstable.callPackage inputs.sops-nix.outPath { }).sops-install-secrets;
-    secrets = lib.mkIf isServer {
-      nix_serve_secret_key.sopsFile = ./modules/system/config/secrets/secrets.yaml;
+    secrets = {
+      # Cache signing key: server-only, the client must not render it.
+      nix_serve_secret_key = lib.mkIf isServer {
+        sopsFile = ./modules/system/config/secrets/secrets.yaml;
+      };
       openrouter_key = {
         sopsFile = ./modules/system/config/secrets/secrets.yaml;
         key = "openrouter_key";
@@ -231,7 +234,7 @@ in
     };
     # vinput reads the key via EnvironmentFile, which needs dotenv (KEY=VALUE); the
     # yaml secret extracts to a bare value, so render it into that shape here.
-    templates = lib.mkIf isServer {
+    templates = {
       "openrouter_api_key" = {
         content = "OPENROUTER_API_KEY=${config.sops.placeholder.openrouter_key}";
         owner = "hydenix";

@@ -8,16 +8,17 @@
         "sherpa-onnx": "sherpa-onnx"
       },
       "locked": {
-        "lastModified": 1789900158,
-        "narHash": "sha256-Q/JM9qkpbYii4XFfGYE/znWqASVNZQTMcW7cFTazlQc=",
-        "owner": "xifan2333",
-        "repo": "fcitx5-vinput",
-        "rev": "58eb0d0dc863dc14c95b2e1ed7a8a68c8ee81f32",
+        "lastModified": 1796574337,
+        "narHash": "sha256-T1DI9WXTWJ8pNbCa1JHbLyvbpt4oqaGtDb48cBsq89U=",
+        "owner": "vinput-universe",
+        "repo": "vinput",
+        "rev": "66a4ac2f631889a1700b5af03e42a71be6852fbe",
         "type": "github"
       },
       "original": {
-        "owner": "xifan2333",
-        "repo": "fcitx5-vinput",
+        "owner": "vinput-universe",
+        "ref": "v2.5.0",
+        "repo": "vinput",
         "type": "github"
       }
     },
@@ -323,15 +324,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1785564218,
-        "narHash": "sha256-B1/qLagKXemMgyrmd7RqPEgz2polrZMUkeBT1dv3hso=",
-        "owner": "xifan2333",
+        "lastModified": 1795533853,
+        "narHash": "sha256-fT5AedBBP3qo8UxZvEpWZWLGOz7BLDhfN4k6fnQpYj8=",
+        "owner": "fcitx5-vinput",
         "repo": "sherpa-onnx-flake",
-        "rev": "a8ef134239c923420becfa6870538dcc8e9c8eb8",
+        "rev": "65b31cdeff5310909f9f25125dbad8afd5bb318b",
         "type": "github"
       },
       "original": {
-        "owner": "xifan2333",
+        "owner": "fcitx5-vinput",
         "repo": "sherpa-onnx-flake",
         "type": "github"
       }

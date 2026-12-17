@@ -36,7 +36,7 @@ in
         ]
         ++ lib.optionals cfg.enable [
           # voices input
-          inputs.fcitx5-vinput.packages.${pkgs.stdenv.hostPlatform.system}.default
+          inputs.fcitx5-vinput.packages.${pkgs.stdenv.hostPlatform.system}.fcitx5-vinput
         ];
     };
 
@@ -48,7 +48,7 @@ in
       };
       Service = {
         ExecStart = "${
-          inputs.fcitx5-vinput.packages.${pkgs.stdenv.hostPlatform.system}.default
+          inputs.fcitx5-vinput.packages.${pkgs.stdenv.hostPlatform.system}.fcitx5-vinput
         }/bin/vinput-daemon";
         Restart = "on-failure";
       };

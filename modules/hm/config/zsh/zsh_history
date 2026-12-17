@@ -84,7 +84,6 @@
 : 1772261518:0;cd ../.././
 : 1772261518:0;rm -rf https:
 : 1772261518:0;sudo mount /dev/nvme0n1p2 temp
-: 1772261518:0;sudo mount /dev/nvme0n1p2 temp --mkdir
 : 1772261518:0;cd NixosShareFile
 : 1772261518:0;cat hydenix-configuration.nix
 : 1772261518:0;cat configuration.nix
@@ -273,7 +272,6 @@
 : 1772183403:0;export http_proxy="127.0.0.1:7890"
 : 1772184105:0;cd .local/share/bin
 : 1772184129:0;cat windowoperation.sh| wl-copy
-: 1772184398:0;hyde-shell reload
 : 1772185124:0;export https_proxy="127.0.0.1:7890"
 : 1772185131:0;export all_proxy="127.0.0.1:7890"
 : 1772185135:0;google-chrome-stable
@@ -342,7 +340,6 @@
 : 1772260332:0;sops updatekeys modules/system/config/secrets.yaml
 : 1772261051:0;cat ~/.ssh/id_ed25519
 : 1772261053:0;sudo cat ~/.ssh/id_ed25519
-: 1772261112:0;cat /home/hydenix/.config/sops/age/keys.txt
 : 1772261357:0;mkdir -p ~/.config/sops/age
 : 1772261363:0;nix-shell -p ssh-to-age --run "sudo ssh-to-age -private-key -i /etc/ssh/ssh_host_ed25519_key" > ~/.config/sops/age/keys.txt
 : 1772261368:0;chmod 600 ~/.config/sops/age/keys.txt
@@ -518,7 +515,6 @@
 : 1772710470:0;sqlx
 : 1772710480:0;sqlx prepare
 : 1772710488:0;sqlx migrate
-: 1772710506:0;tree
 : 1772710555:0;cargo clean
 : 1772716481:0;cp rust-analyzer.json ../spine
 : 1772716654:0;cargo test test_sqlite -p bt-engine -- --nocapture
@@ -683,7 +679,6 @@
 : 1773324877:0;nix run github:numtide/llm-agents.nix#rtk
 : 1773326018:0;nix run github:numtide/llm-agents.nix#rtk -- --help
 : 1773326970:0;rtk ls
-: 1773327827:0;rtk
 : 1773374052:0;cat ./.config/hypr/userprefs.conf
 : 1773380010:0;nix profile uninstall github:sadjow/claude-code-nix
 : 1773380084:0;ps -ef nix
@@ -983,7 +978,6 @@ cd
 : 1773750681:0;chroma
 : 1773752153:0;uvx --help
 : 1773752322:0;cd pl
-: 1773752325:0;cd plugins
 : 1773752454:0;cd ../.claude-mem
 : 1773753371:0;ps aux | grep -E 'chroma|mcp-server\
 '
@@ -1107,7 +1101,6 @@ export ANTHROPIC_API_KEY="123"
 : 1773904207:0;uv tool install mcp2cli
 : 1773904301:0;direnv 
 : 1773904313:0;direnv hook zsh
-: 1773904500:0;echo $LD_LIBRARY_PATH
 : 1773904587:0;git commit -m "improve zsh architecture, add direnv for auto exec shell.nix"
 : 1773904650:0;ls ~/.claude/skills
 : 1773904657:0;lf ~/.claude/skills
@@ -1143,7 +1136,6 @@ export ANTHROPIC_API_KEY="123"
 : 1773907923:0;mcp2cli bake create gitnexus --mcp-stdio "gitnexus mcp" --force
 : 1773908150:0;npx -y @upstash/context7-mcp --api-key ctx7sk-ad2fd5a0-8684-4f5c-9b21-e733438aa519
 : 1773908194:0;mcp2cli bake create context7 --mcp-stdio "npx -y @upstash/context7-mcp --api-key ctx7sk-ad2fd5a0-8684-4f5c-9b21-e733438aa519" --force
-: 1773908306:0;nvim /home/hydenix/.claude.json
 : 1773908388:0;rm /home/hydenix/.claude.json
 : 1773908567:0;nvim .claude.json
 : 1773908960:0;mcp2cli @gitnexus --help
@@ -1290,7 +1282,6 @@ export ANTHROPIC_API_KEY="123"
 : 1773919739:0;ls .claude/skills -lh
 : 1773927209:0;nix search nixpkgs antigravity-fhs
 : 1773927524:0;nix search nixpkgs CLIProxyAPI
-: 1773928965:0;cd .config/
 : 1773928972:0;mkdir CPA
 : 1773929110:0;ps -ef | grep  cliproxyapi
 : 1773929992:0;systemctl status  cliproxyapi
@@ -1365,11 +1356,9 @@ export ANTHROPIC_API_KEY="123"
 : 1773988290:0;flatpak remote-modify flathub --url=https://mirrors.ustc.edu.cn/flathub
 : 1773988312:0;flatpak remotes --show-details
 : 1773988335:0;flatpak update
-: 1773988362:0;flatpak --help
 : 1773988380:0;flatpak remote-ls
 : 1773988412:0;flatpak search qq
 : 1773988422:0;flatpak search weichat
-: 1773988531:0;flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 : 1773988610:0;flatpak search ccswitch
 : 1773988708:0;docker search ccswitchs
 : 1773988710:0;docker search ccswitch
@@ -1377,7 +1366,6 @@ export ANTHROPIC_API_KEY="123"
 : 1773989167:0;gcloud auth login --update-adc
 : 1773989181:0;nix search nixpkgs gcloud
 : 1773990891:0;whereisrm
-: 1773990899:0;whereis rm
 : 1773991922:0;trash-put --help
 : 1773991937:0;mkdir abc
 : 1773991947:0;trash-put -rf abc
@@ -1508,7 +1496,6 @@ export ANTHROPIC_API_KEY="123"
 : 1774102817:0;hyde-launch.sh "file-explorer"
 : 1774102821:0;hyde-launch.sh file-explorer
 : 1774102854:0;nvim hypr
-: 1774102877:0;cd hypr
 : 1774102879:0;cat keybindings.conf
 : 1774102929:0;hyde-launch.sh --fall dolphin file-manager
 : 1774102946:0;hyde-launch.sh 
@@ -1541,7 +1528,6 @@ export ANTHROPIC_API_KEY="123"
 : 1774106364:0;nix profile remove nixd
 : 1774107367:0;claude login
 : 1774108253:0;lf ~/.claude/projects/
-: 1774109829:0;;f
 : 1774153030:0;docker stop antigravity-manager
 : 1774157742:0;nvim -v
 : 1774157785:0;rm -rf .local/share/nvim
@@ -1598,17 +1584,13 @@ export ANTHROPIC_API_KEY="123"
 : 1774349363:0;gitnexus impact BaseStrategy 
 : 1774349385:0;gitnexus impact BaseStrategy --direction upstream --depth 3
 : 1774349412:0;gitnexus --help
-: 1774349634:0;lf .claude
 : 1774349678:0;gitnexus setup
 : 1774349892:0;rm -rf .gitnexus .serena .ruff_cache 
-: 1774350090:0;claude mcp 
 : 1774350682:0;curl -X POST "https://api.tavily.com/research" \\
   -H "Content-Type: application/json" \\
-  -d '{"api_key": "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", "query": "å½ƒ³åƒ©ƒ­æƒ¨ƒ¸äºƒ©å±€åƒª¿å¯¹äºƒ®BTCä»·æƒ€¼çƒºƒ¤å½±åƒ³ƒ­æƒ¸¯ä¸ƒªåƒ­ƒ§è¿ƒ¸æƒ¸¯ä¸ƒ«éƒ¹ƒ­"}'
 : 1774416171:0;nvim ~/env/bytecode_env
 : 1774417515:0;claude mcp add --transport http exa https://mcp.exa.ai/mcp
 : 1774420811:0;claude mcp remove 
-: 1774420995:0;claude mcp add --transport http tavily https://mcp.tavily.com/mcp/?tavilyApiKey\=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
 : 1774421086:0;claude mcp add gitnexus -- npx -y gitnexus mcp
 : 1774421697:0;claude mcp add --transport http exa https://mcp.exa.ai/mcp?exaApiKey\=0b22955f-933d-49c1-8cfe-38b189230af8\&tools\=web_search_exa,web_search_advanced_exa,get_code_context_exa,crawling_exa
 : 1774421810:0;claude mcp add --transport http exa https://mcp.exa.ai/mcp?exaApiKey\=0b22955f-933d-49c1-8cfe-38b189230af8\&tools\=web_search_advanced_exa
@@ -1624,8 +1606,6 @@ export ANTHROPIC_API_KEY="123"
 : 1774527945:0;cd WebAI-to-API
 : 1774527985:0;nvim .env
 : 1774528627:0;docker rm webai.ai
-: 1774528640:0;docker ps -a
-: 1774528646:0;docker ps 
 : 1774528671:0;docker rmi d4c0ddea25d4
 : 1774528686:0;docker up
 : 1774528714:0;cp config.conf.example config.conf
@@ -1673,7 +1653,6 @@ export ANTHROPIC_API_KEY="123"
 : 1774679704:0;mosh --help
 : 1774679741:0;mosh --ssh="ssh root@64.83.32.240"
 : 1774679751:0;mosh --ssh=ssh root@64.83.32.240
-: 1774679776:0;ssh root@64.83.32.240
 : 1774763761:0;rm .serena
 : 1774763763:0;rm .serena -rf
 : 1774763777:0;cd .nv
@@ -1711,7 +1690,6 @@ export ANTHROPIC_API_KEY="123"
 : 1774768893:0;git commit -m "improve: del lcoal unlock key in sops.nix"
 : 1774769075:0;nvim flake.
 : 1774769191:0;nix-shell -p statix nixfmt
-: 1774769379:0;nvim flake.nix
 : 1774769558:0;git commit -m "improve: architecture"
 : 1774773604:0;rm temp
 : 1774773607:0;rm temp -rf
@@ -1743,7 +1721,6 @@ export BINANCE_API_SECRET="$(cat binance_ed25519_private.pem)"\
 : 1774864875:0;docker-compose up 
 : 1774865006:0;nix-search RedisInsight
 : 1774865059:0;flatpak search RedisInsight
-: 1774865068:0;flatpak 
 : 1774865072:0;flatpak  install com.redis.RedisInsight
 : 1774865280:0;nix run nixpkgs#redisinsight
 : 1774865495:0;cd docker/redis/
@@ -1757,7 +1734,6 @@ export BINANCE_API_SECRET="$(cat binance_ed25519_private.pem)"\
 : 1774867145:0;ps aux | grep -E "(uv)" | grep -v grep
 : 1774869346:0;mv strategy_research-20260330_191530.tar.gz temp
 : 1774869352:0;tar xf strategy_research-20260330_191530.tar.gz
-: 1774869382:0;rm -rf temp
 : 1774869432:0;make package
 : 1774869723:0;git commit -m "improve live trade"
 : 1774870102:0;cat .env
@@ -1784,7 +1760,6 @@ export BINANCE_API_SECRET="$(cat binance_ed25519_private.pem)"\
 : 1774882357:0;env "$(cat .env | xargs)" && echo $REDIS_PWD
 : 1774882794:0;# ä»¥åƒ°ƒ®çƒ»´æƒ®¥è¾ƒ³åƒ¥¥ top10 å°±èƒ£½çƒ¼ƒ«åƒ¨°ä½ƒ€æƒ£³è¦çƒºƒ¤ç»ƒ³æƒ¾ƒ¼\
 alias top10="ps auxww --sort=-rss | head -n 11 | awk 'NR==1{printf \"%-8s %-10s %-10s %-15s %s\n\", \"USER\", \"PID\", \"%CPU\", \"MEM_USED\", \"COMMAND\"} NR>1{printf \"%-8s %-10s %-10s %-15.2f MB  %s\n\", \$1, \$2, \$3, \$6/1024, \$11}'"
-: 1774883046:0;age
 : 1774883600:0;./.venv/bin/python run_live.py
 : 1774886469:0;git commit -m "add top10 alias list memory usage"
 : 1774886556:0;npx
@@ -1799,7 +1774,6 @@ alias top10="ps auxww --sort=-rss | head -n 11 | awk 'NR==1{printf \"%-8s %-10s 
 : 1774946100:0;nvim spine
 : 1774958222:0;whereis ruff
 : 1774958354:0;tvly search "BTC price"
-: 1774958358:0;tvly login --api-key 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
 : 1774958410:0;rm -rf .agents/
 : 1774958522:0;npx skills add https://github.com/tavily-ai/skills
 : 1774958542:0;lf skills
@@ -1807,7 +1781,6 @@ alias top10="ps auxww --sort=-rss | head -n 11 | awk 'NR==1{printf \"%-8s %-10s 
 : 1774959813:0;nvim .venv/lib/python3.12/site-packages/nautilus_trader/adapters/binance/futures/http/account.py
 : 1774961174:0;nix-search gh
 : 1774961191:0;nvim hy
-: 1774961442:0;gh auth login
 : 1774961530:0;gh status
 : 1774961813:0;claude -r 4157f7e6-5f80-44b1-95e4-bc7b8c94b4d3
 : 1774963503:0;nvim .venv/lib/python3.12/site-packages/nautilus_trader/adapters/binance/
@@ -1866,7 +1839,6 @@ git pull --all
 : 1775116626:0;cd ~/.config/gh
 : 1775116652:0;which git 
 : 1775116670:0;git push origin test --
-: 1775116691:0;gh
 : 1775116719:0;gh repo
 : 1775116725:0;gh repo --help
 : 1775116763:0;git push origin test -
@@ -2026,8 +1998,6 @@ git pull --all
 : 1775289095:0;tvly
 : 1775299730:0;git commit -m "ci: fix too many blank lines"
 : 1775299908:0;git pull --rebase origin test
-: 1775306326:0;rm -rf .git 
-: 1775306367:0;git init 
 : 1775308255:0;echo ".github/workflows/*.yml merge=ours" >> .gitattributes
 : 1775308281:0;git config merge.ours.driver true
 : 1775308295:0;git config rerere.enabled true
@@ -2097,8 +2067,6 @@ git pull --all
 : 1775386657:0;bunx -y ccstatusline@latest
 : 1775391744:0;cargo check 
 : 1775400137:0;git commit -m "chore: move update_instruments_interval_mins to config"
-: 1775403387:0;uv run run_backtest.py -s strategies.momentum_trading -lco
-: 1775407633:0;obsidian --help
 : 1775409021:0;rustfmt
 : 1775409027:0;rustfmt --help
 : 1775409056:0;rust-analyzer --help
@@ -2247,7 +2215,6 @@ git pull --all
 : 1775539624:0;mv free-code claude
 : 1775539660:0;nvim setup.sh
 : 1775539681:0;cat ~/free-code/install.sh
-: 1775542295:0;cd .skills/
 : 1775542351:0;./setup.sh
 : 1775542384:0;rm -rf .gemini .codex 
 : 1775542440:0;cp .skills/* ~/.claude/skills -r
@@ -2277,7 +2244,6 @@ git pull --all
 : 1775557337:0;z
 : 1775557343:0;z docker
 : 1775557349:0;z autor
-: 1775557371:0;cd Workspace/
 : 1775559521:0;./validate_stubs.sh
 : 1775559527:0;nvim validate_stub
 : 1775559531:0;nvim validate_stubs.sh
@@ -2307,7 +2273,6 @@ git config submodule.nautilus_trader.shallow true
 : 1775565994:0;cgit push origin 
 : 1775566001:0;cgit push origin main
 : 1775566009:0;cgit push origin main --force
-: 1775566368:0;mdcat README.md
 : 1775568406:0;rm .venv -rf
 : 1775568457:0;cat ../nautilus-trader-cython-stubs/README.md
 : 1775568495:0;mv ../nautilus-trader-cython-stubs/stubs/* ./.venv/lib/python3.14/site-packages/nautilus_trader
@@ -2362,7 +2327,6 @@ cp autoresearch/claude-plugin/commands/autoresearch.md ~/.claude/commands/autore
 : 1775656898:0;git rm 
 : 1775708992:0;npm uninstall -g gitnexus
 : 1775710005:0;rm CLAUDE.md
-: 1775710009:0;cd .claude/
 : 1775710482:0;git rm plugins/
 : 1775710485:0;git rm plugins/ -r
 : 1775710502:0;git rm plugins -r
@@ -2510,7 +2474,6 @@ wnload/continuous/nautilus_trader-1.225.0-cp314-cp314-manylinux_2_39_x86_64.whl
 : 1776070575:0;git commit -m "update zed config"
 : 1776071911:0;graphify hook status
 : 1776071919:0;graphify hook install
-: 1776081243:0;nix-search lsfg-vk
 : 1776081426:0;lsfg-vk-cli validate
 : 1776158852:0;cd rust
 : 1776158857:0;git clone https://github.com/ultraworkers/claw-code --depth 1
@@ -2534,7 +2497,6 @@ wnload/continuous/nautilus_trader-1.225.0-cp314-cp314-manylinux_2_39_x86_64.whl
 : 1776170425:0;vim ~/.claude/CLAUDE.md
 : 1776170448:0;vi ~/.claude/CLAUDE.md
 : 1776249625:0;git s
-: 1776249648:0;cat .mcp.json
 : 1776249675:0;ls .bg-shell
 : 1776249679:0;ls .bg-shell/manifest.json
 : 1776249684:0;bat .bg-shell/manifest.json
@@ -2574,7 +2536,6 @@ wnload/continuous/nautilus_trader-1.225.0-cp314-cp314-manylinux_2_39_x86_64.whl
 : 1776395887:0;rm anthing
 : 1776395890:0;rm anthing -rf
 : 1776395899:0;mkdir anything
-: 1776405489:0;hyprctl reload
 : 1776405793:0;hyprctl dispatch hyprscrolling
 : 1776405801:0;hyprctl dispatch hyprscrolling move_up
 : 1776405921:0;hyprctl dispatch scrolling up
@@ -2831,7 +2792,6 @@ $3}'
 
 : 1776764697:0;git show b12ae128ff2994026f1edb39c8a6f870f46d871d:strategies/momentum_trading.py\
 
-: 1776765400:0;git ad .
 : 1776765469:0;git commit -m "win: 0.673%, pnl: 3994.61%, improve run live architecture"
 : 1776765668:0;history  | grep "test_"
 : 1776765751:0;nvim tests/unit_tests/execution/test_emulator_list.py
@@ -2937,7 +2897,6 @@ $3}'
 : 1776924326:0;git commit -m "fix multi instruments load error"
 : 1776924412:0;pyright 
 : 1776924425:0;uv tool install pyright
-: 1776924438:0;uv tool install ty
 : 1776924570:0;mempalace search "ci BUG"
 : 1776925192:0;uv tool install ruff
 : 1776927368:0;git commit -m "remove useless indicator"
@@ -2993,7 +2952,6 @@ $3}'
 : 1777011733:0;claude mcp remove gitnexus
 : 1777013277:0;mempalace instructions init
 : 1777013548:0;mempalace instructions search
-: 1777013947:0;python --version
 : 1777013991:0;mkdir oh-my-claude-cdoe
 : 1777013997:0;cd oh-my-claude-cdoe
 : 1777014017:0;cp hooks ~/Workspace/oh-my-claude-cdoe
@@ -3005,7 +2963,6 @@ $3}'
 : 1777014501:0;claude mcp add mempalace -- uvx --from mempalace python -m mempalace.mcp_server
 : 1777015147:0;chmod +x mempal-precompact-hook.sh
 : 1777015152:0;chmod +x mempal-stop-hook.sh 
-: 1777015564:0;uv tool install graphifyy 
 : 1777015675:0;graphify install
 : 1777015768:0;git commit -m "Add mempalace for claude code memory"
 : 1777015868:0;cd Workspace/python/autoresearch
@@ -3125,7 +3082,6 @@ $3}'
 '
 : 1777114034:0;uv run run_backtest.py -s strategies.momentum_trading -bl --config-json ./momentum_trading_optimizer_params.optimized.best.json 
 : 1777114330:0;uv run run_backtest.py -s strategies.momentum_trading -bl --config-json ./momentum_trading_optimizer_params.optimized.best.full.json
-: 1777114590:0;run-help uv
 : 1777123996:0;uv run python run_optimizer.py -c momentum_trading_optimizer_params.optimized.yml -s nsga3
 : 1777124321:0;mkdir strategy_quant
 : 1777124324:0;cd strategy_quant
@@ -3150,7 +3106,6 @@ $3}'
 : 1777134392:0;uv run run_backtest.py -s strategies.momentum_trading -bl --config-json momentum_trading_optimizer_params.optimized.best.full.json
 : 1777134406:0;uv run run_backtest.py -s strategies.momentum_trading -bl --config-json bestv1.full.json
 : 1777134465:0;uv run run_backtest.py -s strategies.momentum_trading --config-json bestv1.full.json
-: 1777134557:0;uv run run_backtest.py -s strategies.momentum_trading
 : 1777134933:0;uv run run_sensitivity.py
 : 1777135322:0;uv run python run_sensitivity.py -s strategies.momentum_trading
 : 1777135712:0;uv run python run_optimizer.py -c momentum_trading_optimizer_params.optimized.yml
@@ -3265,7 +3220,6 @@ $3}'
 : 1777372159:0;uv run run_optimizer.py -c optimizer_params_momentum_trading.yml 
 : 1777373303:0;uv run sensitivity_sampler.py -s strategies.momentum_trading --llm-constraints 
 : 1777373380:0;uv run sensitivity_sampler.py -s strategies.momentum_trading -n 3 -p 6
-: 1777383784:0;pkill uv
 : 1777383786:0;uv add xgboost shap scipy pandas matplotlib scikit-learn
 : 1777385382:0;uv run lhs_shap_sampler.py -s strategies.momentum_trading -n 10 -p 4
 : 1777385442:0;uv run lhs_shap_sampler.py -s strategies.momentum_trading -n 100 -p 4
@@ -3311,7 +3265,6 @@ $3}'
 : 1777542528:0;mempalace 
 : 1777542688:0;sudo nixos-rebuild switch --option substituters "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store\
   https://cache.nixos.org"
-: 1777543495:0;vinput --help
 : 1777543626:0;vinput provider 
 : 1777543641:0;vinput model
 : 1777544172:0;vinput scene 
@@ -3347,16 +3300,13 @@ $3}'
 : 1777559273:0;vinput model add qwen3-asr-0.6b-int8
 : 1777559280:0;vinput model add qwen3-asr-0.6b-int8/vinput-model.json
 : 1777559291:0;vinput model add qwen3-asr-0.6b-int8/conv_frontend.onnx
-: 1777564740:0;vinput-gui
 : 1777565200:0;cat ~/env/cpamc.env
-: 1777565251:0;vinput 
 : 1777565261:0;vinput  provider
 : 1777565264:0;vinput  provider --help
 : 1777565267:0;vinput  provider list
 : 1777565304:0;vinput  llm --help
 : 1777565308:0;vinput  llm ls
 : 1777565314:0;vinput  llm list
-: 1777615351:0;nvidia-smi
 : 1777620966:0;git commit -m "ts_event2datetime add strftime format on-off, add Break5m1MScalpingStrategy basic skeleton"
 : 1777622489:0;git reset --hard 02e622f4b6eb3f96fb92ec901890778dc77f5804
 : 1777627154:0;uv run run_backtest.py -s strategies.break5m_1mscalping 
@@ -3368,10 +3318,7 @@ $3}'
 : 1777696157:0;neovim
 : 1777696169:0;nix-shell -p neovim
 : 1777696212:0;neovim .
-: 1777696294:0;nix-shell -p neovide
 : 1777696319:0;uv tool install mempalace --upgrade 
-: 1777696336:0;neovide .
-: 1777696491:0;uv run run_backtest.py -s strategies.momentum_trading 
 : 1777696555:0;uv run oat_sampler.py -s strategies.momentum_trading -n 10 -p 6
 : 1777700753:0;git show f954151055e3d0570739d87909b19fa5ea7658a1:sensitivity_sampler.py 
 : 1777700796:0;git show 3a3274e0053adcab1ddbaad8ec16acc9de029622:sensitivity_sampler.py 
@@ -3395,7 +3342,6 @@ $3}'
 : 1777704614:0;rm -rf ./modules/hm/config/nvim/graphify-out
 : 1777704697:0;rm -rf entities projects skills synthesis superpowers references journal concepts 
 : 1777704724:0;cd obsidian-wiki
-: 1777704750:0;cd notes
 : 1777704865:0;cd Workspace/obsidian-wiki
 : 1777704870:0;bash setup.sh
 : 1777704951:0;cat CLAUDE.md
@@ -3405,7 +3351,6 @@ $3}'
 : 1777705917:0;nix-search defuddle
 : 1777706081:0;nix-shell -p defuddle-cli
 : 1777706845:0;bun run dev:web
-: 1777707000:0;mdcat CLAUDE.md
 : 1777707007:0;nvm CLAUDE.md
 : 1777707081:0;bun run cli
 : 1777707491:0;mdcat
@@ -3443,7 +3388,6 @@ $3}'
 : 1777717273:0;git commit -m "move strategy <-> dict fn to utils\
 - live suuport from file load config"
 : 1777718047:0;git commit -m "fix sampler use old strategy <-> dict, fix typing"
-: 1777720319:0;uv run base/percentage.py
 : 1777720367:0;uv run oat_sampler.py -s strategies.momentum_trading -n 2 -p 6
 : 1777720648:0;git commit -m "fix Percentage serialization to str"
 : 1777728949:0;uv run run_backtest.py -s strategies.momentum_trading -bl --config-json ./optimizer/momentum_trading/active.fullv1.json
@@ -3521,7 +3465,6 @@ $3}'
 : 1777902983:0;cd Qwen3___6-35B-A3B-Claude-4___6-Opus-Reasoning-Distilled-APEX-GGUF
 : 1777903003:0;mv Qwen3___6-35B-A3B-Claude-4___6-Opus-Reasoning-Distilled-APEX-GGUF Qwen3.6-35B-A3B-Claude-4.6-Opus-Reasoning-Distilled-APEX-GGUF
 : 1777903030:0;mv Qwen3___6-35B-A3B-Claude-4___6-Opus-Reasoning-Distilled-APEX-GGUF qwen3.6-35B-A3B-Claude-4.6-Opus-Reasoning-Distilled-APEX-GGUF
-: 1777904649:0;trash-empty
 : 1777904662:0;rm -rf /home/hydenix/.local/share/Trash/files/strategy_research
 : 1777904665:0;sudo rm -rf /home/hydenix/.local/share/Trash/files/strategy_research
 : 1777905586:0;code
@@ -3543,7 +3486,6 @@ $3}'
 : 1777959615:0;rm -rf code
 : 1777959651:0;rm -rf snake.html
 : 1777960593:0;cd llama.cpp-turboquant-mtp
-: 1777966148:0;docker stop ktransformers
 : 1777966192:0;cp llama.cpp-turboquant-mtp ~/.cache/modelscope/hub/ -r
 : 1777968472:0;cd ~/.cache/modelscope
 : 1777968518:0;rm -rf mudler 
@@ -3573,7 +3515,6 @@ $3}'
 : 1778060909:0;uv run run_backtest.py -s strategies.macd_1mscalping -bl --config-json ./optimizer/macd_1mscalping/active.full.json
 : 1778073085:0;modelscope download "jiaoyuan/Qwen3.5-27B-Claude-Opus-4.6-Distill-GGUF" --include "Qwen3.5-27B-IQ4_KS.gguf"
 : 1778076920:0;rm .envrc
-: 1778134703:0;f
 : 1778134718:0;rm Qwen3.5-27B-Claude-Opus-4.6-Distill-GGUF
 : 1778134732:0;mv Qwen3___5-27B-Claude-Opus-4___6-Distill-GGUF Qwen3.5-27B-Claude-Opus-4.6-Distill-GGUF
 : 1778134734:0;cd Qwen3.5-27B-Claude-Opus-4.6-Distill-GGUF
@@ -3649,7 +3590,6 @@ $3}'
 : 1778573686:0;uv run run_backtest.py -s test_strategy.test_strategy -lco | head -n 200
 : 1778583163:0;mdcat cmd
 : 1778583166:0;bat cmd
-: 1778644270:0;cd .local/share/Trash
 : 1778647242:0;nix-shell -p python313Packages.modelscope
 : 1778647732:0;modelscope download "mudler/Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled-APEX-GGUF" --include "Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled-APEX-I-Compact.gguf"
 : 1778647783:0;modelscope download "mudler/Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled-APEX-GGUF" --include "Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled-APEX-I-Quality.gguf"
@@ -3662,8 +3602,6 @@ $3}'
 : 1778927284:0;gsd
 : 1778927303:0;gsd-cli
 : 1778927387:0;npm install -g gsd-pi@latest
-: 1779110627:0;sudo reboot
-: 1779459972:0;nvim a
 : 1780379837:0;uv run run_backtest.py -s test_strategy.test_strategy -lco 
 : 1780386054:0;unzip Godot_v4.6.3-stable_mono_linux_x86_64.zip
 : 1780386060:0;cd Godot_v4.6.3-stable_mono_linux_x86_64
@@ -3673,7 +3611,6 @@ $3}'
 : 1780386141:0;rm Godot_v4.6.3-stable_mono_linux_x86_64 -rf
 : 1780386148:0;rm *.avif
 : 1780395793:0;rm -rf hf Jackrong MaimaiSuirai mudler 
-: 1780395797:0;df -lh
 : 1780464581:0;uv run run_backtest.py -s test_strategy.test_strategy 
 : 1780472188:0;uv run run_backtest.py -s test_strategy.test_strategy -bl
 : 1780548244:0;uv run run_backtest.py -s test_strategy.test_strategy -lco
@@ -3684,7 +3621,6 @@ $3}'
 : 1780550029:0;uv run run_backtest.py -s strategies.momentum_trading --config-json ./optimizer/momentum_trading/btcarchive/active.fullv3.json -lco
 : 1780550435:0;mkdir HauhauCS
 : 1780550445:0;mv ~/Downloads/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf ./
-: 1780550634:0;watch -n 2 nvidia-smi
 : 1780550843:0;cd .github/workflows/
 : 1780550912:0;rm -rf build-docs.yml build-v2.yml build.yml cli-binaries.yml codeql-analysis.yml copilot-setup-steps.yml coverage.yml docker.yml dst.yml nightly-docs-features-check.yml nightly-merge.yml nightly-miri.yml nightly-tests.yml openssf-scorecard.yml performance.yml security-audit.yml
 : 1780550997:0;rm snake.html
@@ -3721,7 +3657,6 @@ $3}'
 : 1780569490:0;act --help
 : 1780569523:0;cd /home/hydenix/.cache/actcache
 : 1780569681:0;act -j pre-commit -P ubuntu-latest=catthehacker/ubuntu:act-latest --reuse
-: 1780571155:0;nvim ~/.claude/settings.json
 : 1780571368:0;nix profile remove claude-code-nix
 : 1780571442:0;npm install -g @anthropic-ai/claude-code@v2.1.140
 : 1780571598:0;~/.npm-global/bin
@@ -3730,12 +3665,10 @@ $3}'
 : 1780728228:0;cd HauhauCS
 : 1780728433:0;npm install -g @anthropic-ai/claude-code@v2.1.129
 : 1780731984:0;bun install -g @oh-my-pi/pi-coding-agent --registry https://registry.npmmirror.com
-: 1780732047:0;cd /home/hydenix/.cache/.bun/bin
 : 1780732093:0;cd ~/.bun/bin
 : 1780734326:0;nix flake show github:oven-sh/bun
 : 1780735743:0;bun
 : 1780736159:0;npm install -g bun
-: 1780736183:0;bun --version
 : 1780736497:0;rm ~/.omp
 : 1780736699:0;claude mcp remove mempalace
 : 1780736924:0;nvim ~/.omp/
@@ -3791,18 +3724,15 @@ $3}'
 : 1781008956:0;uv run run_backtest.py -s strategies.momentum_trading --config-json ./optimizer/testing_dev/active.fullv1.json -bl
 : 1781078845:0;uv run run_backtest.py -s strategies.momentum_trading --config-json ./optimizer/momentum_trading/btc_winrate/active.full.json -lco
 : 1781081054:0;uv run run_optimizer.py -s strategies.momentum_trading
-: 1781086900:0;uv run run_live.py -m testnet
 : 1781089964:0;git log --oneline
 : 1781090360:0;uv run run_backtest.py -s strategies.momentum_trading --config-json ./optimizer/momentum_trading/btc_winrate/active.best.json -bl
 : 1781102666:0;uv run run_backtest.py -s strategies.momentum_trading --get-config-json
 : 1781104685:0;nvim 337cf2db-9b94-4611-b4c7-69cb6f9993fd.conf
 : 1781105854:0;npm
-: 1781107753:0;cd .cache/modelscope/hub/models/
 : 1781152169:0;ðƒ¿ƒ¸®
 : 1781152692:0;rm ~/.omp -rf
 : 1781153887:0;cat docker-compose.yml | wl-copy
 : 1781157997:0;cat ~/Downloads/337cf2db-9b94-4611-b4c7-69cb6f9993fd.conf
-: 1781162727:0;clash-verge
 : 1781163831:0;claude --dangerously-skip-permissions
 : 1781164517:0;wg-quick
 : 1781164570:0;sudo wg-quick up ~/Downloads/8e3794da-8fe6-4ff2-9495-4b9c0bd0c7a2.conf
@@ -3821,7 +3751,6 @@ $3}'
 : 1781250116:0;cd docker/wg-easy
 : 1781250495:0;sudo rm -rf wg-easy/
 : 1781250646:0;docker compose restart
-: 1781250685:0;rm -rf  wg-easy
 : 1781252022:0;docker exec -it wg-easy ss
 : 1781252057:0;docker exec -it wg-easy bash
 : 1781252178:0;iptables -t nat -L PREROUTING -n 2>&1 | head -20\
@@ -3853,7 +3782,6 @@ $3}'
 : 1781255839:0;find / -name "etc_wireguard"
 : 1781255841:0;sudo find / -name "etc_wireguard"
 : 1781255869:0;cd ../wg-easy
-: 1781256046:0;sudo rm -rf .*
 : 1781256053:0;sudo rm -rf etc_wireguard/
 : 1781256056:0;rm docker-compose.yml
 : 1781256164:0;docker start wg-easy
@@ -3881,10 +3809,7 @@ $3}'
 : 1781256916:0;ss -ulpn
 : 1781257057:0;cat ~/Downloads/Iphone.conf
 : 1781257471:0;cat docker-compose.yml
-: 1781257812:0;sudo rm -rf wg-easy
 : 1781257984:0;cd wg-easyv2/etc_wireguard
-: 1781258200:0;cd do
-: 1781258218:0;sudo rm -rf ./*
 : 1781258249:0;nvim docker-compose.yml
 : 1781259339:0;verge-mihomo --version
 : 1781259840:0;sudo ufw disable
@@ -3899,7 +3824,6 @@ $3}'
 : 1781262777:0;sudo cat ~/Downloads/Linux.conf 
 : 1781262886:0;nvim /etc/wireguard/wg_test.conf
 : 1781262889:0;sudo -e /etc/wireguard/wg_test.conf
-: 1781263172:0;clash-verge --version
 : 1781263176:0;clash-verge --help
 : 1781263185:0;clash-verge-service --version
 : 1781263303:0;systemctl status clash-verge-service.service
@@ -3912,7 +3836,6 @@ $3}'
 : 1781338385:0;git commit -m "upgrade to 26.x, optimizer code"
 : 1781338977:0;docker exec -it wg-easy ss -ulpn
 : 1781338993:0;cd wg-easyv2
-: 1781339003:0;cd docker
 : 1781339007:0;rm -rf wg-easyv2
 : 1781339008:0;sudo rm -rf wg-easyv2
 : 1781339014:0;cd wg-easy
@@ -3925,7 +3848,6 @@ $3}'
 : 1781341311:0;mv config.yml ../
 : 1781341322:0;mv ../config.yml ./
 : 1781341545:0;omp config set tools.discoveryMode off
-: 1781341616:0;mkdir skills
 : 1781341631:0;omp config set skills.ignoredSkills "~/.omp/skills"
 : 1781341637:0;omp config set skills.ignoredSkills=["~/.omp/skills"]
 : 1781341651:0;omp config set skills.ignoredSkills ["~/.omp/skills"]
@@ -3939,7 +3861,6 @@ $3}'
 : 1781342877:0;cd ~/.omp
 : 1781342890:0;omp config | grep mcp
 : 1781342922:0;omp --continue
-: 1781342978:0;claude 
 : 1781344247:0;npm install -g lean-ctx-bin 
 : 1781344345:0;uv tool install python-lsp-server
 : 1781344586:0;lean-ctx setup
@@ -3958,8 +3879,6 @@ $3}'
 : 1781354402:0;uv run scripts/download_binance_data.py -s sol -t 1m -m full -d 210
 : 1781354574:0;uv run scripts/download_binance_data.py -s bch -t 1m -m full -d 180
 : 1781358305:0;uv run run_backtest.py -s strategies.momentum_trading --config-json ./optimizer/momentum_trading/active.full.json 
-: 1781365441:0;cat a
-: 1781365445:0;rm a
 : 1781365450:0;cat a.yml
 : 1781365465:0;rm a.yml
 : 1781365473:0;cd old-computer-file
@@ -3982,13 +3901,11 @@ $3}'
 
 : 1781461021:0;uv run run_optimizer.py -s strategies.testing_dev 
 : 1781509290:0;cat ~/cmd
-: 1781509473:0;cd ~/.claude/
 : 1781509495:0;lean-ctx 
 : 1781509499:0;lean-ctx help
 : 1781509511:0;lean-ctx uninstall
 : 1781509752:0;cd ~/.config/opencode
 : 1781510042:0;omp 
-: 1781512737:0;nvim CLAUDE.md
 : 1781522665:0;uv run python run_backtest.py -s strategies.testing_dev --config-json optimizer/testing_dev/active.full.json -i -bl\
 
 : 1781523270:0;uv run python run_backtest.py -s strategies.testing_dev -i \
@@ -4020,12 +3937,10 @@ $3}'
 : 1781679891:0;cat ~/Downloads/Linux\ \(1\).conf
 : 1781682278:0;cd hydenix/
 : 1781682305:0;direnv
-: 1781682352:0;cat secrets.yaml
 : 1781682383:0;nvim shell.nix
 : 1781682401:0;cd config
 : 1781682439:0;cat anything/clash-config.yaml| wl-copy
 : 1781682449:0;sops clash-config.yml
-: 1781682454:0;nvim clash-config.yaml
 : 1781682646:0;cat shell.nix
 : 1781682705:0;sops --encrypt clash-config.yaml 
 : 1781682785:0;sops --encrypt /home/hydenix/anything/clash-config.yaml > modules/system/config/clash-config.yaml
@@ -4103,7 +4018,6 @@ $3}'
 : 1782050081:0;codegraph --help
 : 1782050139:0;codegraph install --target=claude --yes  
 : 1782050244:0;cat .codegraph/errors.log
-: 1782052833:0;git diff
 : 1782052863:0;git push -u origin 
 : 1782052872:0;cgit push -u origin 
 : 1782053812:0;history  | grep "git update-index"
@@ -4118,10 +4032,8 @@ $3}'
 : 1782056897:0;uv run run_backtest.py -s strategies.momentum_trading --config-json ./optimizer/momentum_trading/active.full.json -bl
 : 1782057263:0;uv run run_optimizer.py -s strategies.momentum_trading 
 : 1782108013:0;uv run run_backtest.py -s strategies.momentum_trading --config-json ./optimizer/momentum_trading/btc/active.full.json -bl
-: 1782108381:0;uv run run_live.py -m live
 : 1782108473:0;export TERM=xterm-256color
 : 1782109177:0;make upload\ 
-: 1782110995:0;i
 : 1782112021:0;git checkout test
 : 1782112285:0;cat msg_emulation.txt
 : 1782112448:0;cd hy
@@ -4156,10 +4068,8 @@ $3}'
 : 1782308084:0;uv run run_backtest.py -s strategies.break5m_1mscalping --config ./optimizer/break5m_1mscalping/eth/active.full.json -bl
 : 1782308605:0;uv run run_backtest.py -s strategies.momentum_trading --config-json ./optimizer/momentum_trading/sol/active.full.json -bl
 : 1782308874:0;uv run run_backtest.py -s strategies.break5m_1mscalping --config ./optimizer/break5m_1mscalping/btc/active.full.json
-: 1782309354:0;nvidia-smi 
 : 1782362613:0;cd opencode
 : 1782362695:0;nvim  ~/env/xl.env
-: 1782376308:0;cat .sops.yaml
 : 1782376329:0;cat modules/system/config/shell.nix
 : 1782378862:0;cd hydenix/modules/system/config
 : 1782378870:0;./shell.nix
@@ -4197,14 +4107,12 @@ $3}'
 : 1782482618:0;watch -n 2free  -lh
 : 1782483063:0;mv BTCUSDT-aggTrades-2025-12.zip BTCUSDT-aggTrades-2026-01.zip BTCUSDT-aggTrades-2026-02.zip BTCUSDT-aggTrades-2026-03.zip BTCUSDT-aggTrades-2026-04.zip ~/temp
 : 1782483515:0;uv run scripts/download_binance_datav2.py -t futures -ft um -dt aggTrades -s btcusdt -d 60 -m full --merge
-: 1782483519:0;watch -n 2 free  -lh
 : 1782486629:0;uv run scripts/download_binance_datav2.py -t futures -ft um -dt aggTrades -s btcusdt -d 30 -m full --merge
 : 1782486699:0;uv run scripts/download_binance_datav2.py -t futures -ft um -dt aggTrades -s btcusdt -d 3 -m full 
 : 1782487165:0;ls catalog/data/trade_tick -lh
 : 1782490222:0;ls catalog/data/trade_tick/AGGTRADES_BTCUSDT-PERP.BINANCE_FUTURES -lh
 : 1782490226:0;uv run scripts/download_binance_datav2.py -t futures -ft um -dt aggTrades -s btcusdt -d 3 -m full --merge 
 : 1782491897:0;ty check scripts/download_binance_datav2.py
-: 1782493067:0;cd .cache
 : 1782493071:0;ls -la
 : 1782494331:0;uv add pytest-timeout
 : 1782494355:0;uv run pytest tests/test_download_binance_datav2.py --cov=scripts.dow\
@@ -4250,8 +4158,6 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1782571310:0;pi install git:https://github.com/hasit/pi-community-themes
 : 1782571450:0;pi uninstall git:https://github.com/hasit/pi-community-themes
 : 1782571458:0;pi install npm:@spences10/pi-themes
-: 1782572145:0;docker start ktransformers
-: 1782572147:0;docker exec -it ktransformers bash
 : 1782572503:0;pi install npm:pi-workspace-history
 : 1782572510:0;pi update --extensions
 : 1782572848:0;pi install npm:@plannotator/pi-extension
@@ -4269,7 +4175,6 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1782578817:0;ty --stdio
 : 1782578844:0;ty
 : 1782579144:0;uv tool upgrade ty
-: 1782579229:0;ty --version
 : 1782579232:0;ty --help
 : 1782579365:0;uv tool install ty-daemon
 : 1782579374:0;ty server --stdio
@@ -4289,12 +4194,8 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1782630954:0;systemctl status systemd-oomd
 : 1786434428:0;uv run run_backtest.py 
 : 1786434989:0;uv run run_backtest.py -s strategies.break5m_1mscalping --stream
-: 1786434994:0;uv run run_backtest.py -s strategies.break5m_1mscalping --stream -bl
-: 1786435336:0;uv run run_backtest.py -s strategies.momentum_trading -bl
 : 1786528149:0;obsidian docs/tmp/BUG.md
-: 1786625630:0;nvim ~/.claude/CLAUDE.md
 : 1786630430:0;git commit -m "Refactoring ai code"
-: 1786634235:0;uv run run_backtest.py -s strategies.momentum_trading -bl 
 : 1786634311:0;git commit -m "clean code run_backtest.py"
 : 1786634919:0;git commit -m "clean code run_live.py"
 : 1786634949:0;nvim ~/.claude/skills/clean-code-python/
@@ -4302,21 +4203,15 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1786635729:0;git rebase -i HEAD~20
 : 1786703235:0;cat /etc/hosts
 : 1786703281:0;cat /etc/ssh/ssh_host_ed25519_key
-: 1786703297:0;cat /etc/ssh/ssh_host_ed25519_key 
 : 1786703313:0;sudo cat /etc/ssh/ssh_host_rsa_key
 : 1786703353:0;sops secrets.clash-config.yaml
-: 1786703392:0;rm -rf secrets.clash-config.yaml
 : 1786703411:0;mv /etc/ssh/ssh_host_ed25519_key ./
 : 1786703440:0;cat ~/hydenix/.sops.yaml
-: 1786703475:0;sops secrets.GigabyteB850_host_ed25519_key.text
-: 1786703485:0;sudo cat /etc/ssh/ssh_host_ed25519_key 
 : 1786703497:0;sudo cat /etc/ssh/ssh_host_ed25519_key | wl-copy
 : 1786703513:0;mkdir secrets
 : 1786703530:0;mv *.text *.yaml *.nix secrets
-: 1786703621:0;sops secrets.yaml
 : 1786703697:0;icu
 : 1786715525:0;ipython
-: 1786715528:0;python
 : 1786716185:0;python test.py
 : 1786720665:0;git reset --soft HEAD^
 : 1786720714:0;git restore --staged test.py
@@ -4329,7 +4224,6 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1786725478:0;nvim ~/.config/hypr/keybindings.conf
 : 1786727371:0;uv run run_backtest.py -s strategies.taichi_grid --get-config-json
 : 1786727476:0;git commit -m "taichi grid strategy code refactor"
-: 1786730872:0;uv run pytest tests/*
 : 1786773751:0;nix-shell -p npm
 : 1786773760:0;nix-shell -p nodejs
 : 1786773777:0;npm install -g npm@12.0.2
@@ -4338,7 +4232,6 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1786773991:0;sudo nix-channel --update
 : 1786774205:0;sudo nixos-rebuild switch --upgrade
 : 1786774387:0;sudo nix-collect-garbage -d
-: 1786774651:0;node --version
 : 1786774660:0;npx @deepseek-ai/dsh web
 : 1786774708:0;npx @deepseek-ai/dsh web --expose-internals
 : 1786774733:0;NODE_OPTIONS="--expose-internals" npx @deepseek-ai/dsh web 
@@ -4354,13 +4247,10 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1786775137:0;cd /home/hydenix/node_modules
 : 1786775223:0;node --expose-internals ./dsh --help
 : 1786775272:0;dsh --profile tui
-: 1786807659:0;claude
 : 1786813822:0;uv run strategies/taichi_grid.py
 : 1786813884:0;uv run python -m strategies.taichi_grid
 : 1786817714:0;git checkout strategies/taichi_grid.py
 : 1786818964:0;git commit -m "taichi grid strategy improve skeleton"
-: 1786858315:0;git reset --hard HEAD
-: 1786858321:0;git reset --hard ^HEAD
 : 1786858370:0;git checkout strategies/
 : 1786860902:0;uv run python -m strategies.testing_dev
 : 1786903915:0;uv run pytest tests/test_taichi_grid_phase1.py
@@ -4423,7 +4313,6 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1786953079:0;rm -rf preset
 : 1786953462:0;mkdir temp
 : 1786953468:0;mv dsh-external-dsh-super-injector-0.3.3.tgz temp
-: 1786953470:0;cd temp
 : 1786953476:0;tar xf dsh-external-dsh-super-injector-0.3.3.tgz
 : 1786953528:0;mv package dsh-super-injector
 : 1786953580:0;mv dsh-super-injector /home/hydenix/.dsh/.plugin 
@@ -4448,7 +4337,6 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1786955218:0;cd ../.agent-presets
 : 1786955233:0;trash-list 
 : 1786955327:0;cd router-standard
-: 1786955336:0;rm -rf ./*
 : 1786955344:0;rm -rf router-*
 : 1786955379:0;cp preset/preset ~/.dsh/.agent-presets/router-standard
 : 1786955381:0;cp preset/preset ~/.dsh/.agent-presets/router-standard -r
@@ -4460,11 +4348,9 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1786956768:0;ls .plugin
 : 1786959754:0;uv run pytest tests/test_taichi_grid_phase1.py --capture=no
 : 1786963834:0;dsh plugin --profile web add @anionex/dsh-turn-rewind
-: 1786972118:0;cd .agents
 : 1786972142:0;rm -rf .agents .antigravity .antigravity_tools
 : 1786972145:0;rm -rf .agents .antigravity .antigravity_tools -rf
 : 1786972147:0;sudo rm -rf .agents .antigravity .antigravity_tools -rf
-: 1786972151:0;c;ear
 : 1786972370:0;dsh plugin --profile web add dsh-web-plugin-manager@latest
 : 1786972446:0;dsh plugin --profile web add github:lxzy-7/dsh-plugin-guard
 : 1786973520:0;dsh plugin --profile web rm dsh-plugin-healthcheck
@@ -4474,7 +4360,6 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1786974231:0;rm settings.yaml
 : 1786974239:0;mv sss settings.yaml
 : 1786974270:0;rm package.json
-: 1786974322:0;nvim package.json
 : 1786974432:0;cd .plugin
 : 1786974435:0;cd dsh-super-injector
 : 1786974449:0;dsh plugin --profile web add ./dsh-super-injector
@@ -4502,20 +4387,14 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1786978080:0;$(pwd)
 : 1786978083:0;echo $(pwd)
 : 1786978102:0;pnpm config set global-dir "$(pwd)"
-: 1786978108:0;cd bin
 : 1786978197:0;./dsh
-: 1786978200:0;./dsh web
 : 1786978236:0;lf .npm
 : 1786978334:0;pnpm install -g @anthropic-ai/claude-code
 : 1786978370:0;rm -rf .npm
-: 1786978384:0;claude --version
 : 1786978834:0;cd .npm-global
 : 1786979083:0;pnpm --help
-: 1786979187:0;mv .dsh dsh 
 : 1786979221:0;cat ~/.npm-global/bin/dsh
 : 1786979245:0;rm -rf .dsh
-: 1786979247:0;mv dsh .dsh
-: 1786979285:0;dsh --profile web list
 : 1786979308:0;node --expose-internals ~/.npm-global/bin/dsh plugin 
 : 1786979354:0;node --expose-internals ~/.npm-global/bin/dsh plugin list
 : 1786979408:0;dsh plugin --profile web add @linxin666/dsh-web-ui-all
@@ -4541,9 +4420,6 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1787050468:0;uv run python -m coverage run -m pytest tests/taichi_grid/ 
 : 1787050610:0;uv run python -m coverage report -m --include="strategies/taichi_grid/*"\
 
-: 1787056533:0;nix-shell -p lsfg-vk lsfg-vk-ui
-: 1787056547:0;lsfg-vk-ui
-: 1787064977:0;claude --dangerously-skip-permissions  --continue
 : 1787069834:0;uv run python -m coverage run -m pytest tests/taichi_grid/ -q && uv run python -m coverage report -m --include="tests/taichi_grid/*"
 : 1787070158:0;uv run python -m coverage run -m pytest tests/taichi_grid/ -q 
 : 1787070368:0;source ~/env/bytecode.env
@@ -4555,7 +4431,6 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1787072048:0;git clone --recurse-submodules https://github.com/yjh051108/dsh-routing-suite.git
 : 1787072051:0;git clone --recurse-submodules https://github.com/yjh051108/dsh-routing-suite.git --depth 1
 : 1787072333:0;cd preset
-: 1787129873:0;cd .claude
 : 1787129883:0;mkdir socpe-modify
 : 1787129888:0;cd socpe-modify
 : 1787129899:0;nvim SKILL.md
@@ -4590,7 +4465,6 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1787158292:0;corepack
 : 1787158314:0;corepack --help
 : 1787158426:0;export HEADROOM_NO_CCR=1
-: 1787158494:0;exit
 : 1787158567:0;nvim /home/hydenix/.dsh/profiles/web/pnpm-workspace.yaml
 : 1787158804:0;cd /home/hydenix/.dsh/profiles/web/
 : 1787158811:0;nvim .npmrc
@@ -4598,8 +4472,6 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1787158903:0;rm .npmrc
 : 1787158965:0;cat ./npmrc >  ~/.npmrc
 : 1787159008:0;rm ~/.npmrc
-: 1787159104:0;nvim ~/.npm-global/bin/dsh
-: 1787159145:0;dsh
 : 1787159265:0;corepack npm dsh plugin --profile web add github:liangmianya/dsh-synapse
 : 1787159314:0;corepack use npm
 : 1787159338:0;corepack use yarn
@@ -4623,7 +4495,6 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1787201724:0;uv tool install "headroom-ai[all]" --index-url https://mirrors.aliyun.com/pypi/simple/
 : 1787201737:0;uv tool install "headroom-ai[all]" 
 : 1787202014:0;headroom mcp uninstall
-: 1787202022:0;claude mcp list
 : 1787202029:0;headroom mcp status
 : 1787202090:0;npm install -g openwolf
 : 1787202096:0;pnpm install -g openwolf
@@ -4652,7 +4523,6 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1787228130:0;npm uninstall -g @deepseek-ai/dsh
 : 1787228145:0;pnpm setup
 : 1787228276:0;pnpm config set global-bin-dir "~/.npm-global/bin"
-: 1787228296:0;cd .npm-global/bin
 : 1787228303:0;pnpm config set global-bin-dir "$(pwd)"
 : 1787228364:0;pnpm delete prefix
 : 1787228372:0;pnpm config delete prefix
@@ -4664,7 +4534,6 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1787228536:0;dsh web 
 : 1787228603:0;pnpm root -g
 : 1787228634:0;export NODE_PATH="$(pnpm root -g):$NODE_PATH"
-: 1787228638:0;dsh web
 : 1787228677:0;pnpm rm -g @deepseek-ai/dsh
 : 1787229005:0;cd /home/hydenix/.dsh/profiles/web
 : 1787229011:0;corepack pnpm dsh plugin --profile web add github:liangmianya/dsh-synapse
@@ -4690,20 +4559,15 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1787251830:0;uv run python run_backtest.py -s strategies.taichi_grid --repl
 : 1787252084:0;uv run python run_backtest.py -s strategies.taichi_grid -bl
 : 1787252286:0;uv run python run_backtest.py -s strategies.taichi_grid -bl --repl
-: 1787288804:0;cd env
-: 1787289559:0;nvim
 : 1787293258:0;mkdir dsh
 : 1787293303:0;nvim .mcp
 : 1787293450:0;mv dsh agent-bridge
 : 1787293455:0;mv agent-bridge ../
 : 1787293522:0;cd ~/env/
 : 1787293610:0;builtin cd -- /home/hydenix/.cache/uv/archive-v0/ovgoSv94CwjR860t/headroom/learn
-: 1787293877:0;npm config set allow-scripts=@anthropic-ai/claude-code --location=user
-: 1787293880:0;npm install -g @anthropic-ai/claude-code
 : 1787293939:0;ANTHROPIC_TARGET_API_URL=https://opencode.ai/zen/go/ headroom proxy
 : 1787294056:0;cat ~/env/hy3.env
 : 1787294150:0;nvim ~/env/hy3.env
-: 1787294338:0;node --expose-internals ~/.npm-global/bin/dsh web
 : 1787294435:0;node --expose-internals ~/.npm-global/bin/dsh web ----no-open
 : 1787295494:0;google-chrome-stable --remote-debugging-port=9222
 : 1787295534:0;google-chrome --remote-debugging-port=9222 --user-data-dir="$HOME/.config/google-chrome-debug"
@@ -4728,7 +4592,6 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1787307349:0;cat ~/.claude/CLAUDE.md > ~/.dsh/AGENTS.md
 : 1787307355:0;cat ~/.dsh/AGENTS.md
 : 1787307782:0;dsh plugin --profile web add ~/Workspace/deepseek-harness-plugin/dsh-routing-suite/injector
-: 1787309491:0;ls -lh
 : 1787309507:0;rm session.jsonl.zstd 
 : 1787310602:0;cd dsh-web-search-extend
 : 1787312444:0;dsh plugin --profile web add billion-context-dsh
@@ -4755,14 +4618,11 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1787331065:0;opencode 
 : 1787331100:0;nix-shell -p opencode
 : 1787331298:0;cd .claude/skills
-: 1787331348:0;npx skills list
 : 1787331363:0;npx skills find skill-create
 : 1787331383:0;npx skills find skill-creator
 : 1787331418:0;npx skills add anthropics/skills@skill-creator
 : 1787333344:0;cd .claude/skills/clean-code-python
 : 1787366890:0;git checkout upstream
-: 1787370058:0;git init
-: 1787371703:0;nvim .gitignore
 : 1787380132:0;headroom learn --model gemini/gemini-flash-latest
 : 1787381800:0;cd ../dsh-agent-bridge.nvim
 : 1787316839:65457;OPENAI_TARGET_API_URL=https://opencode.ai/zen/go/ ANTHROPIC_TARGET_API_URL=https://opencode.ai/zen/go/ headroom proxy
@@ -4776,13 +4636,11 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1787413890:0;dsh plugin --profile web up git+https://github.com/omdsh-dev/dsh-annotation.git
 : 1787414517:0;git clone https://github.com/omdsh-dev/dsh-annotation.git --depth 1
 : 1787414556:0;rm ide-pill-x2.png ide-popover.png 
-: 1787421535:0;cd .dsh/
 : 1787421720:0;dsh plugin --profile web add ~/Workspace/deepseek-harness-plugin/dsh-annotation
 : 1787425168:0;dsh plugin --profile web rm @nanmicoder/dsh-agent-teams
 : 1787426211:0;ps aux --sort=-%mem | head -n 6
 : 1787427265:0;git reset --hard HEAD^
 : 1787427277:0;git reset --hard 599cd1e68c320da2def27574a57a4e5e786d757b
-: 1787451560:0;git pull
 : 1787462670:0;mkdir ~/.dsh/skills
 : 1787462687:0;mv clean-code-python clean-code-typescript ~/.dsh
 : 1787462736:0;mv clean-code-* skills
@@ -4793,10 +4651,8 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1787463824:0;npm config set allow-scripts=@deepseek-ai/dsh-subprocess-local,koffi,node-pty,@google/genai,protobufjs --location=user
 : 1787466375:0;nvim agent-bridge
 : 1787471984:0;cd ../dsh-agent-bridge
-: 1787471988:0;claude --dangerously-skip-permissions --continue 
 : 1787476952:0;cd dsh-annotation
 : 1787491113:0;dsh plugin --profile web add "dsh-skin-market@latest"
-: 1787491433:0;cd -
 : 1787495243:0;headroom uodate
 : 1787495246:0;headroom update
 : 1787496138:0;git clone https://github.com/chenyme/grok2api/ --depth 1
@@ -4836,14 +4692,11 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1787503388:0;rm -rf config.example.yaml
 : 1787503400:0;chown -R hydenix:users ./*
 : 1787503419:0;mv config.yaml config.example.yaml
-: 1787503453:0;cd Workspace/Cli-Proxy-API-Management-Center
 : 1787503479:0;cat ~/Downloads/config.example.yaml
 : 1787503622:0;nvim ~/Downloads/config.example.yaml
 : 1787507669:0;uvx coding-tools-mcp --stdio --workspace ./
 : 1787507943:0;nvim .mcp.json
 : 1787507958:0;source ~/env/opencodego.env
-: 1787507959:0;claude --dangerously-skip-permissions 
-: 1787508325:0;cd python
 : 1787508328:0;cd progrok
 : 1787508332:0;./start.sh
 : 1787508372:0;./stop.sh
@@ -4861,26 +4714,19 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1787510228:0;docker rmi 82ccfcc72c30
 : 1787541010:0;uv tool upgrade "headroom-ai[all]" 
 : 1787541021:0;OPENAI_TARGET_API_URL=https://openrouter.ai/api/ headroom proxy
-: 1787541951:0;nvim ,
 : 1787542241:0;dsh plugin --profile web add github:liangmianya/dsh-synapse
 : 1787543952:0;git checkout 0118a36c6abaab38583b114eec7da69e01529e88
 : 1787544019:0;git checkout HEAD
-: 1787544027:0;git checkout main
 : 1787544298:0;git reset --hard 0118a36c6abaab38583b114eec7da69e01529e88
-: 1787550349:0;cd Downloads
 : 1787550369:0;unzip dsh-session-session-9ac715cb-6d80-4f33-b954-75f0051eba6f.zip
 : 1787550391:0;grep "100 <-" session.jsonl
 : 1787557903:0;bat tests/manual/test-tools.ts
 : 1787559888:0;nvim tests/manual/test-tools.ts
-: 1787560713:0;cd dsh-agent-bridge
-: 1787560723:0;cd ../../
 : 1787560728:0;cd Cli-Proxy-API-Management-Center
 : 1787560731:0;cd agent-bridge
 : 1787561603:0;bat README.md
-: 1787569175:0;pkill clash
 : 1787569186:0;GDK_BACKEND=x11 WEBKIT_DISABLE_DMABUF_RENDERER=1 WEBKIT_DISABLE_COMPOSITION_MODE=1 clash-verge
 : 1787569290:0;npm install 
-: 1787569532:0;dsh plugin --profile web --help
 : 1787574687:0;OPENAI_TARGET_API_URL=https://opencode.ai/zen/go/ headroom proxy
 : 1787585158:0;dsh plugin --profile web rm @dsh-external/dsh-agent-bridge @omdsh-dev/dsh-annotation dsh-web-search-extend
 : 1787585174:0;dsh plugin --profile web rm @dsh-external/dsh-agent-bridge 
@@ -4888,9 +4734,7 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1787587134:0;DSH_HOME=/tmp/dsh-test node --expose-internals ~/.npm-global/bin/dsh web --no-open --port 3091
 : 1787587153:0;node --expose-internals ~/.npm-global/bin/dsh web --no-open --port 3091
 : 1787589419:0;nvim lf
-: 1787638130:0;tvly --help
 : 1787665869:0;uv run python run_backtest.py -s strategies.taichi_grid -bl --stream 
-: 1787671613:0;nvim ,.
 : 1787672383:0;mv dsh-annotation dsh-better-annotation 
 : 1787672415:0;cd dsh-better-annotation
 : 1787674478:0;cat cat /home/hydenix/.dsh/.credentials.yaml
@@ -4904,36 +4748,26 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1787727173:0;run_backtest.py -s strategies.taichi_grid -bl --stream --config-json '{"lock_hedge_mode":"v10-1","backtest_load_data":["bars30"]}' --start 2025-12-01 --end 2026-01-01
 : 1787727176:0;uv run run_backtest.py -s strategies.taichi_grid -bl --stream --config-json '{"lock_hedge_mode":"v10-1","backtest_load_data":["bars30"]}' --start 2025-12-01 --end 2026-01-01
 : 1787727217:0;uv run run_backtest.py -s strategies.taichi_grid -bl --stream --config-json '{"lock_hedge_mode":"v10-1"}' --start 2025-12-01 --end 2026-01-01
-: 1787736033:0;docker images
 : 1787740260:0;chmod +x./scripts/build.sh
 : 1787749091:0;uv run run_backtest.py -s strategies.taichi_grid -bl --stream --config-json '{"lock_hedge_mode":"v10-1"}' 
-: 1787750018:0;docker run --rm -p 8317:8317 -v /home/hydenix/Downloads/config.example.yaml:/CLIProxyAPI/config.yaml -v /home/hydenix/.cli-proxy-api:/root/.cli-proxy-api eceasy/cli-proxy-api:latest
-: 1787750028:0;zi 
-: 1787750034:0;npm run dev
 : 1787756690:0;git reset --hard dca91ec68b163ac8b288d7591f05d09bfe26cb37
-: 1787758987:0;nvim ~/.dsh/AGENTS.md
 : 1787761765:0;kill -9 206980
-: 1787761768:0;top
 : 1787766660:0;chmod +x ./scripts/build.sh
-: 1787812722:0;dsh plugin --profile web add github:jiesou/dsh-commandcode-go-provider
 : 1787812793:0;dsh plugin --profile web rn dsh-synapse
 : 1787812797:0;dsh plugin --profile web rm dsh-synapse
 : 1787812842:0;dsh plugin --profile web add dsh-synapse
 : 1787812976:0;dsh plugin --profile web rm @linxin666/dsh-web-ui-all
 : 1787813032:0;dsh plugin --profile web add @nanmicoder/dsh-agent-teams@latest
-: 1787813041:0;pnpm peers check
 : 1787813418:0;echo 'COMMANDCODE_API_KEY: user_2JUV44EdqXFN7Y6ZHrJvoas8Qy5Lsh7Mc4SYFdMBPgaU5yAMwPaA9XD73RRK8BSuT3uaPzsqSZ5pHbUu6R8W7diB' >> ~/.dsh/.credentials.yaml
 : 1787813493:0;nvim /home/hydenix/.dsh/.credentials.yaml
 : 1787820285:0;./scripts/build.sh
 : 1787829193:0;export FIRECRAWL_API_KEY=fc-ba921d4be3a6428792c837714e2fae4a
-: 1787829206:0;export TAVILY_API_KEY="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"
 : 1787843530:0;zeditor README.zh.md
 : 1787894219:0;bash scripts/build.sh
 : 1787898674:0;nvimn settings.yaml
 : 1787898677:0;vi settings.yaml
 : 1787899904:0;node --expose-internals ~/.npm-global/bin/dsh web --no-open --hots 0.0.0.0
 : 1787899950:0;node --expose-internals ~/.npm-global/bin/dsh web --no-open --host 0.0.0.0 
-: 1787900108:0;node --expose-internals ~/.npm-global/bin/dsh web --help
 : 1787900135:0;node --expose-internals ~/.npm-global/bin/dsh web --trusted-host 0.0.0.0
 : 1787900145:0;node --expose-internals ~/.npm-global/bin/dsh web --trusted-host 0.0.0.0 --no-open
 : 1787900154:0;_ifconfig
@@ -4951,16 +4785,11 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1787901002:0;ssh -N -L 3080:127.0.0.1:3080 eliot@192.168.31.25
 : 1787901012:0;ssh -N -L 3000:127.0.0.1:3080 eliot@192.168.31.25
 : 1787901019:0;ssh -N -L 3000:127.0.0.1:3080 hydenix@192.168.31.25
-: 1787901064:0;ip addr show
 : 1787901144:0;ssh -N -L 3000:127.0.0.1:3080 hydenix@0.0.0.0
-: 1787901553:0;node --expose-internals ~/.npm-global/bin/dsh web --no-open 
 : 1787901733:0;sudo iptables -I INPUT -p tcp --dport 3000 -j ACCEPT
 : 1787901991:0;nix-shell -p caddy
 : 1787901996:0;caddy reverse-proxy --from :8080 --to 127.0.0.1:3080 --change-host-header
 : 1787902055:0;sudo iptables -I INPUT -p tcp --dport 8080 -j ACCEPT
-: 1787902061:0;iptables
-: 1787902064:0;iptables --help
-: 1787902148:0;iptables --clear
 : 1787902775:0;sudo iptables -I INPUT -p tcp --dport 3080 -j ACCEPT
 : 1787902782:0;sudo ufw allow 3080/tcp
 : 1787902787:0;sudo firewall-cmd --add-port=3080/tcp --temporary
@@ -4968,18 +4797,12 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1787902809:0;ping 192.168.31.157
 : 1787902866:0;sudo iptables -L -n -v
 : 1787902879:0;systemctl status iptables.service
-: 1787903621:0;cd ~/.dsh/profiles/web/
 : 1787903629:0;dsh plugin --profile web add dsh-commandcode-provider@0.1.3
 : 1787903785:0;dsh plugin --profile web rm dsh-commandcode-provider@0.1.3
 : 1787903821:0;dsh plugin --profile web rm dsh-commandcode-provider
-: 1787903830:0;dsh plugin --profile web add @mars-sea/dsh-commandcode-provider@latest
-: 1787905307:0;zeditor .
-: 1787905308:0;source /home/hydenix/Workspace/python/strategy_research/.venv/bin/activate
-: 1787906339:0;docker ps
 : 1787909298:0;./scripts/build.mjs
 : 1787910844:0;nvim  ~/.dsh/.credentials.yaml
 : 1787910894:0;dsh plugin --profile web rm @mars-sea/dsh-commandcode-provider@latest
-: 1787910903:0;dsh plugin --profile web rm @mars-sea/dsh-commandcode-provider
 : 1787913785:0;google-chrome-stable viz/taichi_trace.html
 : 1787914398:0;google-chrome-stable traces/chart_tv.html
 : 1787915750:0;node ./scripts/build.mjs
@@ -4992,15 +4815,11 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1787930303:0;git restore --staged .npm-cache/_
 : 1787930305:0;git restore --staged .npm-cache
 : 1787932269:0;vi .
-: 1787932407:0;trash-list
-: 1787932418:0;trash-restore
-: 1787935005:0;node scripts/build.mjs
 : 1787981210:0;uv tool install --python 3.12 "opensquilla[recommended] @ https://github.com/opensquilla/opensquilla/releases/download/v0.5.4/opensquilla-0.5.4-py3-none-any.whl"
 : 1787981864:0;opensquilla onboard
 : 1787981959:0;opensquilla gateway run --config /home/hydenix/.opensquilla/config.toml
 : 1787985082:0;git tag --help
 : 1787985094:0;git tag
-: 1787985115:0;bash ./scripts/build.sh
 : 1787985421:0;dsh plugin --profile web list 
 : 1787985427:0;dsh plugin --profile web rm @dsh-external/dsh-super-injector
 : 1787988201:0;grep -rn "intentionally not supported" ~/.npm-global/
@@ -5015,17 +4834,13 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 --end 2026-01-01 \\
 --config '{"name":"v6","lock_hedge_mode":"v6"}' \\
 --config '{"name":"v10-1","lock_hedge_mode":"v10-1"}' 
-: 1787997812:0;cat ~/.dsh/.credentials.yaml
 : 1787997954:0;cd ~/.dsh/
 : 1787999813:0;uv run python run_backtest.py -s strategies.taichi_grid -bl --stream \\
 --start 2025-12-01 \\
 --end 2025-12-15 \\
 --config '{"name":"v6","lock_hedge_mode":"v6"}' \\
 --config '{"name":"v10-1","lock_hedge_mode":"v10-1"}' 
-: 1788000320:0;nvim ~/.dsh/profiles/web/cordis.patch.yml
-: 1788008683:0;cd anything
 : 1788008716:0;cd ~/.dsh/skills/python-patterns/
-: 1788009992:0;cd skills
 : 1788013125:0;pkill nvim
 : 1788014630:0;watch -n1 'stat -c %y ~/.dsh/ide/nvim-*.lock'
 : 1788015026:0;uv run python run_backtest.py -s strategies.taichi_grid -bl --stream \\
@@ -5040,14 +4855,12 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1788017306:0;google-chrome-stable chart.html
 : 1788018183:0;cat ~/.dsh/settings.yaml
 : 1788019547:0;mkdir architecture-design-review
-: 1788019630:0;cd architecture-design-review
 : 1788019650:0;nvim history_chat.md
 : 1788023188:0;git addd .
 : 1788062978:0;lf ~/.dsh/ide/
 : 1788065339:0;google-chrome-stable traces/chart.html
 : 1788066805:0;uv run scripts/plot_taichi_trace.py traces/v6 -o traces/chart.html
 : 1788068016:0;npx skills add https://github.com/tradingview/lightweight-charts
-: 1788068069:0;lf .agents
 : 1788068177:0;lf .agents/
 : 1788068194:0;mv lightweight-charts /home/hydenix/Workspace/python/strategy_research/.agents
 : 1788068392:0;mv lightweight-charts ~/.agents
@@ -5074,21 +4887,17 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 --config '{"name":"v10","lock_hedge_mode":"v10"}' --trace traces
 : 1788108981:0;dsh plugin --profile web add github:HaoyueQin/dsh-better-reasoning-effort
 : 1788109016:0;dsh plugin --profile web add github:HaoyueQin/dsh-better-reasoning-effort#0.3.1
-: 1788109044:0;cat README.md
 : 1788109102:0;dsh plugin --profile web add dsh-better-reasoning-effort
 : 1788109124:0;dsh plugin --profile web rm @mr.robot/dsh-web-search-extend
 : 1788109844:0;dsh plugin --profile web rm dsh-better-reasoning-effort
 : 1788110075:0;dsh plugin --profile web add @hytime/dsh-thinking-effort
 : 1788159838:0;cd mcs
 : 1788159857:0;mv find-docs ~/.dsh/skills
-: 1788159858:0;;s
-: 1788159876:0;nvim AGENTS.md
 : 1788162562:0;pnpm install update
 : 1788162645:0;pnpm update
 : 1788162657:0;pnpm clean --lockfile
 : 1788162762:0;npm install
 : 1788162766:0;pnpm install
-: 1788162806:0;dsh plugin --profile web list
 : 1788162839:0;dsh plugin --profile web rm @linxin666/dsh-web-all
 : 1788162882:0;dsh plugin --profile web add @linxin666/dsh-web-all@0.3.5
 : 1788659043:0;uv run python run_backtest.py -s strategies.taichi_grid -bl --stream \\
@@ -5101,7 +4910,6 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 
 : 1788660244:0;uv run python run_backtest.py -s strategies.taichi_grid -bl --stream \\
 --config '{"name":"v6","lock_hedge_mode":"v6"}' 
-: 1788660322:0;free  -lh
 : 1788660396:0;lf catalog/
 : 1788660486:0;du -lh data 
 : 1788660527:0;rm -rf ETHUSDT-PERP.BINANCE_FUTURES
@@ -5113,13 +4921,9 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1788662978:0;cd catalog
 : 1788662983:0;rm -rf cache _download_cache
 : 1788663000:0;rm -rf data/bar_openstamp_backup data/trade_tick/ETHUSDT-PERP.BINANCE_FUTURES
-: 1788663004:0;du -lh
 : 1788664096:0;cd .config/nvim
 : 1788664581:0;cd modules/system/config
-: 1788664583:0;cd secrets
 : 1788664606:0;nix-shell -p sops
-: 1788664625:0;nix-shell ./shell.nix
-: 1788664654:0;sops secrets.clash-config.text
 : 1788664739:0;cat a.txt
 : 1788665087:0;nvim a.txt
 : 1788665098:0;nvim a.yml
@@ -5128,7 +4932,6 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1788674101:0;cp strategy_research.bk /run/media/hydenix/WinPe -r
 : 1788674116:0;cd strategy_research.bk
 : 1788681532:0;npm install -g @deepseek-ai/dsh 
-: 1788681550:0;node --expose-internals ~/.npm-global/bin/dsh web --no-open --host 0.0.0.0
 : 1788681735:0;cd web.bk
 : 1788681737:0;cat package.json
 : 1788681752:0;dsh plugin --profile web add @linxin666/dsh-web-all
@@ -5139,17 +4942,10 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1788682189:0;npm install -g @deepseek-ai/dsh@0.1.0-rc.8
 : 1788682282:0;mv web web.bk
 : 1788682344:0;dsh plugin --profile web add github:eliotOrderson/dsh-web-search-extend#v0.2.0
-: 1788682891:0;cd hydenix
-: 1788683095:0;vim .
-: 1788683103:0;cd .dsh/profiles/web
-: 1788683547:0;pwd
 : 1788684194:0;google-chrome-stable --remote-debugging-port=9222 --remote-allow-origins='*' --user-data-dir=$HOME/.chrome-debug
-: 1788684357:0;npm install -g @deepseek-ai/dsh
 : 1788684541:0;node --expose-internals ~/.npm-global/bin/dsh web --no-open --port 4444
 : 1788684694:0;rm -rf web
 : 1788684776:0;dsh plugin --profile web add ~/Workspace/deepseek-harness-plugin/dsh-web-search-extend
-: 1788684825:0;nvim 
-: 1788684886:0;git log
 : 1788686449:0;dsh plugin --profile web add ~/Workspace/deepseek-harness-plugin/dsh-agent-bridge
 : 1788686470:0;cd web
 : 1788686904:0;cp ~/.dsh/.credentials.yaml ./
@@ -5158,60 +4954,1367 @@ nload_binance_datav2 --cov-report=term --timeout=15\
 : 1788687017:0;cp ~/Workspace/deepseek-harness-plugin/ ./deepseek-harness-plugin -r
 : 1788687037:0;lf deepseek-harness-plugin
 : 1788687075:0;lf 
-: 1788687959:0;git push
 : 1788688135:0;cp ~/Workspace/deepseek-harness-plugin ./ -r
 : 1788688139:0;cp ~/Workspace/deepseek-harness-plugin ./ -rf
-: 1788688157:0;shutdown now
-: 1789912373:0;cat cmd
 : 1789912381:0;cat thinking-effort-loaded.json
 : 1789912384:0;rm thinking-effort-loaded.json
 : 1789912994:0;git clone --depth 1 https://github.com/eliotOrderson/hydenix-dotfiles.git
 : 1789913088:0;cat ~/hydenix/modules/hm/config/zsh/zsh_history > modules/hm/config/zsh/zsh_history
 : 1789913803:0;mv deepseek-harness-plugin dsh-plugins
 : 1789914515:0;ssh -g -N -L 0.0.0.0:3000:127.0.0.1:3080 hydenix@127.0.0.1
-: 1789914522:0;ssh eliot@64.83.32.240
 : 1789914572:0;ssh hydenix:192.168.31.245
 : 1789914884:0;s
-: 1789914889:0;cd Workspace/dsh-plugins
 : 1789915576:0;;ls
 : 1789915577:0;nix flake update
-: 1789916150:0;git add .
 : 1789916176:0;sudo nixos-rebuild switch --flake .#hydenix
-: 1789916485:0;zi
 : 1789916743:0;history  | grep "git"
-: 1789916769:0;reboot
 : 1789916910:0;git update-index --no-skip-worktree modules/hm/config/zsh/zsh_history
-: 1789916912:0;git status
 : 1789916952:0;rsync -avh hydenix@192.168.31.245:~/.dsh dsh
-: 1789917091:0;cd hydenix-dotfiles
-: 1789917093:0;nvim .
-: 1789917100:0;cd 
 : 1789917105:0;cd .config/fcitx
 : 1789917152:0;cp -r ~/.config/fcitx5 modules/hm/config/fcitx5 
 : 1789917436:0;cat .dsh/.credentials.yaml 
-: 1789917467:0;cd dsh
-: 1789917468:0;ls -a
 : 1789917484:0;cat dsh/.dsh/.credentials.yaml
-: 1789917503:0;rm -rf .dsh 
 : 1789917512:0;mv dsh/.dsh ./
 : 1789917516:0;rm dsh -rf
-: 1789917575:0;ssh hydenix@192.168.31.245
 : 1789917601:0;rsync -avh hydenix@192.168.31.245:~/Workspace/dsh-plugins
-: 1789917605:0;cd Workspace
-: 1789917627:0;cd ../
 : 1789917633:0;rm -rf dsh-plugins
 : 1789917640:0;rsync -avh hydenix@192.168.31.245:~/Workspace/dsh-plugins ./
 : 1789917862:0;cd dsh-plugins
 : 1789917936:0;cd dsh plugin --profile web install
-: 1789917966:0;cd
-: 1789917995:0;clear
 : 1789918009:0;dsh plugin --profile web add ~/Workspace/dsh-plugins/dsh-agent-bridge
-: 1789918060:0;dsh --version
-: 1789918073:0;dsh plugin --profile web update
-: 1789918227:0;node --expose-internals ~/.npm-global/bin/dsh web --no-open
-: 1789918258:0;cd .dsh
-: 1789918259:0;ls
-: 1789918260:0;lf
-: 1789918437:0;ls
-: 1789918439:0;git status
-: 1789918446:0;git add .
+: 1789918477:0;git update-index skip-worktree modules/hm/config/zsh/zsh_history
+: 1789918485:0;git update-index --skip-worktree modules/hm/config/zsh/zsh_history
+: 1789921084:0;sops secrets.uaml
+: 1789923826:0;curl http://192.168.31.25:5000/nix-cache-info
+: 1789965460:0;rm -rf wg-easy
+: 1789965466:0;sudo rm -rf wg-easy
+: 1789965619:0;rm -rf temp/*
+: 1789965633:0;cd python
+: 1789965800:0;cat modules/hm/zsh.nix
+: 1789965944:0;cd docker
+: 1789966151:0;mv strategy_research strategy_research.archive
+: 1789966177:0;rsync -avh hydenix@192.168.31.245:~/Workspace/python/strategy_research.tar.gz ./
+: 1789966726:0;cd Workspace/
+: 1789966846:0;cd .local/share/Trash
+: 1789967031:0;untar-zstd strategy_research.tar.gz
+: 1789967066:0;cp -r strategy_research.archive/catalog/_download_cache strategy_research/catalog/
+: 1789970792:0;uv run python run_backtest.py -s strategies.taichi_grid -bl --chunk-days 1 \\
+--config '{"name":"10-1","lock_hedge_mode":"v10-1"}' 
+: 1789971117:0;uv run python run_backtest.py -s strategies.taichi_grid -bl --stream \\
+--start 2025-12-01 \\
+--config '{"name":"v6","lock_hedge_mode":"v6"}' \\
+
+: 1789971132:0;top
+: 1789971911:0;dsh plugin --profile web add --save-exact @nanmicoder/dsh-agent-teams@0.1.20
+: 1789977075:0;cp skills ~/.dsh/ -r
+: 1789977078:0;cd .dsjh
+: 1789997080:0;git checkout origin/HEAD
+: 1789997110:0;git reset --hard origin/HEAD
+: 1789997150:0;git checkout v1.227
+: 1789997157:0;git checkout v1.226.0
+: 1790002522:0;uv run python run_backtest.py -s strategies.taichi_grid -bl --stream \\
+--start 2025-12-01 \\
+--end 2025-12-15 \\
+--config '{"name":"v6","lock_hedge_mode":"v6"}' \\
+;
+: 1790007571:0;uv run python run_backtest.py -s strategies.taichi_grid -bl --stream \\
+--start 2025-12-01 \\
+--end 2025-12-15 \\
+--config '{"name":"v6","lock_hedge_mode":"v6"}' 
+: 1790007610:0;uv run python run_backtest.py -s strategies.taichi_grid \ -bl --stream \\
+--start 2025-12-01 \\
+--end 2025-12-15 \\
+--config '{"name":"v6","lock_hedge_mode":"v6"}' 
+: 1790007651:0;uv run python run_backtest.py -s strategies.taichi_grid \\
+-bl --chunk-days 1 \\
+--start 2025-12-01 \\
+--end 2025-12-15 \\
+--config '{"name":"v6","lock_hedge_mode":"v6"}' 
+: 1790055173:0;pkill clash
+: 1790055710:0;clash-verge --version
+: 1790055832:0;WEBKIT_DISABLE_DMABUF_RENDERER=1 WEBKIT_DISABLE_COMPOSITION_MODE=1 clash-verge
+: 1790058580:0;clash-verge
+: 1790058832:0;node --expose-internals ~/.npm-global/bin/dsh web --no-open
+: 1790058924:0;git commit -m "Revert the changes stable clash-verge-rev"
+: 1790063843:0;uv run run_backtest.py -s strategies.momentum_trading
+: 1790065451:0;uv run run_backtest.py -s strategies.momentum_trading --bl --stream
+: 1790065456:0;uv run run_backtest.py -s strategies.momentum_trading -bl --stream
+: 1790065929:0;uv run run_backtest.py -s strategies.momentum_trading 
+: 1790065960:0;uv run run_backtest.py -s strategies.momentum_trading --lco
+: 1790067553:0;uv run run_backtest.py -s strategies.momentum_trading -bl --stream --config '{"backtest_load_data":"aggtrades"}'
+: 1790067772:0;uv run run_backtest.py -s strategies.momentum_trading -bl --stream 
+: 1790067827:0;uv run run_backtest.py -s strategies.momentum_trading -bl --stream --config '{"backtest_load_data":["aggtrades"]}'
+: 1790069246:0;uv run pytest tests/*
+: 1790069248:0;uv run pytest tests/
+: 1790069266:0;uv run pytest tests/* -q
+: 1790069279:0;uv run pytest tests
+: 1790069280:0;uv run pytest 
+: 1790074867:0;uv run run_backtest.py -s strategies.momentum_trading -loc
+: 1790074870:0;uv run run_backtest.py -s strategies.momentum_trading -lco
+: 1790081789:0;cd ~/.dsh/skills/python-patterns
+: 1790081965:0;node --expose-internals ~/.npm-global/bin/dsh web --help
+: 1790081996:0;node --expose-internals ~/.npm-global/bin/dsh web --no-open --trusted-host 0.0.0.0
+: 1790082024:0;node --expose-internals ~/.npm-global/bin/dsh web --no-open --trusted-host 0.0.0.0 --host 0.0.0.0
+: 1790082037:0;nvim dsh
+: 1790082057:0;fd ./ "--host"
+: 1790082065:0;fd "--host"
+: 1790082070:0;fd --help
+: 1790082373:0;trash workspace 
+: 1790082473:0;sudo reboot
+: 1790084288:0;iptables
+: 1790084290:0;iptables --clear
+: 1790084294:0;iptables --help
+: 1790084984:0;git reset --hard 01e3d5c0dad465360af79a0bd804f5e0817d6426
+: 1790084999:0;git checkout base
+: 1790085004:0;git checkout tests
+: 1790085828:0;systemctl status firewall.service    
+: 1790086564:0;uv run run_backtest.py -s strategies.break5m_1mscalping --stream -bl
+: 1790087415:0;git checkout strategies/break5m_1mscalping.py
+: 1790087427:0;git checkout /home/hydenix/Workspace/python/strategy_research/strategies/break5m_1mscalping.py
+: 1790087460:0;git checkout -- /home/hydenix/Workspace/python/strategy_research/strategies/break5m_1mscalping.py
+: 1790087648:0;uv run run_backtest.py -s strategies.break5m_1mscalping \\
+-bl --stream \\
+--start 2025-12-01 \\
+--end 2025-12-15 \\
+
+: 1790087693:0;uv run run_backtest.py -s strategies.break5m_1mscalping \\
+-bl --stream \\
+--start 2025-12-01 \\
+--end 2026-2-01 \\
+
+: 1790090934:0;uv run run_live.py -m live
+: 1790094812:0;lf strategy_research
+: 1790095851:0;uv run run_backtest.py -s strategies.momentum_trading -bl
+: 1790095984:0;rm /dev/shm/nautilus_bt_e31cf311950f1a875603b727c629724b
+: 1790097659:0;uv run run_live.py -m testnet
+: 1790152518:0;godot4 
+: 1790153124:0;rm -rf deepreinforce
+: 1790153129:0;du -lh
+: 1790153224:0;sudo du -h --max-depth=1 / 2>/dev/null | sort -hr | head -n 10
+: 1790153234:0;du -h --max-depth=1 / 2>/dev/null | sort -hr | head -n 10
+: 1790153311:0;rm -rf ./.mempalace
+: 1790153325:0;rm -rf ./.pi ./.vscode
+: 1790153348:0;rm -rf ./.claude-code-router 
+: 1790153396:0;lf JetBrains
+: 1790153457:0;cd .cache
+: 1790153474:0;cd .local
+: 1790153491:0;cd share
+: 1790153508:0;cd JetBrains
+: 1790153528:0;rm -rf JetBrains
+: 1790153532:0;cd Trash
+: 1790153564:0;sudo rm -rf /home/hydenix/.local/share/Trash/files/llama.cpp-turboquant-mtp
+: 1790154160:0;rm a
+: 1790154183:0;mkdir godot
+: 1790154185:0;cd godot
+: 1790154221:0;mkdir auto_ani
+: 1790154223:0;cd auto_ani
+: 1790154442:0;mv auto_ani ai-automation-animation
+: 1790155571:0;cd ai-automation-animation
+: 1790155582:0;mkdir generation-engine
+: 1790155598:0;mkdir asset-manager
+: 1790155608:0;mkdir asset-core
+: 1790156176:0;mv PLAN.md generation-engine 
+: 1790156285:0;mv PLAN.md ../
+: 1790156300:0;mv PLAN.md asset-core 
+: 1790163729:0;mv godot-3d-changing-clothes ~/Workspace/godot/
+: 1790163982:0;pkill kitty
+: 1790172221:0;lf /home/hydenix/-home-hydenix-workspace-godot-ai-automation-animation-generation-engine
+: 1790172361:0;mv icon.svg icon.svg.import project.godot generation-engine
+: 1790172451:0;cd generation-engine
+: 1790173130:0;cd /home/hydenix/.local/share/nvim/lazy/nvim-dap-ui
+: 1790173142:0;rm -rf /home/hydenix/.local/share/nvim/lazy/nvim-dap-ui
+: 1790173678:0;ncat
+: 1790174051:0;mkdir docs 
+: 1790175000:0;cd .cache/modelscope/hub/models/
+: 1790179717:0;git ls -a
+: 1790180025:0;mv icon.svg icon.svg.import project.godot ../
+: 1790180031:0;rm -rf poc1-actor2d
+: 1790180034:0;sudo rm -rf poc1-actor2d
+: 1790183831:0;docker rmi 2345614b2972 db0e2607af54 23fef6528037 5dd0d3e6e255 721873c34ceb 3ebf2875c188 83f487e0a634\\
+
+: 1790183852:0;docker rmi 721873c34ceb db0e2607af54
+: 1790183857:0;docker rmi 721873c34ceb db0e2607af54 -f
+: 1790183896:0;docker stop ktransformers
+: 1790183965:0;docker stop dsh-stage-a
+: 1790183988:0;docker rm dsh-stage-a
+: 1790184002:0;docker rm dsh-pool-e2e dsh-coldboot 
+: 1790220259:0;lf /tmp/st_out/full3/test_rgba/
+: 1790220274:0;cd /tmp/st_out/full3/test_rgba/
+: 1790221388:0;lf ~/.cache/modelscope/ggu
+: 1790221634:0;z 
+: 1790221637:0;z go
+: 1790230552:0;ls env
+: 1790230557:0;cd env
+: 1790230613:0;umount temp
+: 1790230617:0;sudo umount temp
+: 1790231680:0;ty --version
+: 1790231699:0;uv tool install ty
+: 1790231704:0;uv tool install ty --update
+: 1790231711:0;uv tool install ty --upgrade
+: 1790232573:0;git nvim .
+: 1790232655:0;git show 43a4254468cb3aaa5bda37706b71ff8cffe3f1e8:ty.toml
+: 1790233784:0;git diff
+: 1790236774:0;watch -n 2nvidia-smi
+: 1790240919:0;mkdir Qwen-Image-2.1-Uncensored
+: 1790240935:0;mv qwen* Qwen-Image-2.1-Uncensored
+: 1790240961:0;ls -lh  qwen_image_2.1_vae_bf16.safetensors 
+: 1790240971:0;mv qwen_image_2.1_vae_bf16.safetensors Qwen-Image-2.1-Uncensored
+: 1790245402:0;rm -rf comfy-persist _probe 
+: 1790245406:0;sudo rm -rf comfy-persist _probe 
+: 1790245427:0;sudo rm -rf segtest 
+: 1790245436:0;git clone --depth 1 https://github.com/leejet/ComfyUI-GGUF 
+: 1790245481:0;cd ComfyUI-GGUF
+: 1790245552:0;git clone --depth 1 https://github.com/jtydhr88/ComfyUI-See-through
+: 1790247198:0;cd Downloads/Qwen-Image-2.1-Uncensored
+: 1790247242:0;cp /home/hydenix/Downloads/Qwen-Image-2.1-Uncensored -r ./
+: 1790255537:0;find ./ -name "example.png"
+: 1790255544:0;lf ./ComfyUI/input/
+: 1790259170:0;nvidia-smi
+: 1790263407:0;pkill godot
+: 1790263443:0;godot4 --display-driver wayland
+: 1790266844:0;nix-shell -p un7z
+: 1790266872:0;nix-shell -p p7zip-full
+: 1790266880:0;nix-shell -p p7zip
+: 1790266896:0;7z
+: 1790266910:0;7z 3DPixelArt_Tutorial.7z
+: 1790266924:0;7z x 3DPixelArt_Tutorial.7z
+: 1790270414:0;mv qwen3.5_9b* Qwen-Image-2.1-Uncensored
+: 1790270417:0;cd Qwen-Image-2.1-Uncensored
+: 1790306959:0;cp ~/Downloads/Qwen-Image-2.1-Uncensored/qwen3.5_9b* ./
+: 1790316042:0;rm -rf Qwen-Image-2.1-Uncensored
+: 1790316052:0;cd 3DPixelArt_Tutorial
+: 1790316161:0;kill -9 30194
+: 1790316164:0;sudo kill -9 30194
+: 1790327784:0;zi 
+: 1790327990:0;cp -r assets ~/temp
+: 1790341912:0;mkdir anima
+: 1790341919:0;mv anima-base-v1.0-Q8_0.gguf anima
+: 1790341928:0;mv Character\ Sheet\ for\ Anima.safetensors anima
+: 1790341938:0;mv qwen_3_06b_base.safetensors anima
+: 1790341943:0;mv qwen_image_vae.safetensors anima
+: 1790341944:0;cd anima
+: 1790341965:0;mv Character\ Sheet\ for\ Anima.safetensors Character_Sheet_for_Anima_lora.safetensors
+: 1790342506:0;mv anima /home/hydenix/.cache/modelscope
+: 1790348914:0;mv anima-turbo-v1.1-Q8_0.gguf ~/.cache/modelscope/anima/
+: 1790348927:0;rm -rf ~/.cache/huggingface 
+: 1790350793:0;sudo rm -rf .*
+: 1790350795:0;sudo rm -rf ./*
+: 1790411436:0;uv run run_backtest.py -s strategies.taichi_grid -bl --stream --config-json '{"lock_hedge_mode":"v9"}' --start 2025-12-01 --end 2026-01-01
+: 1790411506:0;run-help uv
+: 1790411558:0;uv run run_backtest.py -s strategies.taichi_grid \\
+-bl --stream \\
+--config-json '{"lock_hedge_mode":"v9"}' \\
+--start 2025-12-01 \\
+--end 2026-01-01\
+
+: 1790411566:0;uv run run_backtest.py -s strategies.taichi_grid \\
+-bl --stream \\
+--config '{"lock_hedge_mode":"v9"}' \\
+--start 2025-12-01 \\
+--end 2026-01-01\
+
+: 1790411628:0;uv run run_backtest.py -s strategies.taichi_grid \\
+-bl --stream \\
+--config '{"lock_hedge_mode":"v9"}' \\
+\
+
+: 1790412058:0;uv run run_backtest.py -s strategies.taichi_grid \\
+-bl --stream \\
+--config '{"lock_hedge_mode":"10"}' \\
+\
+
+: 1790412101:0;pkill uv
+: 1790412110:0;uv run run_backtest.py -s strategies.taichi_grid \\
+-bl --stream \\
+--config '{"lock_hedge_mode":"v10"}' \\
+\
+
+: 1790412383:0;uv run run_backtest.py -s strategies.taichi_grid \\
+-bl --stream \\
+--config '{"lock_hedge_mode":"v10-1"}' \\
+\
+
+: 1790429710:0;nvim ~/.npm-global/bin/dsh
+: 1790429738:0;cd .npm-global/
+: 1790430061:0;dsh plugin --profile desktop add @linxin666/dsh-web-all@latest
+: 1790430219:0;pnpm peers check
+: 1790430333:0;dsh plugin --profile web add @linxin666/dsh-web-all@v0.4.1
+: 1790430515:0;dsh plugin --profile web add @linxin666/dsh-web-all@v0.4.0
+: 1790430573:0;dsh plugin --profile web add @linxin666/dsh-web-all@v0.4.2
+: 1790430601:0;npm install -g @deepseek-ai/dsh@0.1.5-rc.2
+: 1790431168:0;node --expose-internals ~/.npm-global/bin/dsh --profile web-test --port 4000
+: 1790431185:0;node --expose-internals ~/.npm-global/bin/dsh web-test --no-open --host 0.0.0.0
+: 1790431251:0;node --expose-internals ~/.npm-global/bin/dsh web-test 
+: 1790431289:0;cp .dsh .dsh.bk -r
+: 1790431299:0;ls -a .dsh*
+: 1790431330:0;rm -rf .dsh.bk 
+: 1790431333:0;mv .dsh dsh 
+: 1790431343:0;dsh
+: 1790431407:0;dsh web
+: 1790431409:0;node --expose-internals ~/.npm-global/bin/dsh web
+: 1790431438:0;mv dsh .dsh
+: 1790431538:0;ls .dsh
+: 1790431630:0;cd ,,.
+: 1790431638:0;mv dsh ~/
+: 1790431645:0;rm -rf .dsh 
+: 1790431653:0;cp dsh .dsh -r
+: 1790435702:0;npm install -g @deepseek-ai/dsh
+: 1790435709:0;node --expose-internals ~/.npm-global/bin/dsh web --no-open --host 0.0.0.0
+: 1790435715:0;node --expose-internals ~/.npm-global/bin/dsh web --no-open 
+: 1790435765:0;npx @deepseek-ai/dsh --profile web-test
+: 1790436815:0;node --version
+: 1790436828:0;npx @deepseek-ai/dsh@next --profile web-test --port 3099
+: 1790438280:0;lf .nodedl
+: 1790438335:0;~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node dsh
+: 1790438947:0;dsh plugin --profile web-test add @linxin666/dsh-web-all@latest
+: 1790439536:0;cp ~/dsh/settings.yaml ./
+: 1790440356:0;cd Workspace/dsh-plugins/dsh-web-search-extend
+: 1790444950:0;~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node ~/.npm-global/bin/dsh --profile web-test
+: 1790448503:0;node ./scripts/install-smoke.sh
+: 1790448511:0;bash ./scripts/install-smoke.sh
+: 1790448598:0;dsh plugin --profile web-test add ~/Workspace/dsh-plugins/dsh-web-search-extend
+: 1790450372:0;bash ./scripts/build.sh
+: 1790490710:0;cd .nodedl
+: 1790490730:0;rm -rf dl.cjs node.tar.xz node22.tar.xz node-v22.21.1-linux-x64
+: 1790491393:0;docker rm c8ea5f5a1f64
+: 1790491397:0;docker ps
+: 1790491399:0;docker ps -a
+: 1790498440:0;sudo -e .\
+
+: 1790498574:0;vinput init -f
+: 1790501118:0;dsh plugin --profile web-test add github:eliotOrderson/dsh-web-search-extend#v0.2.4
+: 1790501481:0;dsh plugin --profile web-test add github:eliotOrderson/dsh-web-search-extend#v0.3.0
+: 1790501499:0;dsh plugin --profile web add github:eliotOrderson/dsh-web-search-extend#v0.3.0
+: 1790501518:0;dsh plugin --profile web add github:eliotOrderson/dsh-web-search-extend
+: 1790501550:0;dsh plugin --profile web-test add github:eliotOrderson/dsh-web-search-extend
+: 1790501579:0;dsh plugin --profile web add ~/Workspace/dsh-plugins/dsh-web-search-extend
+: 1790502768:0;dsh plugin --profile web-test update
+: 1790515019:0;dsh --profile web list
+: 1790567038:0;git checkout strategies/taichi_grid_core/plugins/plugin_yin_yang_step.py
+: 1790569585:0;cat .config/kitty/kitty.conf
+: 1790569959:0;git commit -m "1. disable firewall\
+2. kitty enable remote clipboard
+: 1790570041:0;git commit -m "disable firewall change node to stable, enable remote clipboard in kitty,nvim, add option packages"
+: 1790571216:0;nvim --version
+: 1790586256:0;git commit -m "fix nvim remote copy/paste"
+: 1790586335:0;nvim modules/hm/config/nvim/lazy-lock.json
+: 1790586386:0;git checkout --ours modules/hm/config/nvim/lazy-lock.json
+: 1790586396:0;git commit -m "Resolve merge conflict using local lazy-lock.json"
+: 1790589216:0;cd Workspace/Cli-Proxy-API-Management-Center
+: 1790589226:0;docker run --rm -p 8317:8317 -v /home/hydenix/Downloads/config.example.yaml:/CLIProxyAPI/config.yaml -v /home/hydenix/.cli-proxy-api:/root/.cli-proxy-api eceasy/cli-proxy-api:latest
+: 1790589233:0;npm run dev
+: 1790593160:0;dsh plugin --profile web add github:jiesou/dsh-commandcode-go-provider
+: 1790593230:0;nvim .credentials.yaml
+: 1790593692:0;cat .obsidian-wiki/
+: 1790593694:0;cat .obsidian-wiki/config
+: 1790593706:0;cat .obsidian-wiki/state/d506d2c5
+: 1790593711:0;lf .obsidian-wiki/
+: 1790593944:0;lf .dsh
+: 1790615087:0;cd Workspace/dsh-plugins
+: 1790615686:0;mkdir dsh-agent-loom
+: 1790615695:0;cd dsh-agent-loom
+: 1790616648:0;npx skills remove
+: 1790616675:0;rm -rf .hermes 
+: 1790616700:0;rm -rf .kiro
+: 1790616706:0;rm -rf .trae
+: 1790616716:0;npx skills update
+: 1790616781:0;npx skills update skill-creator
+: 1790623313:0;cd .dsh/
+: 1790623971:0;cd .config/fcitx5
+: 1790623995:0;nvim fcitx
+: 1790624179:0;nvim ~/.config/fcitx5/config
+: 1790624246:0;~/.local/share/vinput/models/
+: 1790624372:0;cd ~/.config/fcitx5/conf/vinput.conf
+: 1790624375:0;nvim ~/.config/fcitx5/conf/vinput.conf
+: 1790624386:0;cd ~/.config/fcitx5/conf/
+: 1790658871:0;npm view @deepseek-ai/dsh versions --json
+: 1790658882:0;npm view @deepseek-ai/dsh@0.1.7-rc.2
+: 1790658907:0;npm install -g @deepseek-ai/dsh@0.1.7-rc.2
+: 1790658991:0;cat README.md
+: 1790659122:0;qmd
+: 1790659158:0;npm install -g @tobilu/qmd
+: 1790659254:0;nix-shell -p bun
+: 1790659316:0;bun ~/.npm-global/bin/dsh web --no-open
+: 1790659479:0;whereis bun
+: 1790659499:0;bun --version
+: 1790659595:0;bun install -g @deepseek-ai/dsh@0.1.7-rc.2
+: 1790659629:0;cd/home/hydenix/.cache/.bun/bin
+: 1790659710:0;cd ~/.cache/bun/
+: 1790659711:0;cd @t@
+: 1790659717:0;bun pm bin -g
+: 1790659722:0;cd /home/hydenix/.cache/.bun/bin
+: 1790659747:0;bun uninstall archon pi qmd
+: 1790659753:0;bun uninstall -g archon pi qmd
+: 1790659764:0;bun list
+: 1790659767:0;bun --help
+: 1790659813:0;bun bun pm ls
+: 1790659815:0;bun pm ls
+: 1790659823:0;bun pm ls -g
+: 1790659850:0;bun uninstall -g @earendil-works/pi-coding-agent @oh-my-pi/pi-natives @oh-my-pi/pi-natives-linux-x64 @tobilu/qmd
+: 1790659860:0;./dsh web
+: 1790660096:0;bun uninstall -g @deepseek-ai/dsh@0.1.7-rc.2
+: 1790660104:0;cd dsh
+: 1790660110:0;rm -rf dsh 
+: 1790660121:0;cd .npm-global/bin
+: 1790660163:0;bun ./dsh web
+: 1790660541:0;cd .config/vinput
+: 1790661803:0;rm .nvimlog
+: 1790661997:0;cd fcitx
+: 1790662002:0;cd ../fcitx5
+: 1790662384:0;npx skills find find-docs
+: 1790664532:0;cat ~/hydenix-dotfiles/modules/hm/config/fcitx5/fcitx5/conf/vinput.conf
+: 1790664538:0;cat ~/.config/fcitx5/conf/vinput.conf
+: 1790669144:0;git init 
+: 1790669658:0;qmd search "issues"
+: 1790669685:0;qmd search "Memory"
+: 1790672385:0;git rm --cached .agent-memory/.maintaining .agent-memory/.maintaining.log
+: 1790672451:0;git rm --cached .agent-memory/.maintaining
+: 1790672530:0;git rm --cached .agent-memory/.maintaining.log
+: 1790672534:0;git rm --cached .agent-memory/.maintaining.log -f
+: 1790672582:0;git rm --cached .agent-memory/.gitkeep -f
+: 1790672616:0;git rm --cached .agent-memory/history/.gitkeep -f
+: 1790673759:0;qmd query "Memory"
+: 1790674800:0;rm -rf /home/hydenix/.cache/qmd/models/hf_tobil_qmd-query-expansion-1.7B-q4_k_m.gguf.ipull
+: 1790674995:0;HF_ENDPOINT=https://hf-mirror.com qmd pull
+: 1790676050:0;lf  /home/hydenix/.cache/qmd/models/
+: 1790676060:0;cp models models.bk -r
+: 1790676074:0;HF_ENDPOINT=https://hf-mirror.com qmd pull --progress
+: 1790676285:0;rm -rf models 
+: 1790676293:0;cp models.bk models -r
+: 1790676441:0;QMD_FORCE_CPU=1 qmd query "memory"
+: 1790676473:0;qmd search "memory" -c .
+: 1790676481:0;qmd search "memory" -c agent-memory
+: 1790676973:0;qmd search "how use qmd"
+: 1790677000:0;qmd search "what is activeContext"
+: 1790677076:0;qmd search "Fixed"
+: 1790677426:0;qmd vsearch "memory"
+: 1790677508:0;cd ~/.cache/qmd/models
+: 1790678660:0;cd ~/.cache/qmd/models/
+: 1790690991:0;dsh plugin --profile web add ~/Workspace/dsh-plugins/dsh-agent-loom
+: 1790691050:0;git checkout .agent-memory
+: 1790693203:0;dsh plugin --profile web-test allow-version @mars-sea/dsh-commandcode-provider@0.11.17 --dsh-version 0.2.0-rc.2 --accept-risk
+: 1790693204:0;dsh plugin --profile web-test add @mars-sea/dsh-commandcode-provider@latest
+: 1790693548:0;~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node ~/.npm-global/bin/dsh --profile web-test --port 3099
+: 1790697805:0;qmd query "activeContext"
+: 1790698184:0;QMD_LLAMA_GPU=vulkan qmd search "memory"
+: 1790699577:0;nix-shell -p vulkan-loader vulkan-headers gcc --run "QMD_LLAMA_GPU=vulkan qmd query 'memory'"
+: 1790699729:0;nix-shell -p vulkan-loader vulkan-headers 
+: 1790699834:0;QMD_LLAMA_GPU=vulkan qmd query "memory"
+: 1790699842:0;qmd query "memory"
+: 1790699865:0;vulkaninfo --summary
+: 1790699874:0;vulkaninfo --summary  | wl-copy
+: 1790699889:0;npx --no node-llama-cpp download --gpu vulkan
+: 1790699937:0;nix-shell -p cmake ninja gcc vulkan-loader vulkan-headers --run "npx -y node-llama-cpp download --gpu vulkan --build"
+: 1790700015:0;Workspace/dsh-plugins/dsh-agent-loom  ƒ€ main âƒ½¯ nix-shell -p cmake ninja gcc vulkan-loader vulkan-headers --run "npx -y node-llama-cpp download --gpu vulkan --build"\
+these
+: 1790700031:0;VK_DRIVER_FILES=/run/opengl-driver/share/vulkan/icd.d/nvidia_icd.x86_64.json QMD_LLAMA_GPU=vulkan qmd query "memory"
+: 1790700089:0;nix-shell -p cmake ninja gcc vulkan-loader vulkan-headers libglvnd --run "npx -y node-llama-cpp source build --gpu vulkan"
+: 1790700445:0;docker run --rm -it \\
+  --gpus all \\
+  -v ./.agent-memory:/tmp/.agent-memory \\
+  -w /tmp/.agent-memory \\
+  546491f2d1f4 \\
+  qmd query "memory"
+: 1790700506:0;docker run --rm -it \\
+  --device nvidia.com/gpu=all \\
+  -v ./.agent-memory:/tmp/.agent-memory \\
+  -w /tmp/.agent-memory \\
+  546491f2d1f4 \\
+  qmd query "memory"
+: 1790702367:0;git commit -m "docs: Refactoring assets documents"
+: 1790741755:0;ls 
+: 1790767363:0;qmd query "agent"
+: 1790767431:0;qmd search "memory"
+: 1790794952:0;qmd update && qmd embed
+: 1790794979:0;qmd search "how fix "
+: 1790795969:0;qmd search "how fix plugin"
+: 1790795978:0;qmd vsearch "how fix plugin"
+: 1790797500:0;qmd vsearch "why the maintainer has no shell: a command is not a path"
+: 1790830909:0;uv tool install graphifyy 
+: 1790830932:0;graphify --help
+: 1790832256:0;unzip deepseek_v4_tokenizer.zip
+: 1790832260:0;cd deepseek_v4_tokenizer
+: 1790832268:0;python ./deepseek_tokenizer.py --help
+: 1790835708:0;mv deepseek_v4_tokenizer ~/.cache/modelscope/
+: 1790838403:0;history  | grep "google-chrome-stable"
+: 1790839635:0;cat google.com.json
+: 1790839645:0;lw
+: 1790842917:0;qmd collection --help
+: 1790842920:0;qmd collection -l
+: 1790842924:0;qmd collection list
+: 1790843009:0;cat .agent-memory/chunk/decisions/DEC-16.md
+: 1790843087:0;qmd query "why the maintainer has no shell: a command is not a path"
+: 1790843148:0;cat .agent-memory/chunk/decisions/DEC-13.md
+: 1790843811:0;QMD_DOCTOR_DEVICE_PROBE=0 qmd doctor~
+: 1790843923:0;qmd cleanup
+: 1790844053:0;nix-shell -p cmake ninja gcc vulkan-loader vulkan-headers libglvnd
+: 1790844069:0;vulkaninfo --summary  
+: 1790844124:0;QMD_DOCTOR_DEVICE_PROBE=0 qmd search "why the maintainer has no shell: a command is not a path"
+: 1790844135:0;QMD_DOCTOR_DEVICE_PROBE=0 qmd embed
+: 1790844139:0;QMD_DOCTOR_DEVICE_PROBE=0 qmd doctor
+: 1790844182:0;nix-shell -p vulkan-loader vulkan-headers vulkan-tools
+: 1790844262:0;QMD_FORCE_CPU=1 qmd doctor
+: 1790844288:0;MD_DOCTOR_DEVICE_PROBE=1 qmd doctor
+: 1790844304:0;MD_DOCTOR_DEVICE_PROBE=0 qmd doctor
+: 1790845853:0;nix-search  cuda
+: 1790845894:0;LD_LIBRARY_PATH=/nix/store/b1bldnpjpys7np3361plhp2wxcaw9iwr-vulkan-loader-1.4.328.0/lib qmd doctor
+: 1790845977:0;LD_LIBRARY_PATH=/nix/store/b1bldnpjpys7np3361plhp2wxcaw9iwr-vulkan-loader-1.4.328.0/lib qmd search "why the maintainer has no shell"
+: 1790846011:0;LD_LIBRARY_PATH=/nix/store/b1bldnpjpys7np3361plhp2wxcaw9iwr-vulkan-loader-1.4.328.0/lib qmd search "why select qmd"
+: 1790846076:0;LD_LIBRARY_PATH=/nix/store/b1bldnpjpys7np3361plhp2wxcaw9iwr-vulkan-loader-1.4.328.0/lib qmd search "memory-worthy turn aborts the maintenance"
+: 1790846108:0;LD_LIBRARY_PATH=/nix/store/b1bldnpjpys7np3361plhp2wxcaw9iwr-vulkan-loader-1.4.328.0/lib qmd vsearch "memory-worthy turn aborts the maintenance"
+: 1790846890:0;echo $LD_LIBRARY_PATH  
+: 1790847781:0;grep LD_LIBRARY /etc/set-environment /etc/pam/environment 
+: 1790848867:0;LD_LIBRARY_PATH=/nix/store/b1bldnpjpys7np3361plhp2wxcaw9iwr-vulkan-loader-1.4.328.0/lib qmd emabd
+: 1790848878:0;qmd --help
+: 1790848975:0;qmd skill 
+: 1790848990:0;qmd skill install
+: 1790849018:0;ls .agents
+: 1790851539:0;qmd search "why the maintainer has no shell: a command is not a path"
+: 1790851549:0;qmd search "a command is not a path"
+: 1790851580:0;qmd query "ç»ƒ¯éªƒ¬æƒµƒ¹è®­åƒ°ƒ¨å¹¶çƒºƒ¤åƒ¦·åƒ­´æƒ¼ƒ¿éƒ¸ƒ¨å€¼"
+: 1790851678:0;qmd vquery "ç»ƒ¯éªƒ¬æƒµƒ¹è®­åƒ°ƒ¨å¹¶çƒºƒ¤åƒ¦·åƒ­´æƒ¼ƒ¿éƒ¸ƒ¨å€¼"
+: 1790851684:0;qmd vsearch "ç»ƒ¯éªƒ¬æƒµƒ¹è®­åƒ°ƒ¨å¹¶çƒºƒ¤åƒ¦·åƒ­´æƒ¼ƒ¿éƒ¸ƒ¨å€¼"
+: 1790851849:0;qmd query "title: ç»ƒ¯éªƒ¬æƒµƒ¹è®­åƒ°ƒ¨å¹¶çƒºƒ¤åƒ¦·åƒ­´æƒ¼ƒ¿éƒ¸ƒ¨å€¼"
+: 1790852058:0;qmd 	query 'vec:ç»ƒ¯éªƒ¬æƒµƒ¹è®­åƒ°ƒ¨å¹¶çƒºƒ¤åƒ¦·åƒ­´æƒ¼ƒ¿éƒ¸ƒ¨å€¼'
+: 1790852089:0;qmd skill show
+: 1790852617:0;~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node ~/.npm-global/bin/dsh --profile web-test --port 3099 --host 
+: 1790852621:0;~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node ~/.npm-global/bin/dsh --profile web-test --port 3099 --host 0.0.0.0
+: 1790852679:0;export LD_LIBRARY_PATH=/nix/store/b1bldnpjpys7np3361plhp2wxcaw9iwr-vulkan-loader-1.4.328.0/lib 
+: 1790852718:0;qmd query "vec:ä¸ºä»€ä¹ƒ¨ç»´æƒª¤è€ƒ¥ä¸ƒ­ä½¿çƒ´¨shell\
+â€ƒ¼\
+â€ƒ½
+: 1790852723:0;qmd query "vec:ä¸ºä»€ä¹ƒ¨ç»´æƒª¤è€ƒ¥ä¸ƒ­ä½¿çƒ´¨shellâ€ƒ½\
+â€ƒ¼\
+â€ƒ½
+: 1790852727:0;qmd query "vec:ä¸ºä»€ä¹ƒ¨ç»´æƒª¤è€ƒ¥ä¸ƒ­ä½¿çƒ´¨shell"\
+â€ƒ¼\
+â€ƒ½
+: 1790852777:0;qmd query "ä¸ºä»€ä¹ƒ¨ç»´æƒª¤è€ƒ¥ä¸ƒ­ä½¿çƒ´¨shell"\
+â€ƒ¼\
+â€ƒ½
+: 1790852786:0;qmd query "ä¸ºä»€ä¹ƒ¨ç»´æƒª¤è€ƒ¥ä¸ƒ­ä½¿çƒ´¨shell"
+: 1790852847:0;qmd query "è¿ƒ°èƒƒ¬èƒ‚«ä¸­æƒ¶­æƒ·¶å°±ä¼ƒºè¿ƒ§æƒ·¶"\
+â€ƒ¼\
+â€ƒ½
+: 1790855866:0;qmd embed  --help
+: 1790856368:0;docker ps 
+: 1790858798:0;export LD_LIBRARY_PATH=/nix/store/b1bldnpjpys7np3361plhp2wxcaw9iwr-vulkan-loader-1.4.328.0/lib
+: 1790865326:0;qmd query "linux shell"
+: 1790870412:0;qmd search "title: ç»ƒ¯éªƒ¬æƒµƒ¹è®­åƒ°ƒ¨å¹¶çƒºƒ¤åƒ¦·åƒ­´æƒ¼ƒ¿éƒ¸ƒ¨å€¼"
+: 1790922379:0;cd Workspace
+: 1790922382:0;cd architecture-design-review
+: 1790923661:0;echo on | sudo tee /sys/bus/usb/devices/3-6/power/control
+: 1790937698:0;cd do
+: 1790938585:0;echo $LD_LIBRARY_PATH
+: 1790938587:0;qmd doctor
+: 1790942719:0;cp -r architecture-design-review ~/.dsh/skills/ 
+: 1790948422:0;qmd query "cd"
+: 1790948440:0;rm -rf architecture-design-review
+: 1790949169:0;npx skills find linus-torvalds-skill\ 
+: 1790949190:0;npx skills  linus-torvalds-skill
+: 1790949195:0;npx skills find linus-torvalds-skill
+: 1790949456:0;cd .dsh/skills/
+: 1790949461:0;nvim application-architecture
+: 1790949507:0;mv application-architecture ~/.dsh/skills/
+: 1790953927:0;node scripts/build.mjs
+: 1790955063:0;nix-search  tokei
+: 1790955078:0;nix-shell -p tokei
+: 1790955186:0;nix-shell -p scc
+: 1790955191:0;scc
+: 1790955231:0;tokei
+: 1790955245:0;scc --format json
+: 1790955257:0;tokei --help
+: 1790962900:0;rm -rf .agent-memory 
+: 1790962913:0;git checkout .gitignore
+: 1790962924:0;git ad .
+: 1790962983:0;git commit -m "add tokei code line counter"
+: 1791004876:0;rm -rf HauhauCS
+: 1791006949:0;mv ~/Downloads/Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf ./
+: 1791007193:0;cat cmd
+: 1791029867:0;cd .dsh/profiles/web
+: 1791029872:0;nvim cordis.patch.yml
+: 1791031458:0;watch -n 2 free  -lh
+: 1791031899:0;watch -n 2 nvidia-smi
+: 1791108899:0;git push --force-with-lease
+: 1791130945:0;sudo shutdown now
+: 1791185766:0;git checkout /home/hydenix/Workspace/python/strategy_research/strategies/taichi_grid_corev2/plugins/plugin_adaptive_step.py
+: 1791198038:0;qmd init .
+: 1791198043:0;qmd update
+: 1791198094:0;i
+: 1791210409:0;cat .qmd/index.yml
+: 1791212608:0;uv run run_backtest.py -s strategies.taichi_grid \\
+-bl --chunk-days \\
+--config '{"lock_hedge_mode":"v6"}'
+: 1791212618:0;uv run run_backtest.py -s strategies.taichi_grid \\
+-bl --chunk-days 1\\
+--config '{"lock_hedge_mode":"v6"}'
+: 1791212670:0;uv run run_backtest.py -s strategies.taichi_grid \\
+-bl -ck-d 1\\
+--config '{"lock_hedge_mode":"v6"}'
+: 1791212678:0;uv run run_backtest.py -s strategies.taichi_grid \\
+-bl -ck-d 1 \\
+--config '{"lock_hedge_mode":"v6"}'
+: 1791213308:0;uv run run_backtest.py -s strategies.taichi_grid \\
+-bl --stream \\
+--config-json '{"lock_hedge_mode":"v6"}' \\
+--start 2025-12-01 \\
+--end 2026-04-01\
+
+: 1791213316:0;uv run run_backtest.py -s strategies.taichi_grid \\
+-bl --stream \\
+--config '{"lock_hedge_mode":"v6"}' \\
+--start 2025-12-01 \\
+--end 2026-04-01\
+
+: 1791266539:0;cd /home/hydenix/Workspace/python/strategy_research/.venv/lib/python3.14/site-packages/nautilus_trader
+: 1791266643:0;grep "USDT" .
+: 1791266737:0;rg "USDT"
+: 1791266741:0;rg "USDT" .
+: 1791266764:0;rg "Currency" 
+: 1791266780:0;rg "Currency" -w
+: 1791266781:0;rg "Currency" -c
+: 1791266804:0;rg "USDT" /home/hydenix/Workspace/python/strategy_research/.venv/lib/python3.14/site-packages/nautilus_trader
+: 1791266813:0;rg "Currency" /home/hydenix/Workspace/python/strategy_research/.venv/lib/python3.14/site-packages/nautilus_trader
+: 1791266840:0;rg --help
+: 1791266848:0;rg "a"
+: 1791266851:0;rg "a" .
+: 1791266933:0;rg "llam"  .
+: 1791266965:0;rg "Currency"  .
+: 1791267685:0;uv run base/percentage.py
+: 1791267884:0;uv run run_backtest.py -s strategies.taichi_grid \\
+-bl --stream \\
+--config '{"lock_hedge_mode":"v6"}' \\
+--start 2025-12-01 
+: 1791270940:0;git reset --hard ^HEAD
+: 1791270950:0;git reset --hard HEAD
+: 1791634245:0;mkdir demo
+: 1791634247:0;cd demo
+: 1791634252:0;lf -a
+: 1791634257:0;ls .qmd
+: 1791634261:0;lf .qmd
+: 1791637077:0;uv run run_backtest.py -s strategies.taichi_grid \\
+-bl --stream \\
+--config '{"lock_hedge_mode":"v6"}'
+: 1791643655:0;git restore --staged /home/hydenix/Workspace/python/strategy_research/strategies/taichi_grid_corev2/plugins/plugin_adaptive_step.py
+: 1791644007:0;git restore --staged strategies/taichi_grid_corev2/plugins/grid_normal.py
+: 1791644085:0;git --staged
+: 1791718714:0;sudo nixos-rebuild switch --flake ~/hydenix-dotfiles#desktop
+: 1791718796:0;sg
+: 1791718800:0;sg--version
+: 1791718805:0;sg --version
+: 1791718811:0;sg --help
+: 1791718830:0;ast-grep
+: 1791718844:0;ast-grep --version
+: 1791722658:0;trash-list
+: 1791722670:0;trash-restore
+: 1791726239:0;mv ~/Downloads/qwen_image_2.1_turbo_Q4_K_M.gguf ./
+: 1791730984:0;Hyprland --help
+: 1791734046:0;nixos-rebuild switch --flake .#desktop
+: 1791734845:0;cat .gitignore
+: 1791735088:0;nvim
+: 1791803697:0;python
+: 1791804525:0;rm -rf cmd
+: 1791804532:0;rm -rf demo 
+: 1791804542:0;git clone --depth 1 https://github.com/eliotOrderson/hydenix.git
+: 1791804917:0;vim .
+: 1791819099:0;ls -l /dev/dri /dev/kvm
+: 1791819181:0;gamescope
+: 1791819194:0;gamescope -W 2560 -H 1440 -r 144 -- Hyprland -c $T/test.conf
+: 1791819676:0;lib/tests/nested-hyprland.sh  
+: 1791819809:0;lib/tests/nested-hyprland.sh --verify-only
+: 1791819834:0;sudo bash lib/tests/nested-hyprland.sh  
+: 1791820173:0;./lib/tests/nested-hyprland.sh --exec kitty
+: 1791821707:0;sudo nixos-rebuild test\
+
+: 1791821780:0;sudo nixos-rebuild test
+: 1791821835:0;sudo nixos-rebuild test --flake .#default
+: 1791823042:0;\
+\
+\
+PATH="$HM_GEN/home-path/bin:$NEW_SYS/sw/bin:$PATH" \\
+XDG_DATA_DIRS="$HM_GEN/home-path/share:$NEW_SYS/sw/share:$XDG_DATA_DIRS" \\
+  Hyprland -c $TMP/test.conf
+: 1791823069:0;PATH="$HM_GEN/home-path/bin:$NEW_SYS/sw/bin:$PATH" \\
+XDG_DATA_DIRS="$HM_GEN/home-path/share:$NEW_SYS/sw/share:$XDG_DATA_DIRS" \Hyprland -c $TMP/test.conf
+: 1791823076:0;PATH="$HM_GEN/home-path/bin:$NEW_SYS/sw/bin:$PATH" \\
+XDG_DATA_DIRS="$HM_GEN/home-path/share:$NEW_SYS/sw/share:$XDG_DATA_DIRS" Hyprland -c $TMP/test.conf
+: 1791823082:0;./lib/tests/nested-hyprland.sh --new-generation --exec firefox --exec 'dolphin'
+: 1791823718:0;hyprctl -i unknown_1791823558_566609847 dispatch exit
+: 1791823959:0;H=/etc/profiles/per-user/hydenix/bin\
+./lib/tests/nested-hyprland.sh \\
+  --exec $H/swww-daemon \\
+  --exec "sh -c 'sleep 2; $H/swww img /home/hydenix/.cache/hyde/wallpapers/swww.png'" \\
+  --exec $H/waybar \\
+  --exec $H/kitty
+: 1791882015:0;qmd init
+: 1791893168:0;./lib/tests/nested-hyprland.sh --quick
+: 1791893179:0;./lib/tests/nested-hyprland.sh --help
+: 1791893191:0;./lib/tests/nested-hyprland.sh 
+: 1791893257:0;nix-search  lsfg-vk
+: 1791893276:0;nix-shell -p lsfg-vk lsfg-vk-ui
+: 1791893292:0;lsfg-vk-ui
+: 1791893433:0;nix-search steam
+: 1791893445:0;nix-shell -p steam
+: 1791893513:0;NIXPKGS_ALLOW_UNFREE=1 nix-shell -p steam
+: 1791893518:0;steam
+: 1791899112:0;sudo nixos-rebuild boot --flake ./dev#desktop
+: 1791899425:0;cd .config/
+: 1791899430:0;cd hypr
+: 1791899501:0;hyprctl version
+: 1791899881:0;exit
+: 1791899991:0;cat hypridle.conf
+: 1791901547:0;hyprctl reload
+: 1791901858:0;awww-daemon
+: 1791901861:0;awww 
+: 1791901884:0;google-chrome 
+: 1791901890:0;google-chrome
+: 1791904619:0;lua 
+: 1791907935:0;bash ./modules/hm/scripts/windowoperation.sh -c google-chrome -e google-chrome  -w 8 -m "goto"
+: 1791908024:0;hyde-shell zsh initlua
+: 1791908237:0;git show modules/hm/hyprland.nix
+: 1791908242:0;git view modules/hm/hyprland.nix
+: 1791908250:0;git show master:modules/hm/hyprland.nix
+: 1791908328:0;bash ./modules/hm/scripts/windowoperation.sh -c google-chrome -e $BROWSER -w 8 -m "goto"
+: 1791908359:0;zsh ./modules/hm/scripts/windowoperation.sh -c google-chrome -e google-chrome-stable -w 8 -m "goto"
+: 1791908392:0;bash ./modules/hm/scripts/windowoperation.sh -c google-chrome -e google-chrome-stable -w 8 -m "goto"
+: 1791909053:0;hyde-shell shell initlua
+: 1791910807:0;hyde-shell shell 
+: 1791910808:0;hyde-shell 
+: 1791910812:0;hyde-shell --help
+: 1791910829:0;hyde-shell init
+: 1791911021:0;luarocks
+: 1791911027:0;hyde-shell luainit
+: 1791914073:0;cd ~/.config/zsh
+: 1791914457:0;git --version
+: 1791963096:0;cd thin-check/
+: 1791970799:0;neovide
+: 1791970807:0;nix-shell -p neovide
+: 1791970886:0;neovide .
+: 1791971175:0;touch a
+: 1791971181:0;trash -rf a
+: 1791985922:0;hyprland --version
+: 1791993596:0;nix-search gtk4-widget-factory
+: 1792070355:0;uv run run_backtest.py -s strategies.taichi_gridv2 \\
+ --stream \\
+--start 2025-12-01 \\
+--end 2025-12-15\
+
+: 1792084465:0;cat /tmp/ab/fig2_atr/state_trace_step.csv
+: 1792086581:0;uv run run_backtest.py -s strategies.taichi_gridv2 \\
+-bl --stream \\
+--start 2025-12-01 \\
+--end 2025-12-15 \  
+: 1792086586:0;uv run run_backtest.py -s strategies.taichi_gridv2 \\
+-bl --stream \\
+--start 2025-12-01 \\
+--end 2025-12-15 
+: 1792133575:0;uv run run_backtest.py -s strategies.taichi_gridv2 \\
+-bl --stream \\
+--start 2025-12-01 \\
+--end 2025-12-15 \ 
+: 1792133642:0;uv run run_backtest.py -s strategies.taichi_gridv2 \\
+-bl --stream \\
+--start 2025-12-01 \\
+--end 2025-12-15  --trace .tmp
+: 1792134691:0;uv run run_backtest.py -s strategies.taichi_gridv2 \\
+-bl --stream \\
+--start 2025-12-01 \\
+--end 2025-12-15  --trace .tmp/
+: 1792134814:0;kill -9 15230
+: 1792134836:0;uv run run_backtest.py -s strategies.taichi_gridv2 \\
+-bl --stream \\
+--start 2025-12-01 \\
+--end 2025-12-15 --config '{"step_mode":"ATR"}'  --trace .tmp/
+: 1792137382:0;uv run run_backtest.py -s strategies.taichi_gridv2 \\
+-bl --stream \\
+--start 2025-12-01 \\
+--end 2025-12-15 --config '{"step_mode":"ATR"}'  --trace .tmp/ --analyzer probe_analyzer
+: 1792137396:0;uv run run_backtest.py -s strategies.taichi_grid \\
+-bl --stream \\
+--start 2025-12-01 \\
+--end 2025-12-15 --config '{"step_mode":"ATR"}'  --trace .tmp/ --analyzer probe_analyzer
+: 1792139701:0;uv run run_backtest.py -s strategies.taichi_grid \\
+-bl --stream --json \\
+--start 2025-12-01 \\
+--end 2025-12-15 --config '{"step_mode":"ATR"}'  --trace .tmp/ --analyzer strategies.taichi_grid_core.contract_analyzer 
+: 1792142917:0;uv run run_backtest.py -s strategies.taichi_grid \\
+-bl --stream \\
+--start 2025-12-01 \\
+--end 2025-12-15 --config '{"step_mode":"ATR"}'  --trace .tmp/ --analyzer strategies.taichi_grid_core.contract_analyzer 
+: 1792159628:0;lf .tmp
+: 1792159644:0;google-chrome state_trace_step.png
+: 1792161914:0;uv run run_backtest.py -s strategies.taichi_gridv2 \\
+-bl --stream \\
+--start 2025-12-01 \\
+--end 2025-12-15 --config '{"step_mode":"ATR"}'  --trace .tmp/ 
+: 1792162132:0;uv run run_backtest.py -s strategies.taichi_gridv2 -bl --config '{"step_mode":"ATR"}' --start 2026-02-05 --end 2026-02-07 --stream --trace
+: 1792162140:0;uv run run_backtest.py -s strategies.taichi_gridv2 -bl --config '{"step_mode":"ATR"}' --start 2026-02-05 --end 2026-02-07 --stream --trace .tmp
+: 1792162892:0;nvim ,
+: 1792162901:0;uv run run_backtest.py -s strategies.taichi_gridv2 -bl --config '{"step_mode":"ATR"}' --start 2026-02-05 --end 2026-02-07 --stream --trace .tmps
+: 1792167933:0;uv run run_backtest.py -s strategies.taichi_gridv2 \\
+-bl --stream \\
+--start 2025-12-01 \\
+--end 2025-12-15 --config '{"step_mode":"ATR"}' 
+: 1792219386:0;c;ear
+: 1792219394:0;nvim a
+: 1792339146:0;sudo nixos-rebuild boot --flake .#desktop
+: 1792339279:0;cd temp
+: 1792339287:0;rm -rf temp
+: 1792339291:0;rm thin-check
+: 1792421056:0;uv run run_backtest.py -s strategies.taichi_gridv2 \\
+-lco --stream \\
+--start 2025-12-01 \\
+--end 2025-12-15
+: 1792502638:0;grep plugin.ready .agent-memory/.maintaining.log | tail -1
+: 1792503519:0;tail -3 .agent-memory/.maintaining.log
+: 1792503639:0;tail -4 .agent-memory/.maintaining.log
+: 1792657074:0;.venv/bin/python scripts/serve_replay.py --root traces --host 0.0.0.0
+: 1792658061:0;.venv/bin/python .tmp_probe/jsonl_to_proto.py 
+: 1792683335:0;uv run python  -m optimizer.samplers.oat -s strategies.momentum_trading -n 3 -j 1 -o .tmp
+: 1792683525:0;cd .tmp
+: 1792683603:0;mkdir .tmp
+: 1792683614:0;cat .tmp
+: 1792915537:0;uv run python  -m optimizer.samplers.oat -s strategies.momentum_trading -n 10 -j 8 -o .tmp
+: 1792920024:0;uv run run_backtest.py -s strategies.momentum_trading -bl 
+: 1792923909:0;lf /tmp/oat_v3
+: 1792939180:0;uv run run_backtest.py -s strategies.momentum_trading -bl --config ./.tmp/momentum_trading/active.full.json
+: 1792939537:0;uv run run_backtest.py -s strategies.momentum_trading --config ./.tmp/momentum_trading/active.full.json -lco
+: 1793271137:0;dsh plugin --profile web add @mars-sea/dsh-commandcode-provider@latest
+: 1793271184:0;~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node --allow-unrestricted-paths ~/.npm-global/bin/dsh web --no-open 
+: 1793271187:0;~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node ~/.npm-global/bin/dsh web --no-open --allow-unrestricted-paths
+: 1793271396:0;dsh plugin --profile web rn @linxin666/dsh-web-all@latest
+: 1793271451:0;nvim ,.
+: 1793271521:0;dsh plugin --profile web update
+: 1793271553:0;dsh plugin --profile web update --help
+: 1793271570:0;nvim package.json
+: 1793271586:0;dsh plugin --profile web rm dsh-claude-style 
+: 1793271591:0;dsh plugin --profile web add dsh-claude-style 
+: 1793437694:0;tar xf openidea-server-linux-x86_64.gz
+: 1793437821:0;chsh +x ./OpenIDEA_0.1.29_amd64.AppImage 
+: 1793437837:0;chmod +x ./OpenIDEA_0.1.29_amd64.AppImage 
+: 1793437842:0;./OpenIDEA_0.1.29_amd64.AppImage 
+: 1793439835:0;uv run run_backtest.py -s strategies.momentum_trading --config ./.tmp/momentum_trading/active.full.json -bl --stream  --config '{"backtest_load_data":"trades"}'
+: 1793439852:0;uv run run_backtest.py -s strategies.momentum_trading --config ./.tmp/momentum_trading/active.full.json -bl --stream  --config '{"backtest_load_data":"aggtrades"}'
+: 1793439920:0;uv run run_backtest.py -s strategies.momentum_trading --config ./.tmp/momentum_trading/active.full.json -bl
+: 1793439944:0;kill -9 24628
+: 1793439954:0;rm -rf /dev/shm/nautilus_bt_af14ba468fa3327ed91f58e70da34d86
+: 1793439959:0;uv run run_backtest.py -s strategies.momentum_trading --config ./.tmp/momentum_trading/active.full.json -bl --stream
+: 1793521273:0;cat a
+: 1793537014:0;dsh plugin --profile web romve @linxin666/dsh-web-all@latest
+: 1793537023:0;dsh plugin --profile web rm @linxin666/dsh-web-all@latest
+: 1793794412:0;dsh plugin --profile web add @linxin666/dsh-web-all@latest
+: 1793809743:0;nix-shell -p sublime-merge
+: 1793809753:0;NIXPKGS_ALLOW_UNFREE=1 nix-shell -p sublime-merge
+: 1793809786:0;sublime-merge .
+: 1793809792:0;sublime_merge .
+: 1793811038:0;zeditor .
+: 1793811039:0;source /home/hydenix/Workspace/python/strategy_research/.venv/bin/activate
+: 1793811257:0;nix-shell -p jetbrains-toolbox
+: 1793811263:0;NIXPKGS_ALLOW_UNFREE=1 nix-shell -p jetbrains-toolbox
+: 1794054922:0;git pull
+: 1794395787:0;uv run run_backtest.py -s strategies.taichi_gridv2 \\
+-lco --stream \\
+--start 2025-12-01 \\
+--end 2026-01-01
+: 1794395833:0;uv run run_backtest.py -s strategies.taichi_gridv2 \\
+-bl --stream \\
+--start 2025-12-01 \\
+--end 2026-01-01
+: 1794395936:0;uv run run_backtest.py -s strategies.taichi_gridv2 \\
+-bl --stream \\
+--start 2025-12-01 \\
+--end 2025-12-15
+: 1794644572:0;dsh plugin --profile web --help
+: 1794644607:0;dsh plugin --profile web ls
+: 1794644622:0;dsh plugin --profile web rm mars-sea/dsh-commandcode-provider
+: 1794644628:0;dsh plugin --profile web rm @mars-sea/dsh-commandcode-provider
+: 1794648055:0;tar xf PSD2Live-3.7.1-linux-arm64.tar.gz
+: 1794648100:0;chmod +x ./PSD2Live
+: 1794648240:0;rm -rf PSD2Live*
+: 1794648707:0;tar xf PSD2Live-3.7.1-linux-x64.tar.gz
+: 1794648714:0;./PSD2Live
+: 1795086231:0;ssh root@64.83.32.240
+: 1795086693:0;nvim ~/.dsh/profiles/web/cordis.yml
+: 1795087619:0;ssh eliot@64.83.32.240
+: 1795090210:0;ssh eliot@64.83.32.248
+: 1795438050:0;uv run run_backtest.py -s strategies.taichi_gridv2 \\
+-bl --stream \\
+--start 2025-12-01 \\
+--end 2026-01-31
+: 1795455393:0;mv æƒ¶°å½ƒµéƒ¿³.m4a BGM.m4a
+: 1795787338:0;cd bgm_work
+: 1796036269:0;unzip bilimusic_linux-x64-1.12.0.356.zip
+: 1796036273:0;cd build
+: 1796036311:0;nix-shell -p libgtk
+: 1796036330:0;nix-search -p libgtk
+: 1796036336:0;nix-search libgtk
+: 1796036357:0;nix-shell -p libgtkflow3
+: 1796036368:0;./bilimusic
+: 1796036380:0;nix-search libgtk-3
+: 1796057382:0;npm install -g --allow-scripts=@anthropic-ai/claude-code` to allow these scripts once, or `npm config set allow-scripts=@anthropic-ai/claude-code --location=user
+: 1796057402:0;npm config set allow-scripts=@anthropic-ai/claude-code --location=user
+: 1796057406:0;npm install -g @anthropic-ai/claude-code
+: 1796057412:0;claude --version
+: 1796057431:0;cat .mcp.json
+: 1796060280:0;tvly --help
+: 1796102282:0;cd .claude/skills/
+: 1796102309:0;cat ~/.dsh/AGENTS.md > CLAUDE.md
+: 1796102312:0;nvim CLAUDE.md
+: 1796105488:0;npx -y @deepseek-ai/dsh plugin --profile web add @liustack/modsearch@5.10.17
+: 1796105505:0;nvim profiles/web
+: 1796106321:0;cd ~/.dsh/profiles/web/
+: 1796107521:0;npm config set allow-scripts=@deepseek-ai/dsh-subprocess-local,\
+koffi,node-pty,protobufjs --location=user
+: 1796107528:0;npm config set allow-scripts=@deepseek-ai/dsh-subprocess-local,koffi,node-pty,protobufjs --location=user
+: 1796107531:0;npm install -g @deepseek-ai/dsh@next
+: 1796107554:0;dsh plugin --profile web update 
+: 1796107685:0;dsh plugin --profile web list
+: 1796107712:0;dsh plugin --profile web remove @linxin666/dsh-web-all@latest
+: 1796107716:0;dsh plugin --profile web remove @linxin666/dsh-web-all
+: 1796108417:0;claude mcp add --transport http tavily 
+: 1796108454:0;nvim /home/hydenix/.claude.json
+: 1796108518:0;claude mcp 
+: 1796108565:0;claude 
+: 1796108617:0;claude mcp list
+: 1796108631:0;claude mcp remove tavily
+: 1796110044:0;rm -rf ./*
+: 1796110046:0;claude
+: 1796110328:0;cd .claude/
+: 1796115917:0;/etc/claude-code/managed-settings.json
+: 1796115921:0;ls /etc/claude-code/managed-settings.json
+: 1796121521:0;cd ~/.claude/skills/verification-before-completion/
+: 1796122825:0;nvim /.claude/workflows/review-changes.js
+: 1796122831:0;nvim ~/.claude/workflows/review-changes.js
+: 1796203764:0;cd ~/.claude/
+: 1796212042:0;cd ~/Downloads/build/linux/x64/release/bundle/
+: 1796218549:0;steam-run ~/Downloads/build/linux/x64/release/bundle/bilimusic
+: 1796314475:0;uv tool install semgrep
+: 1796314524:0;semgrep --version
+: 1796314529:0;semgrep --help
+: 1796314994:0;uv tool uninstall semgrep
+: 1796315723:0;mdcat CLAUDE.md
+: 1796406550:0;lf Pictures
+: 1796411973:0;nvim CLAUDE.md 
+: 1796453075:0;cat Out:Âƒ€â€ƒ´
+: 1796453082:0;cat /home/hydenix/.dsh/skills/i-have-adhd/SKILL.md
+: 1796453621:0;cp ~/.claude/skills/verification-before-completion/ ./
+: 1796453624:0;cp ~/.claude/skills/verification-before-completion/ ./ -r
+: 1796463582:0;cd ski
+: 1796463590:0;rm -rf application-architecture
+: 1796464811:0;claude --dangerously-skip-permissions  --continue
+: 1796466129:0;nvim ~/.claude/settings.json
+: 1796467110:0;cd statusline
+: 1796472089:0;ast-grep scan
+: 1796473544:0;cd .claude
+: 1796473545:0;nvim settings.json
+: 1796474605:0;nvim /home/hydenix/.claude/commands/ccp-trigger-test.md
+: 1796477637:0;ast-grep scan 
+: 1796549164:0;nvim clash-config.yaml
+: 1796551646:0;nix-search adb
+: 1796551669:0;nix-shell -p android-tools
+: 1796551675:0;adb
+: 1796551760:0;cd anything
+: 1796551762:0;claude --dangerously-skip-permissions 
+: 1796631158:0;hyde-shell reload
+: 1796631331:0;rm clash-config.yaml
+: 1796645066:0;ls .agent-memory
+: 1796645069:0;lf .agent-memory
+: 1796654689:0;steam-run ./PSD2Live
+: 1796655005:0;z Downloads
+: 1796655014:0;tar xf photocraft-0.24.2-linux-x86_64.tar.gz
+: 1796655018:0;cd photocraft-0.24.2-linux-x86_64
+: 1796655020:0;cd bin
+: 1796660410:0;wine --version
+: 1796660422:0;wine64 --version
+: 1796660577:0;steam-run ./photocraft
+: 1796661678:0;sudo mount /dev/nvme0n1p2 temp --mkdir
+: 1796670886:0;cp ~/Downloads/anima-turbo-lora-v0.2.safetensors ./
+: 1796710185:0;dsh plugin --profile web add @ebony-vinyl/dsh-our-free-model
+: 1796710625:0;cd PSD2Live
+: 1796710635:0;PSD2Live/bin/PSD2Live
+: 1796711893:0;steam-run ./PSD2Live/bin/PSD2Live
+: 1796712018:0;steam-run ./PSD2Live/bin/PSD2Live --version
+: 1796715507:0;cd .dsh
+: 1796715511:0;cd profiles/web
+: 1796718626:0;bat
+: 1796719937:0;cd .skills/
+: 1796719970:0;l;f
+: 1796720334:0;lf .claude
+: 1796727640:0;tar xf PSD2Live-3.9.1-linux-x64.tar.gz
+: 1796727646:0;cd PSD2Live/bin
+: 1796727650:0;steam-run ./PSD2Live/bin/PSD2Live 
+: 1796727755:0;tree
+: 1796755637:0;;f
+: 1796804226:0;diff AGENTS.md ~/.dsh/AGENTS.md
+: 1796804320:0;cat AGENTS.md > ~/.dsh/AGENTS.md
+: 1796804323:0;rm AGENTS.md
+: 1796804338:0;nvim ~/.claude/CLAUDE.md
+: 1796804667:0;claude --dangerously-skip-permissions --continue 
+: 1796804720:0;cat .agent-memory/.maintaining.log
+: 1796805081:0;nvim README.md
+: 1796815825:0;mkdir dsh-project-rules
+: 1796815829:0;cd dsh-project-rules
+: 1796816098:0;uv run run_backtest.py -s strategies.taichi_grid \\
+-bl --stream \\
+--start 2025-12-01 
+: 1796817089:0;cat ~/.dsh/profiles/web/cordis.patch.yml
+: 1796818650:0;cd .dsh/agent-hooks
+: 1796831086:0;ast-grep scan -c sgconfig.agent.yml
+: 1796831735:0;ast-grep --help
+: 1796880200:0;pnpm dsh plugin --profile web add dsh-sacred 
+: 1796880205:0;dsh plugin --profile web add dsh-sacred 
+: 1796880304:0;git clone --depth 1 https://github.com/MingoZhou/dsh-sacred.git
+: 1796880336:0;cd dsh-sacred && npm install && npm run build
+: 1796880381:0;dsh plugin --profile web add /home/hydenix/Workspace/dsh-plugins/dsh-sacred
+: 1796887801:0;rm -rf dsh-tool-activator
+: 1796888205:0;npm config set allow-scripts=@jackwener/opencli --location=user
+: 1796888207:0;npm install -g --allow-scripts=@jackwener/opencli
+: 1796888212:0;npm install -g @jackwener/opencli
+: 1796888219:0;opencli browser open https://example.com --session research
+: 1796888343:0;opencli browser open https://example.com --session c8gyecha
+: 1796888346:0;opencli browser open https://example.com --session Eliot
+: 1796888365:0;opencli browser open https://example.com --profile Eliot
+: 1796888375:0;opencli browser open https://example.com --profile Eliot --session test
+: 1796888429:0;opencli browser open https://example.com --profile c8gyecha --session test
+: 1796888579:0;opencli web read --url https://example.com --stdout true --profile c8gyecha --session test
+: 1796888611:0;opencli web read --url https://example.com --stdout true
+: 1796888626:0;opencli web read --url https://example.com --stdout true --profile c8gyecha
+: 1796888655:0;opencli web read --url https://example.com --profile c8gyecha  --stdout true 
+: 1796888682:0;opencli web read --url https://example.com --profile c8gyecha
+: 1796888685:0;opencli web read --url https://example.com 
+: 1796888703:0;export OPENCLI_PROFILE=c8gyecha
+: 1796888710:0;opencli web read --url https://example.com --stdout true 
+: 1796888723:0;opencli --help
+: 1796888996:0;opencli web read --url https://www.zhihu.com/search?type\=content\&q\=dsh --stdout true 
+: 1796889005:0;opencli web read --url 'https://www.zhihu.com/search?type\=content\&q\=dsh' --stdout true 
+: 1796889063:0;opencli web read --url 'https://www.zhihu.com/search?type=content&q=dsh' --stdout true 
+: 1796889217:0;rtk
+: 1796892736:0;gh
+: 1796894412:0;cd dsh-agent-bridge
+: 1796896951:0;nvim flake.nix
+: 1796896977:0;nvim modules/system/nix-ld.nix
+: 1796897134:0;python --version
+: 1796897494:0;cd 
+: 1796897534:0;nvim .gitignore
+: 1796907986:0;dsh plugin --profile web add ds-harness-remote
+: 1796908094:0;dsh plugin --profile web rm ds-harness-remote
+: 1796908318:0;dsh plugin --profile web add dsh-pocket -w
+: 1796909165:0;qmd embed
+: 1796909170:0;qmd status
+: 1796909182:0;qmd ls .agent-memory
+: 1796917079:0;nix build ./dev#nixosConfigurations.desktop.config.system.build.toplevel --print-out-paths
+: 1796924068:0;dsh plugin --profile web add ds-harness-remote -w
+: 1796924210:0;cat ~/.dsh/.credentials.yaml
+: 1796924985:0;dsh plugin --profile web rm dsh-pocket 
+: 1796930524:0;shutdown now
+: 1796973914:0;rg
+: 1796979989:0;nvim PLAN.md
+: 1796980833:0;dsh plugin --profile web add dsh-taskboard
+: 1796980947:0;mkdir dsh-cabinet-1566
+: 1796980953:0;cd dsh-cabinet-1566
+: 1796980968:0;mv ../PLAN.md ./
+: 1796980973:0;mkdir docs
+: 1796980977:0;mv PLAN.md docs
+: 1796981104:0;obsidian PLAN.md
+: 1796998530:0;dsh --version
+: 1796999480:0;git init
+: 1796999489:0;rm -rf .git 
+: 1796999495:0;cd dsh-pro
+: 1796999500:0;cd dsh-progressive-tools
+: 1797063843:0;cd ~/.claude/skills
+: 1797063849:0;rm -rf verification-before-completion
+: 1797063870:0;cd .agents
+: 1797063873:0;mkdir skills
+: 1797065154:0;git clone --filter=blob:none --no-checkout https://github.com/cursor/plugins.git
+: 1797065163:0;cd plugins
+: 1797065171:0;git sparse-checkout set pstack
+: 1797065176:0;git checkout main
+: 1797065836:0;lf sharpen
+: 1797066026:0;npx skills --jelp
+: 1797066031:0;npx skills --help
+: 1797066050:0;npx skills list
+: 1797066122:0;npx skills remove '*' -y
+: 1797066154:0;rm -rf .openclaw 
+: 1797066161:0;rm -rf .gemini
+: 1797066171:0;rm -rf .copilot
+: 1797066180:0;rm -rf .trae-cn
+: 1797066187:0;npx skills remove '*' -yg
+: 1797066190:0;npx skills remove '*' 
+: 1797066212:0;npx skills ls -g
+: 1797066402:0;cd -
+: 1797066449:0;lfcreate-formal-verification-skill 
+: 1797066451:0;lf create-formal-verification-skill 
+: 1797066950:0;nvim ~/.dsh/AGENTS.md
+: 1797068339:0;./no-comments
+: 1797068560:0;lf tdd
+: 1797069158:0;cd ~/.dsh
+: 1797069162:0;cd agent-hooks
+: 1797071212:0;npx skills find ast-grep\
+
+: 1797071252:0;npx skills add https://github.com/ast-grep/agent-skill --skill ast-grep
+: 1797072226:0;rm -rf dsh-web-search-extend
+: 1797072241:0;rm -rf dsh-sacred
+: 1797072254:0;rm --help
+: 1797074017:0;dsh plugin --profile web add @linxin666/dsh-session-archive
+: 1797074072:0;npm list @linxin666/dsh-session-archive
+: 1797074122:0;npm view @linxin666/dsh-session-archive
+: 1797074218:0;npm view @linxin666/dsh-session-archive peerDependencies --json
+: 1797074227:0;npm view @linxin666/dsh-session-archive versions --json
+: 1797074240:0;npm view @linxin666/dsh-session-archive@0.4.20 peerDependencies --json
+: 1797074248:0;npm view @linxin666/dsh-session-archive@0.4.24 peerDependencies --json
+: 1797074252:0;npm view @linxin666/dsh-session-archive@0.4.23 peerDependencies --json
+: 1797074256:0;npm view @linxin666/dsh-session-archive@0.4.22 peerDependencies --json
+: 1797074260:0;npm view @linxin666/dsh-session-archive@0.4.21 peerDependencies --json
+: 1797074318:0;dsh plugin --profile web add @linxin666/dsh-session-archive@0.4.21
+: 1797076377:0;cd ../plugins
+: 1797076384:0;cd ./pstack
+: 1797076389:0;cd skills
+: 1797076393:0;cd interrogate
+: 1797076545:0;cp -r interrogate ~/.dsh/skills 
+: 1797078168:0;dsh plugin --profile web add @linxin666/dsh-ssh@0.4.21
+: 1797078255:0;tokei 
+: 1797078333:0;tokei -f
+: 1797079640:0;obsidian docs/PLAN.md
+: 1797080938:0;uv run run_backtest.py -s strategies.taichi_gridv2 \\
+-bl --stream \\
+--start 2025-12-01 \\
+
+: 1797080958:0;uv run run_backtest.py -s strategies.taichi_gridv2 \\
+-bl --stream \\
+--start 2025-12-01 
+: 1797156092:0;flatpak 
+: 1797156390:0;flatpak --help
+: 1797156417:0;flatpak list
+: 1797156429:0;flatpak info
+: 1797156663:0;flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+: 1797156672:0;sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
+: 1797156713:0;fg
+: 1797156827:0;nvim ~/.dsh/profiles/web/cordis.patch.yml
+: 1797157671:0;sudo flatpak remote-modify flathub --url=https://dl.flathub.org/repo/
+: 1797157681:0;flatpak -d
+: 1797157695:0;sudo flatpak remote-modify flathub --url=https://mirrors.ustc.edu.cn/flathub
+: 1797157699:0;flatpak remotes -d
+: 1797157701:0;flatpak search codex
+: 1797157975:0;flatpak search code
+: 1797158354:0;nix run github:ilysenko/codex-desktop-linux
+: 1797161802:0;dsh plugin --profile web add @linxin666/dsh-client-ui-browser-view@0.4.21
+: 1797161982:0;nvim ~/.dsh/profiles/web/package.json
+: 1797162191:0;dsh plugin --profile web rm @mr.robot/dsh-progressive-tools
+: 1797162198:0;dsh plugin --profile web add \\
+  https://github.com/eliotOrderson/dsh-progressive-tools/releases/latest/download/dsh-progressive-tools.tgz
+: 1797162335:0;~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node ~/.npm-global/bin/dsh web-test
+: 1797162365:0;nvim ~/.dsh/profiles/web-test
+: 1797184296:0;cd Downloads
+: 1797184387:0;cd docs
+: 1797184404:0;mv ~/Downloads/cabinet_1566_ui.html ./
+: 1797240357:0;rm Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf
+: 1797240383:0;cd /home/hydenix/.local/share/Trash/
+: 1797240397:0;rm -rf _export1024 sudo 
+: 1797240419:0;/usr/bin/rm
+: 1797240424:0;/usr/bin/rm _export1024_1
+: 1797240427:0;sudo /usr/bin/rm _export1024_1 
+: 1797240435:0;sudo trash-empty
+: 1797240451:0;trash-rm _export1024_1
+: 1797240458:0;whereis rm
+: 1797240473:0;/nix/store/6aqdvhsyjc5jv1ihl3h8zzjgb9cpvw6z-system-path/bin/rm _export1024_1
+: 1797240476:0;/nix/store/6aqdvhsyjc5jv1ihl3h8zzjgb9cpvw6z-system-path/bin/rm _export1024_1 -rf
+: 1797240479:0;sudo /nix/store/6aqdvhsyjc5jv1ihl3h8zzjgb9cpvw6z-system-path/bin/rm _export1024_1 -rf
+: 1797242426:0;mkdir Qwen
+: 1797242429:0;cd Qwen
+: 1797242442:0;mv ~/Downloads/Qwen4-35B-A3B-heretic-ara-v2-t68-lora-f32.gguf ./
+: 1797243112:0;mv ~/Downloads/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf ./
+: 1797247219:0;mv ~/Downloads/Qwen4-35B-A3B-ngram-BF16.gguf ./
+: 1797249917:0;cd secrets
+: 1797249955:0;sops secrets.GigabyteB850_host_ed25519_key.text
+: 1797250166:0;age
+: 1797250294:0;cat /etc/ssh/ssh_host_ed25519_key 
+: 1797250298:0;sudo cat /etc/ssh/ssh_host_ed25519_key 
+: 1797250370:0;nix-shell -p age
+: 1797250375:0;sudo cat /etc/ssh/ssh_host_ed25519_key | age -p > secrets.GigabyteB850_host_ed25519_key.age
+: 1797250391:0;rm secrets.GigabyteB850_host_ed25519_key.text
+: 1797250405:0;age -d ./secrets.GigabyteB850_host_ed25519_key.age 
+: 1797251267:0;cd ~/.local/share/io.github.clash-verge-rev.clash-verge-rev/profiles/
+: 1797340422:0;~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node ~/.npm-global/bin/dsh web --no-open
+: 1797342983:0;npx skills find front
+: 1797343090:0;npx skills add anthropics/skills@frontend-design
+: 1797344888:0;~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node ~/.npm-global/bin/dsh web-test --port 3081
+: 1797347128:0;cd ../../
+: 1797347131:0;google-chrome ./cabinet_1566_ui.html
+: 1797350042:0;~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node ~/.npm-global/bin/dsh web-test --port 3082
+: 1797353194:0;free  -lh
+: 1797354297:0;git commit -m "docs: bar format comment"
+: 1797355150:0;cd ~/.dsh/skills
+: 1797355152:0;nvim 
+: 1797357113:0;npx skills find impeccable
+: 1797357160:0;npx skills add pbakaus/impeccable@impeccable
+: 1797357240:0;npx skills add https://github.com/pbakaus/impeccable --skill impeccable
+: 1797357363:0;f
+: 1797357367:0;lf .agents
+: 1797357384:0;npx impeccable install
+: 1797357420:0;lf .dsh/skills
+: 1797357843:0;nvim AGENTS.md
+: 1797359642:0;nvim correct
+: 1797359726:0;DSH_CABINET_UI_TEST=1 ~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node ~/.npm-global/bin/dsh --help
+: 1797359749:0;DSH_CABINET_UI_TEST=1 ~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node ~/.npm-global/bin/dsh web-test --help
+: 1797359774:0;nvim ~/.npm-global/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-web-app/lib/startup.js
+: 1797359808:0;~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node ~/.npm-global/bin/dsh web-test --port 3082 --host 0.0.0.0
+: 1797359833:0;~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node ~/.npm-global/bin/dsh web-test --port 3082 --host 0
+: 1797359840:0;~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node ~/.npm-global/bin/dsh web-test --port 3082 --host 127.0.0.1
+: 1797359863:0;~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node ~/.npm-global/bin/dsh web-test --port 3082 --host 192.168.31.25
+: 1797360747:0;DSH_CABINET_UI_TEST=1 ~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node ~/.npm-global/bin/dsh web-test --port 3082 --host 0.0.0.0
+: 1797360754:0;DSH_CABINET_UI_TEST=1 ~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node ~/.npm-global/bin/dsh web-test --port 3082
+: 1797408273:0;~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node ~/.npm-global/bin/dsh web --no-open --host 0.0.0.0
+: 1797408283:0;ip addr show
+: 1797408329:0;~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node ~/.npm-global/bin/dsh web --no-open --host 192.168.31.25
+: 1797409066:0;rm -rf .agent-memory
+: 1797409068:0;rm -rf .qmd
+: 1797409072:0;rm -rf AGENTS.md
+: 1797409401:0;cd Workspace/local-mode
+: 1797409412:0;rm -rf AGENTS.md .agent-memory 
+: 1797409416:0;ls -a
+: 1797409811:0;nix-search pandas
+: 1797410861:0;gh puh
+: 1797410865:0;gh push
+: 1797410876:0;cgit push
+: 1797412769:0;cd .dsh/skills
+: 1797412866:0;cd .agents/skills/
+: 1797412987:0;google-chrome  ./docs/cabinet_1566_ui.html
+: 1797413621:0;obsidian README.
+: 1797413641:0;mdcat README.md
+: 1797413713:0;obsidian read README.md
+: 1797413725:0;obsidian open README.md
+: 1797413732:0;obsidian open ./README.md
+: 1797415390:0;obsidian README.md
+: 1797415404:0;obsidian --help
+: 1797415441:0;obsidian read --help
+: 1797415996:0;~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node ~/.npm-global/bin/dsh web-test --port 3082 
+: 1797416213:0;git add .
+: 1797494000:0;cd notes
+: 1797494043:0;~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node ~/.npm-global/bin/dsh web-test --port 3082 --no-open
+: 1797494151:0;docker start ktransformers
+: 1797494158:0;docker exec -it ktransformers bash
+: 1797494273:0;nvidia-smi 
+: 1797494316:0;~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node ~/.npm-global/bin/dsh web --no-open 
+: 1797494610:0;nvim .dsh/AGENTS.md
+: 1797494705:0;vinput --help
+: 1797494710:0;vinput -v
+: 1797498704:0;vinput 
+: 1797498709:0;vinput-gui
+: 1797504596:0;nvim .
+: 1797504979:0;gh login
+: 1797504988:0;gh auth
+: 1797504997:0;gh auth login
+: 1797505004:0;gh auth refresh
+: 1797506086:0;cat /home/hydenix/.config/sops/age/keys.txt
+: 1797508436:0;lf
+: 1797508450:0;nix-shell ./shell.nix
+: 1797508549:0;sops secrets.clash-config.text
+: 1797508557:0;rm -rf secrets.clash-config.yaml
+: 1797508568:0;rm secrets.clash-config.text
+: 1797508833:0;cat secrets.openrouter.env
+: 1797508842:0;cat secrets.yaml
+: 1797510128:0;sops secrets.yaml
+: 1797510349:0;sudo nixos-rebuild switch --flake .#desktop
+: 1797512940:0;cat /home/hydenix/hydenix-dotfiles/modules/hm/config/vinput/config.json
+: 1797512964:0;nvim /home/hydenix/hydenix-dotfiles/modules/hm/config/vinput/config.json
+: 1797518987:0;;s
+: 1797519014:0;cd hydenix
+: 1797519019:0;git log
+: 1797519023:0;git push
+: 1797519028:0;clear
+: 1797519082:0;pwd
+: 1797519122:0;docker images
+: 1797521140:0;zi
+: 1797521143:0;cd ../
+: 1797521146:0;ls -lh
+: 1797521149:0;du -h --max-depth=1 ./ 2>/dev/null | sort -hr | head -n 10
+: 1797521158:0;rm -rf ./strategy_research.archive
+: 1797521170:0;rm -rf strategy_research.tar.gz
+: 1797521171:0;ls
+: 1797521186:0;trash-empty
+: 1797522369:0;ssh hydenix@10.42.0.213
+: 1797522376:0;ssh hydenix@192.168.31.245
+: 1797522649:0;df -lh
+: 1797522666:0;cd
+: 1797522674:0;cd hydenix-dotfiles
+: 1797522676:0;nix-shell modules/system/config/secrets/shell.nix
+: 1797522684:0;sops updatekeys modules/system/config/secrets/secrets.yaml
+: 1797522692:0;sudo nixos-rebuild switch --flake ./dev#desktop
+: 1797522722:0;git status
+: 1797522847:0;cat .sops.yaml
+: 1797523347:0;dsh plugin --profile web add dsh-pocket@0.2.2-rc.5 -w
+: 1797523358:0;dsh plugin --profile web add dsh-pocket@2.13.1 -w
+: 1797523531:0;reboot
+: 1797523853:0;~/.dsh/.nodedl/node-v24.20.0-linux-x64/bin/node ~/.npm-global/bin/dsh web --no-open 
+: 1797523987:0;zi
+: 1797523992:0;nvim .
+: 1797524071:0;zi
+: 1797524075:0;ls
+: 1797524080:0;cat start-qwen4.sh
+: 1797524089:0;./start-qwen4.sh
+: 1797524224:0;df -lh
+: 1797524290:0;cd
+: 1797524292:0;du -h --max-depth=1 ./ 2>/dev/null | sort -hr | head -n 10
+: 1797524525:0;lsblk -b -o NAME,START,SIZE,FSTYPE,MOUNTPOINTS /dev/nvme0n1
+: 1797524537:0;sudo btrfs balance status /home
+: 1797524546:0;sudo btrfs scrub status /home
+: 1797524553:0;df -h /home
+: 1797524743:0;ls
+: 1797524750:0;sudo mount /dev/nvme0n1p2 temp --mkdir
+: 1797524752:0;cd temp
+: 1797524753:0;ls
+: 1797524761:0;sudo sfdisk --dump /dev/nvme0n1 > nvme0n1-gpt.sfdisk
+: 1797524765:0;ls -lh
+: 1797524816:0;nix-shell modules/system/config/secrets/shell.nix
+: 1797524825:0;sops  modules/system/config/secrets/secrets.yaml
+: 1797525063:0;rm ~/.cache/sccache ~/.cache/.bun ~/.cache/act
+: 1797525080:0;nix shell nixpkgs#cloud-utils -c growpart --help
+: 1797525093:0;\
+\
+\
+sudo nix shell nixpkgs#cloud-utils -c growpart /dev/nvme0n1 4
+: 1797525130:0;sudo partx -u /dev/nvme0n1
+: 1797525134:0;lsblk /dev/nvme0n1
+: 1797525139:0;df -lh
+: 1797525187:0;cd
+: 1797525191:0;sudo umount temp
+: 1797525194:0;df -lh
+: 1797525318:0;nvim .
+: 1797525401:0;sudo btrfs filesystem resize max /home
+: 1797525410:0;df -hT /home
+: 1797525418:0;sudo btrfs filesystem usage /home
+: 1797525423:0;lsblk /dev/nvme0n1
+: 1797525476:0;df -hT /home
+: 1797525484:0;trash-empty
+: 1797525506:0;/usr/bin/rm /home/hydenix/.local/share/Trash/files/act
+: 1797525507:0;/usr/bin/rm /home/hydenix/.local/share/Trash/files/act -rf
+: 1797525510:0;sudo /usr/bin/rm /home/hydenix/.local/share/Trash/files/act -rf
+: 1797525513:0;df -hT /home
+: 1797525515:0;clear
+: 1797525531:0;cd ~/.cache/modelscope
+: 1797525532:0;lf
+: 1797525558:0;ls
+: 1797525565:0;rm -rf qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors
+: 1797525571:0;rm qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors
+: 1797525573:0;ls
+: 1797525587:0;lf
+: 1797525604:0;ls
+: 1797525622:0;lf
+: 1797525668:0;trash-empty
+: 1797525672:0;df -hT /home
+: 1797525677:0;lf
+: 1797525688:0;ls
+: 1797525701:0;df -hT qwen-image-2.1
+: 1797525708:0;du -h --max-depth=1 ./ 2>/dev/null | sort -hr | head -n 10
+: 1797525716:0;rm -rf ./qwen-image-2.1
+: 1797525719:0;trash-empty
+: 1797525726:0;lf
+: 1797525734:0;du -h --max-depth=1 ./ 2>/dev/null | sort -hr | head -n 10
+: 1797525744:0;lf
+: 1797525747:0;du -h --max-depth=1 ./ 2>/dev/null | sort -hr | head -n 10
+: 1797525754:0;lf tools
+: 1797525842:0;df -hT qwen-image-2.1
+: 1797525865:0;zi
+: 1797525867:0;nvim .
+: 1797525885:0;trash-empty
+: 1797525895:0;df -hT qwen-image-2.1

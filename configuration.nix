@@ -231,6 +231,11 @@ in
         key = "openrouter_key";
         format = "yaml";
       };
+      tvly_key = {
+        sopsFile = ./modules/system/config/secrets/secrets.yaml;
+        key = "tvly_key";
+        format = "yaml";
+      };
     };
     # vinput reads the key via EnvironmentFile, which needs dotenv (KEY=VALUE); the
     # yaml secret extracts to a bare value, so render it into that shape here.

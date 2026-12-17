@@ -43,8 +43,9 @@
        stty quit undef
 
        eval "$(direnv hook zsh)"
-       eval "$(zoxide init zsh)"
-       export PATH=$PATH:~/.npm-global/bin:~/.bun/bin:~/.cache/.bun/bin
+      eval "$(zoxide init zsh)"
+      export PATH=$PATH:~/.npm-global/bin:~/.bun/bin:~/.cache/.bun/bin
+      [ -r /run/secrets/tvly_key ] && export TAVILY_API_KEY="$(cat /run/secrets/tvly_key)"
 
        function lf() {
            local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd

@@ -70,54 +70,13 @@ general resources
 
 ### how do I upgrade hydenix?
 
-hydenix can be upgraded, downgraded, or version locked easy.
-in your template flake folder, update hydenix to main using
-
-```bash
-nix flake update hydenix
-```
-
-or define a specific version in your `flake.nix` template
-
-```nix
-inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    hydenix = {
-      # Available inputs:
-      # Main: github:eliotOrderson/hydenix
-      # Dev: github:eliotOrderson/hydenix/dev
-      # Commit: github:eliotOrderson/hydenix/<commit-hash>
-      # Version: github:eliotOrderson/hydenix/v1.0.0
-      url = "github:eliotOrderson/hydenix";
-    };
-  };
-```
-
-run `nix flake update hydenix` again to load the update, then rebuild your system to apply the changes
+See [docs/upgrading.md](./upgrading.md): run `nix flake update hydenix`, or pin a version/commit/tag
+in `flake.nix`, then rebuild.
 
 ### when should I upgrade?
 
-```mermaid
-graph TD
-    A[v2.3.1] --> B[major]
-    A --> C[minor]
-    A --> D[patch]
-    B --> E[breaking changes<br>review release notes for api changes]
-    C --> F[new features<br>safe to update]
-    D --> G[bug fixes<br>safe to update]
-
-    style A fill:#c79bf0,stroke:#ebbcba,stroke-width:2px,color:#000
-    style B fill:#ebbcba,stroke:#c79bf0,stroke-width:2px,color:#000
-    style C fill:#ebbcba,stroke:#c79bf0,stroke-width:2px,color:#000
-    style D fill:#ebbcba,stroke:#c79bf0,stroke-width:2px,color:#000
-    style E fill:#f6f6f6,stroke:#c79bf0,stroke-width:2px,color:#000
-    style F fill:#f6f6f6,stroke:#c79bf0,stroke-width:2px,color:#000
-    style G fill:#f6f6f6,stroke:#c79bf0,stroke-width:2px,color:#000
-```
-
-- **always review [release notes](https://github.com/eliotOrderson/hydenix/releases) for major updates (api changes)**
-- keep up with patches for stability
-- update to minor versions for new features
+Review release notes for major (breaking) updates; minor adds features; patches are safe. The full
+guidance and breaking-changes list are in [docs/upgrading.md](./upgrading.md).
 
 ### how do I fix (nix error / system error / bug / etc)?
 

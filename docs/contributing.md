@@ -10,7 +10,7 @@ this project uses [direnv](https://direnv.net/) for pre-commit hooks. please ins
 
 then run `direnv allow` to enable the hooks
 
-more documentation on the codebase can be found at [template README](template/README.md)
+more documentation on the codebase can be found at the [repository README](../README.md)
 
 this project enforces [conventional commits](https://www.conventionalcommits.org/) format for all commit messages. each commit message must follow this structure:
 

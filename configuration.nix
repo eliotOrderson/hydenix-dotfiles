@@ -235,6 +235,7 @@ in
         sopsFile = ./modules/system/config/secrets/secrets.yaml;
         key = "tvly_key";
         format = "yaml";
+        owner = "hydenix";
       };
     };
     # vinput reads the key via EnvironmentFile, which needs dotenv (KEY=VALUE); the

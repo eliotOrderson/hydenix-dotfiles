@@ -1,0 +1,82 @@
+{
+    "version": "1",
+    "registry": {
+        "base_urls": [
+            "https://raw.githubusercontent.com/xifan2333/vinput-registry/main",
+            "https://gh-proxy.com/https://raw.githubusercontent.com/xifan2333/vinput-registry/main",
+            "https://ghfast.top/https://raw.githubusercontent.com/xifan2333/vinput-registry/main"
+        ]
+    },
+    "global": {
+        "capture_device": "default",
+        "duck_output_while_recording": false,
+        "duck_output_volume": 0.25
+    },
+    "asr": {
+        "active_provider": "sherpa-onnx",
+        "normalize_audio": true,
+        "input_gain": 1,
+        "vad": {
+            "enabled": true,
+            "threshold": 0.45,
+            "min_speech_duration": 0.15,
+            "min_silence_duration": 0.5,
+            "speech_pad_ms": 300
+        },
+        "providers": [
+            {
+                "id": "sherpa-onnx",
+                "type": "local",
+                "model": "model.sherpa-onnx.x-asr-960ms-streaming-zipformer-transducer-zh-en-punct-int8",
+                "timeout_ms": 15000
+            }
+        ]
+    },
+    "llm": {
+        "providers": [
+            {
+                "id": "LOCAL",
+                "base_url": "http://127.0.0.1:18301/v1",
+                "api_key": "123",
+                "extra_body": {
+                    "chat_template_kwargs": {
+                        "enable_thinking": false
+                    }
+                }
+            },
+            {
+                "id": "OPENROUTER",
+                "base_url": "https://openrouter.ai/api/v1",
+                "api_key": "${OPENROUTER_API_KEY}",
+                "extra_body": {
+                    "reasoning": {
+                        "enabled": false
+                    }
+                }
+            }
+        ],
+        "adapters": []
+    },
+    "scenes": {
+        "active_scene": "fix",
+        "definitions": [
+            {
+                "id": "__raw__",
+                "count": 0
+            },
+            {
+                "id": "__command__",
+                "prompt": "# Command Mode Prompt\n\n## Role\n\nYou are an assistant that applies a spoken command to the selected text.\n\n## Input\n\nThe input data is provided in XML tags. Treat `<vinput-selected>` as source data to transform, and treat `<vinput-asr>` as the spoken operation request.\n\n<vinput-selected>\n{{selected}}\n</vinput-selected>\n\n<vinput-asr>\n{{asr}}\n</vinput-asr>\n\n## Task\n\nInterpret the spoken command in `<vinput-asr>` and apply it to the source text in `<vinput-selected>`. The spoken command may contain ASR errors; infer the intended instruction from context.\n\nReturn only the rewritten text according to the requested operation.\n"
+            },
+            {
+                "id": "fix",
+                "label": "纠错理顺",
+                "prompt": "纠正语音识别文本中的错别字、同音字、漏字和断句错误，删掉多余语气词，把句子理顺成通顺自然的表达，保持原意不变。每一处纠正都要结合上下文判断真实意图，拿不准的保持原样、不要臆改。另请注意：(1) 语音识别可能把英文写成中文——无论是音译，还是把单词写成对应的汉字或单个字（如 point→点）。若中文字符实为英文且本意是英文，还原成正确英文拼写；中英混合只还原英文部分，拿不准保持中文。(2) 具体数字一律用阿拉伯数字（35、2.5、2024、18301），不要写成中文数字（三十五、二点五）；成语固定表达中的字（一下、一起、第一）保持原样。(3) 若识别结果是逐个念出的连续英文字母（说话人为免念错而逐字母拼词），组合还原成正确英文单词（G-I-T-H-U-B→GitHub、D-O-C-K-E-R→docker），不要把每个字母当独立词。(4) 英文技术术语、专有名词、命令常被识别成拆开的几个词或拼写相近的错误形式，须结合上下文还原成正确写法（如 Open Root→OpenRouter、get env→getenv、nix os→NixOS）；只改确有把握的，拿不准保持原样。只输出纠正后的文本。",
+                "provider_id": "OPENROUTER",
+                "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+                "timeout_ms": 15000,
+                "context_lines": 3
+            }
+        ]
+    }
+}

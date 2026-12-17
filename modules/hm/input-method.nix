@@ -50,6 +50,10 @@ in
         ExecStart = "${
           inputs.fcitx5-vinput.packages.${pkgs.stdenv.hostPlatform.system}.fcitx5-vinput
         }/bin/vinput-daemon";
+        # config.json keeps api_key as ${OPENROUTER_API_KEY}; the system sops template
+        # renders the dotenv file at boot (host SSH key). The leading "-" keeps it
+        # optional so machines without the secret still start (local fallback).
+        EnvironmentFile = "-/run/secrets/rendered/openrouter_api_key";
         Restart = "on-failure";
       };
       Install = {

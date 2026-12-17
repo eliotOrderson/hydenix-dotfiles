@@ -125,6 +125,8 @@ rules:
   # VPN server IP -> direct, avoids routing the tunnel into itself.
   - IP-CIDR,64.83.32.248/32,DIRECT,no-resolve
 
+
+  - DOMAIN,openrouter.ai,DIRECT
   - DOMAIN,amr-api.open-design.ai,DIRECT
   - DOMAIN,amr-link.open-design.ai,DIRECT
   - DOMAIN,cas-bridge.xethub.hf.co,DIRECT

@@ -214,14 +214,30 @@ in
     "${lanCache.host}".publicKey = lanCache.sshPublicKey;
   };
 
-  # The cache signing key is committed encrypted and decrypted with this host's
-  # SSH key, so the cache survives a reinstall without regenerating keys. Only
-  # the server declares it: the client has no business decrypting it.
-  # sops-nix master already requires Go 1.26, which the pinned nixpkgs is too old
-  # for, so its helper is built with the unstable toolchain.
-  sops.package = (pkgs.unstable.callPackage inputs.sops-nix.outPath { }).sops-install-secrets;
-  sops.secrets = lib.mkIf isServer {
-    nix_serve_secret_key.sopsFile = ./modules/system/config/secrets/secrets.yaml;
+  sops = {
+    # The cache signing key is committed encrypted and decrypted with this host's
+    # SSH key, so the cache survives a reinstall without regenerating keys. Only
+    # the server declares it: the client has no business decrypting it.
+    # sops-nix master already requires Go 1.26, which the pinned nixpkgs is too old
+    # for, so its helper is built with the unstable toolchain.
+    package = (pkgs.unstable.callPackage inputs.sops-nix.outPath { }).sops-install-secrets;
+    secrets = lib.mkIf isServer {
+      nix_serve_secret_key.sopsFile = ./modules/system/config/secrets/secrets.yaml;
+      openrouter_key = {
+        sopsFile = ./modules/system/config/secrets/secrets.yaml;
+        key = "openrouter_key";
+        format = "yaml";
+      };
+    };
+    # vinput reads the key via EnvironmentFile, which needs dotenv (KEY=VALUE); the
+    # yaml secret extracts to a bare value, so render it into that shape here.
+    templates = lib.mkIf isServer {
+      "openrouter_api_key" = {
+        content = "OPENROUTER_API_KEY=${config.sops.placeholder.openrouter_key}";
+        owner = "hydenix";
+        mode = "0400";
+      };
+    };
   };
 
   # Export this machine's store over the LAN so the others can substitute paths

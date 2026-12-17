@@ -56,6 +56,17 @@ let
       ln -sfn '${src}' '${dst}'
     fi
   '';
+
+  # Symlink a single file at dst. For configs written with atomic save (temp +
+  # rename): a hard link is broken by the rename, but vinput's AtomicWriteTextFile
+  # resolves symlinks first and renames onto the resolved target, so edits made by
+  # the app land back in the repo copy.
+  linkFile = src: dst: ''
+    if [ -e '${src}' ]; then
+      mkdir -p "$(dirname '${dst}')"
+      ln -sfn '${src}' '${dst}'
+    fi
+  '';
 in
 {
   home.activation.restoreConfigs = config.lib.dag.entryAfter [ "writeBoundary" ] ''
@@ -72,5 +83,6 @@ in
     ${retargetDir "${cfg}/nvim" "${home}/.config/nvim"}
     ${restoreDir "${cfg}/fcitx5/rime" "${home}/.local/share/fcitx5/rime"}
     ${restoreFile "${cfg}/clash/rules.yml" "${home}/.local/share/io.github.clash-verge-rev.clash-verge-rev/profiles/Merge.yaml"}
+    ${linkFile "${cfg}/vinput/config.json" "${home}/.config/vinput/config.json"}
   '';
 }

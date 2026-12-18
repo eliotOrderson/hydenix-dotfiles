@@ -46,7 +46,6 @@
           };
           modules = [
             ./hosts/${role}
-            #  using pkg.unsatable on home manger or system
             {
               nixpkgs.overlays = [
                 (final: prev: {

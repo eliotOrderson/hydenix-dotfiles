@@ -8,7 +8,6 @@
     ./services.nix
     ./theme.nix
     ./zsh.nix
-    ./services.nix
     ./xdg.nix
     ./path.nix # manage config file hard link
     ./git.nix
@@ -33,7 +32,6 @@
       pkgs.tokei
       pkgs.inotify-tools
       pkgs.ast-grep
-      # pkgs.wireguard-tools
 
       # base cli
       pkgs.unzip
@@ -54,15 +52,11 @@
       # github release
       github-bin.uv
 
-      # python
-      # pkgs.python313Packages.mempalace
-
       # unstable
       pkgs.unstable.zed-editor-fhs
       pkgs.unstable.pnpm
 
       # rust dev tools
-      # pkgs.cargo
       pkgs.rustup
       pkgs.clang
       pkgs.mold

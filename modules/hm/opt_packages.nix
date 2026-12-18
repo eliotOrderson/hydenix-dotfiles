@@ -20,15 +20,6 @@ in
   config = {
     home.packages = lib.optionals cfg.godot.enable [
       pkgs.unstable.godot
-      # (pkgs.symlinkJoin {
-      #   name = "godot4-wayland";
-      #   paths = [ pkgs.unstable.godot ];
-      #   buildInputs = [ pkgs.makeWrapper ];
-      #   postBuild = ''
-      #     wrapProgram $out/bin/godot4 \
-      #       --add-flags "--display-driver wayland"
-      #   '';
-      # })
     ];
   };
 }

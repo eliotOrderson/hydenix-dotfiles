@@ -124,6 +124,10 @@ rule-providers:
 rules:
   # VPN server IP -> direct, avoids routing the tunnel into itself.
   - IP-CIDR,64.83.32.248/32,DIRECT,no-resolve
+  
+  # cryptocurrency data download
+  - DOMAIN-SUFFIX,cryptohftdata.com,DIRECT
+  - DOMAIN-SUFFIX,r2.cloudflarestorage.com,DIRECT
 
 
   - DOMAIN,openrouter.ai,DIRECT

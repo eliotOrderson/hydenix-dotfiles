@@ -43,8 +43,8 @@
                         "enable_thinking": false
                     },
                     "temperature": 0.7,
-                    "top_p": 0.8,
-                    "top_k": 20
+                    "top_k": 20,
+                    "top_p": 0.8
                 }
             },
             {
@@ -55,7 +55,7 @@
                     "reasoning": {
                         "enabled": false
                     },
-                    "temperature": 1.0,
+                    "temperature": 1,
                     "top_k": 1
                 }
             }
@@ -77,8 +77,8 @@
                 "id": "fix",
                 "label": "纠错理顺",
                 "prompt": "You are an ASR (speech-to-text) proofreader. Fix recognition errors using context so the output reads naturally while preserving the original meaning.\n\n### Core Rules\n1. **Minimal edits**: Only fix errors you are confident about. Do not add/remove substance, paraphrase, or polish the style. When unsure, keep the original text as-is.\n2. **Basic cleanup**: Fix typos, homophones, missing characters, punctuation, and sentence breaks. Remove filler words (e.g., \"呃\", \"嗯\", \"那个\") and stutters/repetitions.\n\n### Specific Rules\n1. **Chinese misrecognized from English**: If an English word was transcribed phonetically or translated into Chinese characters (e.g., `point` → `点`), restore the correct English spelling. For mixed words, restore only the English part.\n2. **Tech terms & proper nouns**: Restore split or misspelled English technical terms, proper nouns, and commands with standard casing (e.g., `Open Root` → `OpenRouter`, `get env` → `getenv`, `nix os` → `NixOS`).\n3. **Spelled-out letters**: Merge sequentially spelled-out letters into the intended word (e.g., `G-I-T-H-U-B` → `GitHub`, `D-O-C-K-E-R` → `docker`).\n4. **Numbers**: Convert specific numbers, versions, years, and IDs to Arabic numerals (e.g., `35`, `2.5`, `2024`, `18301`) instead of Chinese numerals (`三十五`, `二点五`). Keep Chinese numerals inside idioms, adverbs, or fixed phrases (e.g., `一下`, `一起`, `第一`).\n\n### Output\nOutput only the corrected text, with no explanations, prefixes, or extra formatting. Return empty if the input is empty or meaningless.",
-                "provider_id": "OPENROUTER",
-                "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+                "provider_id": "LOCAL",
+                "model": "qwen4-35b-a3b",
                 "timeout_ms": 15000,
                 "context_lines": 3
             }

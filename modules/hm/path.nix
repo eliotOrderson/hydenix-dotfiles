@@ -82,7 +82,7 @@ in
     ${linkDir "${cfg}/fcitx5/fcitx5" "${home}/.config/fcitx5"}
     ${retargetDir "${cfg}/nvim" "${home}/.config/nvim"}
     ${restoreDir "${cfg}/fcitx5/rime" "${home}/.local/share/fcitx5/rime"}
-    ${restoreFile "${cfg}/clash/rules.yml" "${home}/.local/share/io.github.clash-verge-rev.clash-verge-rev/profiles/Merge.yaml"}
+    ${linkFile "${cfg}/clash/rules.yml" "${home}/.local/share/io.github.clash-verge-rev.clash-verge-rev/profiles/Merge.yaml"}
     ${linkFile "${cfg}/vinput/config.json" "${home}/.config/vinput/config.json"}
   '';
 }

@@ -128,6 +128,8 @@ rules:
   # cryptocurrency data download
   - DOMAIN-SUFFIX,cryptohftdata.com,DIRECT
   - DOMAIN-SUFFIX,r2.cloudflarestorage.com,DIRECT
+  - DOMAIN-SUFFIX,okx.reise,DIRECT
+  - DOMAIN,static.okx.com,DIRECT
 
 
   - DOMAIN,openrouter.ai,DIRECT
